@@ -85,6 +85,7 @@ scripts/
   verify-tokens.mjs         跨端一致性、零泄漏、VS Code 锁文件 4 重契约与回退图仿真、APCA 与 ΔE_OK 断言
   sync-vscode-registry.mjs  从 microsoft/vscode 源码刷新 vscode-registry.lock.json 上游快照
   package-vscode.mjs        VSIX 打包脚本
+  release-vscode.mjs        自动升版本、全量校验、构建 VSIX、提交并打 tag
   install-zed.mjs           Zed 本地安装脚本
   install-obsidian.mjs      Obsidian 本地安装脚本
 docs/
@@ -103,8 +104,11 @@ npm run check                 # 完整质量流水线（build + verify + lint）
 npm run fmt                   # Biome 代码格式化
 npm run sync:vscode-registry  # 从 microsoft/vscode 刷新上游 registerColor 锁文件
 npm run package:vscode        # 打包 VS Code VSIX 扩展至 artifacts/
+npm run release:vscode:patch  # 自动升 patch 版本、校验打包 VSIX、提交并打 vX.Y.Z tag（支持 minor/major/X.Y.Z）
 npm run package:npm           # 打包 npm 发布归档至 artifacts/
 ```
+
+> **VS Code 自动发布**：推送 `v*.*.*` tag 或在 GitHub Actions 运行 **Release VS Code Extension** 工作流，将自动创建 GitHub Release 并附带 `.vsix`；若在仓库 Secrets 配置了 `VSCE_PAT`，还会自动提交发布至 VS Code Marketplace。
 
 ---
 

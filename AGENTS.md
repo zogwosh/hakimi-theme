@@ -35,7 +35,7 @@ Thin navigation pointer and hard invariants for coding agents working in `hakimi
 - **Change colors, contrast, or semantic tokens**: Edit `src/tokens/` -> run `npm run check`.
 - **Update VS Code slots or track a new VS Code release**: Run `npm run sync:vscode-registry` -> inspect lockfile diff & run `npm run check` -> update `src/vscode/workbenchSchema.mjs` for any new roots, deprecations, or red/green blind spots.
 - **Update Zed or Obsidian themes**: Match VS Code canonical behavior in `src/zed/` or `src/obsidian/` -> run `npm run check`.
-- **Package artifacts**: Run `npm run package:vscode` (VSIX) or `npm run package:npm`.
+- **Package / Release VS Code extension**: Run `npm run package:vscode` (local VSIX), `npm run release:vscode -- <patch|minor|major|X.Y.Z>` (bump, check, build VSIX, commit & tag), or trigger `.github/workflows/release-vscode.yml`.
 
 ## 4. Mandatory Verification Gate
 
