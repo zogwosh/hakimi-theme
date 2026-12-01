@@ -69,8 +69,9 @@ src/
     derivation.mjs          OKLCH 四层工作区背景与 12 阶中性色梯派生
     semanticTokens.mjs      功能语义（bgColor/fgColor/borderColor/control/shadow）+ 领域语义（editor/scrollbar/diff/syntax/terminal）
     index.mjs               Token 入口、公开 Token 树与扁平化导出工具
-  vscode/                   VS Code 主题适配器（跨端基准；源码级 Root-Only 回退树 196 槽位 Schema）
-    workbenchSchema.mjs     基于 microsoft/vscode registerColor DAG 精简的 166 根节点 + 30 显式断链覆盖
+  vscode/                   VS Code 主题适配器（跨端基准；源码级 Root-Only 回退树 213 槽位 Schema）
+    workbenchSchema.mjs     基于 microsoft/vscode registerColor DAG 精简的 182 根节点 + 31 显式断链覆盖
+    vscode-registry.lock.json  上游 microsoft/vscode 780 条注册色离线契约快照锁文件
     workbenchColors.mjs     Schema 驱动的纯声明式 Workbench 编译器
     syntaxHighlighting.mjs  LSP Semantic Tokens + TextMate 双重编码规则
   zed/                      Zed Editor 主题适配器（Tree-sitter Captures）
@@ -81,7 +82,8 @@ lint/
 scripts/
   build.mjs                 统一构建器（dist/*, VS Code, Zed, Obsidian）
   test.mjs                  构建产物结构与元数据校验
-  verify-tokens.mjs         跨端一致性、零泄漏、VS Code 2026 Schema APCA 审计、ΔE_OK 与终端 16 色断言
+  verify-tokens.mjs         跨端一致性、零泄漏、VS Code 锁文件 4 重契约与回退图仿真、APCA 与 ΔE_OK 断言
+  sync-vscode-registry.mjs  从 microsoft/vscode 源码刷新 vscode-registry.lock.json 上游快照
   package-vscode.mjs        VSIX 打包脚本
   install-zed.mjs           Zed 本地安装脚本
   install-obsidian.mjs      Obsidian 本地安装脚本
@@ -94,13 +96,14 @@ docs/
 ## 开发指令
 
 ```sh
-npm run build            # 编译 dist/*、VS Code、Zed 与 Obsidian 全部产物
-npm test                 # 执行构建 + 产物校验 + 跨端一致性与无障碍断言
-npm run lint             # 运行 Biome 静态检查（含语义 Token 强校验规则）
-npm run check            # 完整质量流水线（build + verify + lint）
-npm run fmt              # Biome 代码格式化
-npm run package:vscode   # 打包 VS Code VSIX 扩展至 artifacts/
-npm run package:npm      # 打包 npm 发布归档至 artifacts/
+npm run build                 # 编译 dist/*、VS Code、Zed 与 Obsidian 全部产物
+npm test                      # 执行构建 + 产物校验 + 跨端一致性、无障碍与锁文件契约断言
+npm run lint                  # 运行 Biome 静态检查（含语义 Token 强校验规则）
+npm run check                 # 完整质量流水线（build + verify + lint）
+npm run fmt                   # Biome 代码格式化
+npm run sync:vscode-registry  # 从 microsoft/vscode 刷新上游 registerColor 锁文件
+npm run package:vscode        # 打包 VS Code VSIX 扩展至 artifacts/
+npm run package:npm           # 打包 npm 发布归档至 artifacts/
 ```
 
 ---

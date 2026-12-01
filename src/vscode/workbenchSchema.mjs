@@ -84,6 +84,16 @@ export const VSCODE_OMITTED_DERIVED_KEYS = Object.freeze([
   'ports.iconRunningProcessForeground',
 ]);
 
+/**
+ * Non-status decorative keys whose upstream defaults happen to fall into the
+ * OKLCH red/green hue band, explicitly reviewed and excluded from deuteranopia
+ * status-takeover enforcement.
+ */
+export const VSCODE_RED_GREEN_AUDIT_ALLOWLIST = Object.freeze({
+  'extensionIcon.sponsorForeground':
+    'Marketplace decorative heart icon (magenta/pink, non-status UI)',
+});
+
 export const VSCODE_WORKBENCH_SCHEMA_SECTIONS = [
   {
     id: 'base-surface',
@@ -448,9 +458,10 @@ export const VSCODE_WORKBENCH_SCHEMA_SECTIONS = [
         status: true,
       },
       'statusBar.debuggingForeground': {
-        role: 'root',
+        role: 'override',
         token: 'fgColor.onEmphasis',
-        purpose: 'Status bar debugging foreground root',
+        purpose:
+          'Status bar debugging foreground (breaks statusBar.foreground fallback for contrast on attentionEmphasis)',
         status: true,
         onBg: 'bgColor.attentionEmphasis',
         minLc: 60,
@@ -637,6 +648,26 @@ export const VSCODE_WORKBENCH_SCHEMA_SECTIONS = [
         role: 'root',
         token: 'borderColor.accentEmphasis',
         purpose: 'Matching bracket outline root',
+      },
+      'editorBracketHighlight.foreground1': {
+        role: 'root',
+        token: 'fgColor.accent',
+        purpose: 'Bracket pair colorization level 1 root (orthogonal blue)',
+        onBg: 'bgColor.default',
+      },
+      'editorBracketHighlight.foreground2': {
+        role: 'root',
+        token: 'fgColor.attention',
+        purpose:
+          'Bracket pair colorization level 2 root (replaces default light-mode green)',
+        status: true,
+        onBg: 'bgColor.default',
+      },
+      'editorBracketHighlight.foreground3': {
+        role: 'root',
+        token: 'syntax.fg.keyword',
+        purpose: 'Bracket pair colorization level 3 root (orthogonal magenta)',
+        onBg: 'bgColor.default',
       },
       'editorError.foreground': {
         role: 'root',
@@ -924,6 +955,12 @@ export const VSCODE_WORKBENCH_SCHEMA_SECTIONS = [
         purpose: 'List warning item foreground root',
         status: true,
         onBg: 'bgColor.muted',
+      },
+      'listFilterWidget.noMatchesOutline': {
+        role: 'root',
+        token: 'fgColor.danger',
+        purpose: 'List quick-filter no-matches error border root',
+        status: true,
       },
       'editorWidget.background': {
         role: 'root',
@@ -1218,6 +1255,80 @@ export const VSCODE_WORKBENCH_SCHEMA_SECTIONS = [
         onBg: 'bgColor.elevated',
         minLc: 40,
       },
+      'chat.linesAddedForeground': {
+        role: 'root',
+        token: 'fgColor.success',
+        purpose: 'Chat diff added lines count root (replaces default green)',
+        status: true,
+        onBg: 'bgColor.elevated',
+      },
+      'chat.linesRemovedForeground': {
+        role: 'root',
+        token: 'fgColor.danger',
+        purpose: 'Chat diff removed lines count root (replaces default red)',
+        status: true,
+        onBg: 'bgColor.elevated',
+      },
+      'debugIcon.startForeground': {
+        role: 'root',
+        token: 'fgColor.success',
+        purpose: 'Debug start icon root (replaces default green)',
+        status: true,
+      },
+      'debugIcon.restartForeground': {
+        role: 'root',
+        token: 'fgColor.success',
+        purpose: 'Debug restart icon root (replaces default green)',
+        status: true,
+      },
+      'debugIcon.stopForeground': {
+        role: 'root',
+        token: 'fgColor.danger',
+        purpose: 'Debug stop icon root (replaces default red)',
+        status: true,
+      },
+      'debugIcon.disconnectForeground': {
+        role: 'root',
+        token: 'fgColor.danger',
+        purpose: 'Debug disconnect icon root (replaces default red)',
+        status: true,
+      },
+      'debugTokenExpression.number': {
+        role: 'root',
+        token: 'syntax.fg.number',
+        purpose:
+          'Debug variables numeric value root (replaces default green in light)',
+        status: true,
+        onBg: 'bgColor.muted',
+      },
+      'debugTokenExpression.string': {
+        role: 'root',
+        token: 'syntax.fg.string',
+        purpose: 'Debug variables string value root (replaces default red)',
+        status: true,
+        onBg: 'bgColor.muted',
+      },
+      'debugTokenExpression.error': {
+        role: 'root',
+        token: 'fgColor.danger',
+        purpose: 'Debug variables error expression root',
+        status: true,
+        onBg: 'bgColor.muted',
+      },
+      'debugView.exceptionLabelBackground': {
+        role: 'root',
+        token: 'bgColor.dangerEmphasis',
+        purpose: 'Debug call stack exception badge fill root',
+        status: true,
+      },
+      'debugView.exceptionLabelForeground': {
+        role: 'root',
+        token: 'fgColor.onEmphasis',
+        purpose: 'Debug call stack exception badge text root',
+        status: true,
+        onBg: 'bgColor.dangerEmphasis',
+        minLc: 55,
+      },
     },
   },
   {
@@ -1245,6 +1356,18 @@ export const VSCODE_WORKBENCH_SCHEMA_SECTIONS = [
         role: 'override',
         token: 'borderColor.accentEmphasis',
         purpose: 'Active terminal tab single-edge accent indicator',
+      },
+      'terminalCommandDecoration.successBackground': {
+        role: 'root',
+        token: 'fgColor.success',
+        purpose: 'Terminal shell integration succeeded command dot root',
+        status: true,
+      },
+      'terminalCommandDecoration.errorBackground': {
+        role: 'root',
+        token: 'fgColor.danger',
+        purpose: 'Terminal shell integration failed command dot root',
+        status: true,
       },
       'terminal.ansiBlack': {
         role: 'root',

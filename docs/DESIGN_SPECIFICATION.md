@@ -136,7 +136,7 @@ VS Code Modern UI 的连通标签页通过活动标签与标签栏底槽之间�
 以 **VS Code** 为跨端基准，确保用户在三端切换时获得一致的视觉心智：
 
 ### 6.1 VS Code（基准端）
-- **源码级 Root-Only 回退树 Schema**：[`src/vscode/workbenchSchema.mjs`](../src/vscode/workbenchSchema.mjs) 不照搬官方主题为覆写历史文件而铺平的 360+ 冗余键，而是直接基于 `microsoft/vscode` 源码中 `registerColor(...)` 的真实回退 DAG 精简为 **196 个槽位**（**166 个硬编码根节点 `root`** + **30 个最小显式断链覆盖 `override`**，包含补齐官方漏掉的绿色盲根节点 `gitDecoration.renamedResourceForeground`，并彻底清除旧版遗留的 7 个不存在的 `auxiliaryBar.*` 幽灵键）。所有纯派生子键（如 `quickInput.*`、`quickInputList.*`、`menu.*`、`editorSuggestWidget.*`、`editorHoverWidget.*`、`notifications.*`、`confetti.*`、`minimapSlider.*`、`breadcrumb.*`、`tab.activeBackground`、`editorGroupHeader.connectedTabsBackground` 等）刻意留空并受 `VSCODE_OMITTED_DERIVED_KEYS` 反向守护，完全交由 VS Code 原生回退链自动级联。架构严格遵循三项 Hakimi 低疲劳映射红线：
+- **源码级 Root-Only 回退树 Schema 与上游契约锁文件**：[`src/vscode/workbenchSchema.mjs`](../src/vscode/workbenchSchema.mjs) 直接基于 `microsoft/vscode` 源码中 `registerColor(...)` 的真实回退 DAG（锁定在 [`src/vscode/vscode-registry.lock.json`](../src/vscode/vscode-registry.lock.json)，覆盖 780 条官方注册色）精简为 **213 个槽位**（**182 个硬编码根节点 `root`** + **31 个最小显式断链覆盖 `override`**，包含源码红绿扫描补齐的 `gitDecoration.renamedResourceForeground`、`chat.linesAdded/RemovedForeground`、`debugIcon.*`、`debugTokenExpression.*`、`editorBracketHighlight.foreground1..3`、`terminalCommandDecoration.*`，并彻底清除旧版遗留的 7 个不存在的 `auxiliaryBar.*` 幽灵键）。所有纯派生子键刻意留空并受 `VSCODE_OMITTED_DERIVED_KEYS` 反向守护，完全交由 VS Code 原生回退链自动级联。架构严格遵循三项 Hakimi 低疲劳映射红线：
   1. **强调色稀缺原则**：`bgColor.accentEmphasis` 仅用于主按钮与徽章根节点；`list.activeSelectionBackground` 采用柔和 `control.bgActive`、`list.highlightForeground` 采用 `fgColor.accent`，并沿回退链自动统一驱动文件树、命令面板、菜单与补全弹窗；
   2. **无蓝框噪声原则**：仅在根节点显式断开 `list.focusOutline → focusBorder`（设为 `borderColor.transparent`），文本输入框焦点根 `focusBorder` 采用温润 `control.focusBorder`，单边细指示线保留 `borderColor.accentEmphasis`；
   3. **明暗不对称控件表面**：`input.background` / `commandCenter.activeBackground` 绑定至 `control.inputBg`（暗色略凹于浮层，浅色净亮于浮层），消除浅色输入框发暗凹陷。
@@ -191,5 +191,6 @@ npm run check
 3. **跨端一致性断言（Cross-Platform Parity）**：以 VS Code 为基准，逐项断言 Zed、Obsidian 与 `dist/palette.json` 的背景、光标、选区、行号、搜索高亮、缩进线、滚动条、ANSI 16 色与核心语法色/字形完全一致。
 4. **全量零 Catppuccin 泄漏扫描**：覆盖 VS Code、Zed、Obsidian 及全部 `dist/*` 产物。
 5. **Zed 43 项官方 Captures 覆盖断言**。
-6. **VS Code Root-Only Schema 完整性、回退反向守护、APCA 与低疲劳红线审计**：校验 196 个槽位（166 根 + 30 覆盖）零漂移、30 项派生/幽灵键保持缺席、54 组根节点 APCA 对比度、交互态透明度单调性及 `control.inputBg` 明暗 OKLCH 亮度约束。
-7. **语法 APCA、绿色盲 $\Delta E_{\text{OK}}$ 与终端 ANSI 16 色差数学验算**。
+6. **VS Code Root-Only Schema 完整性、回退反向守护、APCA 与低疲劳红线审计**：校验 213 个槽位（182 根 + 31 覆盖）零漂移、30 项派生/幽灵键保持缺席、63 组根节点 APCA 对比度、交互态透明度单调性及 `control.inputBg` 明暗 OKLCH 亮度约束。
+7. **上游 VS Code 注册表锁文件 4 重离线契约与回退图仿真**：基于 [`src/vscode/vscode-registry.lock.json`](../src/vscode/vscode-registry.lock.json)（通过 `npm run sync:vscode-registry` 按需同步上游 `microsoft/vscode`）离线断言：零幽灵/废弃键、根节点纯度、全量 780 条注册色零绿色盲红/绿盲区、27 项省略派生子键 DAG 级联解析与 10 组派生 `(fg, bg)` APCA 达标。
+8. **语法 APCA、绿色盲 $\Delta E_{\text{OK}}$ 与终端 ANSI 16 色差数学验算**。

@@ -1,0 +1,4332 @@
+{
+  "$comment": "Auto-generated from microsoft/vscode registerColor() source via `npm run sync:vscode-registry`. Do not edit manually.",
+  "upstream": {
+    "repo": "microsoft/vscode",
+    "commitSha": "ba809cfe9ec1f8ce58c570ab569331bbbc1c740e",
+    "commitDate": "2026-12-01T09:32:41Z",
+    "filesScanned": 34,
+    "totalColors": 780
+  },
+  "colors": {
+    "activityBar.activeBackground": {
+      "kind": "null",
+      "source": "src/vs/workbench/common/theme.ts"
+    },
+    "activityBar.activeBorder": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["activityBar.foreground"]
+    },
+    "activityBar.activeFocusBorder": {
+      "kind": "null",
+      "source": "src/vs/workbench/common/theme.ts"
+    },
+    "activityBar.background": {
+      "kind": "root",
+      "source": "src/vs/workbench/common/theme.ts",
+      "defaultHexes": {
+        "dark": "#333333",
+        "light": "#2C2C2C"
+      }
+    },
+    "activityBar.border": {
+      "kind": "null",
+      "source": "src/vs/workbench/common/theme.ts"
+    },
+    "activityBar.dropBorder": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["activityBar.foreground"]
+    },
+    "activityBar.foreground": {
+      "kind": "root",
+      "source": "src/vs/workbench/common/theme.ts"
+    },
+    "activityBar.inactiveForeground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["activityBar.foreground"]
+    },
+    "activityBarBadge.background": {
+      "kind": "root",
+      "source": "src/vs/workbench/common/theme.ts",
+      "defaultHexes": {
+        "dark": "#007ACC",
+        "light": "#007ACC"
+      }
+    },
+    "activityBarBadge.foreground": {
+      "kind": "root",
+      "source": "src/vs/workbench/common/theme.ts"
+    },
+    "activityBarTop.activeBackground": {
+      "kind": "null",
+      "source": "src/vs/workbench/common/theme.ts"
+    },
+    "activityBarTop.activeBorder": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["activityBarTop.foreground"]
+    },
+    "activityBarTop.background": {
+      "kind": "null",
+      "source": "src/vs/workbench/common/theme.ts"
+    },
+    "activityBarTop.dropBorder": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["activityBarTop.foreground"]
+    },
+    "activityBarTop.foreground": {
+      "kind": "root",
+      "source": "src/vs/workbench/common/theme.ts",
+      "defaultHexes": {
+        "dark": "#E7E7E7",
+        "light": "#424242"
+      }
+    },
+    "activityBarTop.inactiveForeground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["activityBarTop.foreground"]
+    },
+    "activityErrorBadge.background": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/miscColors.ts",
+      "defaultHexes": {
+        "dark": "#F14C4C",
+        "light": "#E51400"
+      },
+      "hasRedGreenDefault": true
+    },
+    "activityErrorBadge.foreground": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/miscColors.ts"
+    },
+    "activityWarningBadge.background": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/miscColors.ts",
+      "defaultHexes": {
+        "dark": "#B27C00",
+        "light": "#B27C00"
+      }
+    },
+    "activityWarningBadge.foreground": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/miscColors.ts"
+    },
+    "agentStatusIndicator.background": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/chat/common/widget/chatColors.ts",
+      "parents": ["commandCenter.background"]
+    },
+    "badge.background": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/miscColors.ts",
+      "defaultHexes": {
+        "dark": "#4D4D4D",
+        "light": "#C4C4C4"
+      }
+    },
+    "badge.foreground": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/miscColors.ts",
+      "defaultHexes": {
+        "light": "#333"
+      }
+    },
+    "banner.background": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["list.activeSelectionBackground"]
+    },
+    "banner.foreground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["list.activeSelectionForeground"]
+    },
+    "banner.iconForeground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["editorInfo.foreground"]
+    },
+    "breadcrumb.activeSelectionForeground": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts",
+      "parents": ["foreground"]
+    },
+    "breadcrumb.background": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts",
+      "parents": ["editor.background"]
+    },
+    "breadcrumb.focusForeground": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts",
+      "parents": ["foreground"]
+    },
+    "breadcrumb.foreground": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts",
+      "parents": ["foreground"]
+    },
+    "breadcrumbPicker.background": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts",
+      "parents": ["editorWidget.background"]
+    },
+    "browser.border": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["tab.border"]
+    },
+    "button.background": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/inputColors.ts",
+      "defaultHexes": {
+        "dark": "#0E639C",
+        "light": "#007ACC"
+      }
+    },
+    "button.border": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/inputColors.ts",
+      "parents": ["contrastBorder"]
+    },
+    "button.foreground": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/inputColors.ts"
+    },
+    "button.hoverBackground": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/inputColors.ts",
+      "parents": ["button.background"]
+    },
+    "button.secondaryBackground": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/inputColors.ts",
+      "parents": ["list.hoverBackground"]
+    },
+    "button.secondaryBorder": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/inputColors.ts",
+      "parents": ["foreground"]
+    },
+    "button.secondaryForeground": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/inputColors.ts",
+      "parents": ["foreground"]
+    },
+    "button.secondaryHoverBackground": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/inputColors.ts",
+      "parents": ["list.hoverBackground"]
+    },
+    "button.separator": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/inputColors.ts",
+      "parents": ["button.foreground"]
+    },
+    "chart.axis": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/miscColors.ts"
+    },
+    "chart.guide": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/miscColors.ts"
+    },
+    "chart.line": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/miscColors.ts",
+      "defaultHexes": {
+        "dark": "#236B8E",
+        "light": "#236B8E"
+      }
+    },
+    "charts.blue": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/chartsColors.ts",
+      "parents": ["editorInfo.foreground"]
+    },
+    "charts.foreground": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/chartsColors.ts",
+      "parents": ["foreground"]
+    },
+    "charts.green": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/chartsColors.ts",
+      "defaultHexes": {
+        "dark": "#89D185",
+        "light": "#388A34"
+      },
+      "hasRedGreenDefault": true
+    },
+    "charts.lines": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/chartsColors.ts",
+      "parents": ["foreground"]
+    },
+    "charts.orange": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/chartsColors.ts",
+      "defaultHexes": {
+        "dark": "#D18616",
+        "light": "#D18616"
+      }
+    },
+    "charts.purple": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/chartsColors.ts",
+      "defaultHexes": {
+        "dark": "#B180D7",
+        "light": "#652D90"
+      }
+    },
+    "charts.red": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/chartsColors.ts",
+      "parents": ["editorError.foreground"]
+    },
+    "charts.yellow": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/chartsColors.ts",
+      "parents": ["editorWarning.foreground"]
+    },
+    "chat.avatarBackground": {
+      "kind": "root",
+      "source": "src/vs/workbench/contrib/chat/common/widget/chatColors.ts",
+      "defaultHexes": {
+        "dark": "#1f1f1f",
+        "light": "#f2f2f2"
+      }
+    },
+    "chat.avatarForeground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/chat/common/widget/chatColors.ts",
+      "parents": ["foreground"]
+    },
+    "chat.checkpointSeparator": {
+      "kind": "root",
+      "source": "src/vs/workbench/contrib/chat/common/widget/chatColors.ts",
+      "defaultHexes": {
+        "dark": "#585858",
+        "light": "#a9a9a9"
+      }
+    },
+    "chat.dictationActiveMicGlow": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/chat/common/widget/chatColors.ts",
+      "parents": ["chat.voiceGlowBaseColor"]
+    },
+    "chat.editedFileForeground": {
+      "kind": "root",
+      "source": "src/vs/workbench/contrib/chat/common/widget/chatColors.ts",
+      "defaultHexes": {
+        "dark": "#E2C08D",
+        "light": "#895503"
+      }
+    },
+    "chat.findMatchBackground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/chat/common/widget/chatColors.ts",
+      "parents": ["chat.findMatchHighlightBackground"]
+    },
+    "chat.findMatchHighlightBackground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/chat/common/widget/chatColors.ts",
+      "parents": ["editor.findMatchHighlightBackground"]
+    },
+    "chat.inputWorkingBorderColor1": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/chat/common/widget/chatColors.ts",
+      "parents": ["button.background"]
+    },
+    "chat.inputWorkingBorderColor2": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/chat/common/widget/chatColors.ts",
+      "parents": ["button.background"],
+      "deprecated": true
+    },
+    "chat.inputWorkingBorderColor3": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/chat/common/widget/chatColors.ts",
+      "parents": ["button.background"],
+      "deprecated": true
+    },
+    "chat.linesAddedForeground": {
+      "kind": "root",
+      "source": "src/vs/workbench/contrib/chat/common/widget/chatColors.ts",
+      "defaultHexes": {
+        "dark": "#54B054",
+        "light": "#107C10"
+      },
+      "hasRedGreenDefault": true
+    },
+    "chat.linesRemovedForeground": {
+      "kind": "root",
+      "source": "src/vs/workbench/contrib/chat/common/widget/chatColors.ts",
+      "defaultHexes": {
+        "dark": "#FC6A6A",
+        "light": "#BC2F32"
+      },
+      "hasRedGreenDefault": true
+    },
+    "chat.requestBackground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/chat/common/widget/chatColors.ts",
+      "parents": ["editor.background"]
+    },
+    "chat.requestBorder": {
+      "kind": "root",
+      "source": "src/vs/workbench/contrib/chat/common/widget/chatColors.ts"
+    },
+    "chat.requestBubbleBackground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/chat/common/widget/chatColors.ts",
+      "parents": ["editor.selectionBackground"]
+    },
+    "chat.requestBubbleHoverBackground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/chat/common/widget/chatColors.ts",
+      "parents": ["editor.selectionBackground"]
+    },
+    "chat.requestCodeBorder": {
+      "kind": "root",
+      "source": "src/vs/workbench/contrib/chat/common/widget/chatColors.ts",
+      "defaultHexes": {
+        "dark": "#004972B8",
+        "light": "#0e639c40"
+      }
+    },
+    "chat.sessionStateIndicator.inProgressBorder": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/chat/common/widget/chatColors.ts",
+      "parents": ["charts.yellow"]
+    },
+    "chat.sessionStateIndicator.needsInputBorder": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/chat/common/widget/chatColors.ts",
+      "parents": ["errorForeground"]
+    },
+    "chat.sessionStateIndicator.unvisitedBorder": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/chat/common/widget/chatColors.ts",
+      "parents": ["charts.green"]
+    },
+    "chat.slashCommandBackground": {
+      "kind": "root",
+      "source": "src/vs/workbench/contrib/chat/common/widget/chatColors.ts",
+      "defaultHexes": {
+        "dark": "#26477866",
+        "light": "#adceff7a"
+      }
+    },
+    "chat.slashCommandForeground": {
+      "kind": "root",
+      "source": "src/vs/workbench/contrib/chat/common/widget/chatColors.ts",
+      "defaultHexes": {
+        "dark": "#85b6ff",
+        "light": "#26569e"
+      }
+    },
+    "chat.statusBackground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/chat/common/widget/chatColors.ts",
+      "parents": ["foreground"]
+    },
+    "chat.thinkingShimmer": {
+      "kind": "root",
+      "source": "src/vs/workbench/contrib/chat/common/widget/chatColors.ts",
+      "defaultHexes": {
+        "dark": "#ffffff",
+        "light": "#000000"
+      }
+    },
+    "chat.voiceGlowBaseColor": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/chat/common/widget/chatColors.ts",
+      "parents": ["focusBorder"]
+    },
+    "chat.voiceListeningGlow": {
+      "kind": "null",
+      "source": "src/vs/workbench/contrib/chat/common/widget/chatColors.ts"
+    },
+    "chat.voiceSpeakingGlow": {
+      "kind": "null",
+      "source": "src/vs/workbench/contrib/chat/common/widget/chatColors.ts",
+      "deprecated": true
+    },
+    "chat.workingProgressInsidersIconForeground": {
+      "kind": "root",
+      "source": "src/vs/workbench/contrib/chat/common/widget/chatColors.ts",
+      "defaultHexes": {
+        "dark": "#24BFA5",
+        "light": "#24BFA5"
+      }
+    },
+    "chat.workingProgressStableIconForeground": {
+      "kind": "root",
+      "source": "src/vs/workbench/contrib/chat/common/widget/chatColors.ts",
+      "defaultHexes": {
+        "dark": "#007ACC",
+        "light": "#007ACC"
+      }
+    },
+    "checkbox.background": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/inputColors.ts",
+      "parents": ["dropdown.background"]
+    },
+    "checkbox.border": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/inputColors.ts",
+      "parents": ["dropdown.border"]
+    },
+    "checkbox.disabled.background": {
+      "kind": "hybrid",
+      "source": "src/vs/platform/theme/common/colors/inputColors.ts",
+      "parents": ["checkbox.background", "checkbox.foreground"]
+    },
+    "checkbox.disabled.foreground": {
+      "kind": "hybrid",
+      "source": "src/vs/platform/theme/common/colors/inputColors.ts",
+      "parents": ["checkbox.foreground", "checkbox.background"]
+    },
+    "checkbox.foreground": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/inputColors.ts",
+      "parents": ["dropdown.foreground"]
+    },
+    "checkbox.selectBackground": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/inputColors.ts",
+      "parents": ["editorWidget.background"]
+    },
+    "checkbox.selectBorder": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/inputColors.ts",
+      "parents": ["icon.foreground"]
+    },
+    "commandCenter.activeBackground": {
+      "kind": "root",
+      "source": "src/vs/workbench/common/theme.ts"
+    },
+    "commandCenter.activeBorder": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["titleBar.activeForeground"]
+    },
+    "commandCenter.activeForeground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["menubar.selectionForeground"]
+    },
+    "commandCenter.background": {
+      "kind": "root",
+      "source": "src/vs/workbench/common/theme.ts"
+    },
+    "commandCenter.border": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["titleBar.activeForeground"]
+    },
+    "commandCenter.debuggingBackground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/debug/browser/statusbarColorProvider.ts",
+      "parents": ["statusBar.debuggingBackground"]
+    },
+    "commandCenter.foreground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["titleBar.activeForeground"]
+    },
+    "commandCenter.inactiveBorder": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["titleBar.inactiveForeground"]
+    },
+    "commandCenter.inactiveForeground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["titleBar.inactiveForeground"]
+    },
+    "commentsView.resolvedIcon": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/comments/browser/commentColors.ts",
+      "parents": ["disabledForeground"]
+    },
+    "commentsView.unresolvedIcon": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/comments/browser/commentColors.ts",
+      "parents": ["list.focusOutline"]
+    },
+    "confetti.color1": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/confettiColors.ts",
+      "parents": ["charts.red"]
+    },
+    "confetti.color2": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/confettiColors.ts",
+      "parents": ["charts.orange"]
+    },
+    "confetti.color3": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/confettiColors.ts",
+      "parents": ["charts.yellow"]
+    },
+    "confetti.color4": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/confettiColors.ts",
+      "parents": ["charts.green"]
+    },
+    "confetti.color5": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/confettiColors.ts",
+      "parents": ["charts.blue"]
+    },
+    "confetti.color6": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/confettiColors.ts",
+      "parents": ["charts.purple"]
+    },
+    "contrastActiveBorder": {
+      "kind": "null",
+      "source": "src/vs/platform/theme/common/colors/baseColors.ts"
+    },
+    "contrastBorder": {
+      "kind": "null",
+      "source": "src/vs/platform/theme/common/colors/baseColors.ts"
+    },
+    "debugConsole.errorForeground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/debug/browser/debugColors.ts",
+      "parents": ["errorForeground"]
+    },
+    "debugConsole.infoForeground": {
+      "kind": "hybrid",
+      "source": "src/vs/workbench/contrib/debug/browser/debugColors.ts",
+      "parents": ["editorInfo.foreground"]
+    },
+    "debugConsole.sourceForeground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/debug/browser/debugColors.ts",
+      "parents": ["foreground"]
+    },
+    "debugConsole.warningForeground": {
+      "kind": "hybrid",
+      "source": "src/vs/workbench/contrib/debug/browser/debugColors.ts",
+      "parents": ["editorWarning.foreground"]
+    },
+    "debugConsoleInputIcon.foreground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/debug/browser/debugColors.ts",
+      "parents": ["foreground"]
+    },
+    "debugIcon.continueForeground": {
+      "kind": "root",
+      "source": "src/vs/workbench/contrib/debug/browser/debugColors.ts",
+      "defaultHexes": {
+        "dark": "#75BEFF",
+        "light": "#007ACC"
+      }
+    },
+    "debugIcon.disconnectForeground": {
+      "kind": "root",
+      "source": "src/vs/workbench/contrib/debug/browser/debugColors.ts",
+      "defaultHexes": {
+        "dark": "#F48771",
+        "light": "#A1260D"
+      },
+      "hasRedGreenDefault": true
+    },
+    "debugIcon.pauseForeground": {
+      "kind": "root",
+      "source": "src/vs/workbench/contrib/debug/browser/debugColors.ts",
+      "defaultHexes": {
+        "dark": "#75BEFF",
+        "light": "#007ACC"
+      }
+    },
+    "debugIcon.restartForeground": {
+      "kind": "root",
+      "source": "src/vs/workbench/contrib/debug/browser/debugColors.ts",
+      "defaultHexes": {
+        "dark": "#89D185",
+        "light": "#388A34"
+      },
+      "hasRedGreenDefault": true
+    },
+    "debugIcon.startForeground": {
+      "kind": "root",
+      "source": "src/vs/workbench/contrib/debug/browser/debugColors.ts",
+      "defaultHexes": {
+        "dark": "#89D185",
+        "light": "#388A34"
+      },
+      "hasRedGreenDefault": true
+    },
+    "debugIcon.stepBackForeground": {
+      "kind": "root",
+      "source": "src/vs/workbench/contrib/debug/browser/debugColors.ts",
+      "defaultHexes": {
+        "dark": "#75BEFF",
+        "light": "#007ACC"
+      }
+    },
+    "debugIcon.stepIntoForeground": {
+      "kind": "root",
+      "source": "src/vs/workbench/contrib/debug/browser/debugColors.ts",
+      "defaultHexes": {
+        "dark": "#75BEFF",
+        "light": "#007ACC"
+      }
+    },
+    "debugIcon.stepOutForeground": {
+      "kind": "root",
+      "source": "src/vs/workbench/contrib/debug/browser/debugColors.ts",
+      "defaultHexes": {
+        "dark": "#75BEFF",
+        "light": "#007ACC"
+      }
+    },
+    "debugIcon.stepOverForeground": {
+      "kind": "root",
+      "source": "src/vs/workbench/contrib/debug/browser/debugColors.ts",
+      "defaultHexes": {
+        "dark": "#75BEFF",
+        "light": "#007ACC"
+      }
+    },
+    "debugIcon.stopForeground": {
+      "kind": "root",
+      "source": "src/vs/workbench/contrib/debug/browser/debugColors.ts",
+      "defaultHexes": {
+        "dark": "#F48771",
+        "light": "#A1260D"
+      },
+      "hasRedGreenDefault": true
+    },
+    "debugTokenExpression.boolean": {
+      "kind": "root",
+      "source": "src/vs/workbench/contrib/debug/browser/debugColors.ts",
+      "defaultHexes": {
+        "dark": "#4e94ce",
+        "light": "#0000ff"
+      }
+    },
+    "debugTokenExpression.error": {
+      "kind": "root",
+      "source": "src/vs/workbench/contrib/debug/browser/debugColors.ts",
+      "defaultHexes": {
+        "dark": "#f48771",
+        "light": "#e51400"
+      },
+      "hasRedGreenDefault": true
+    },
+    "debugTokenExpression.name": {
+      "kind": "root",
+      "source": "src/vs/workbench/contrib/debug/browser/debugColors.ts",
+      "defaultHexes": {
+        "dark": "#c586c0",
+        "light": "#9b46b0"
+      }
+    },
+    "debugTokenExpression.number": {
+      "kind": "root",
+      "source": "src/vs/workbench/contrib/debug/browser/debugColors.ts",
+      "defaultHexes": {
+        "dark": "#b5cea8",
+        "light": "#098658"
+      },
+      "hasRedGreenDefault": true
+    },
+    "debugTokenExpression.string": {
+      "kind": "root",
+      "source": "src/vs/workbench/contrib/debug/browser/debugColors.ts",
+      "defaultHexes": {
+        "dark": "#ce9178",
+        "light": "#a31515"
+      },
+      "hasRedGreenDefault": true
+    },
+    "debugTokenExpression.type": {
+      "kind": "root",
+      "source": "src/vs/workbench/contrib/debug/browser/debugColors.ts",
+      "defaultHexes": {
+        "dark": "#4A90E2",
+        "light": "#4A90E2"
+      }
+    },
+    "debugTokenExpression.value": {
+      "kind": "root",
+      "source": "src/vs/workbench/contrib/debug/browser/debugColors.ts",
+      "defaultHexes": {
+        "dark": "#cccccc99",
+        "light": "#6c6c6ccc"
+      }
+    },
+    "debugToolBar.background": {
+      "kind": "root",
+      "source": "src/vs/workbench/contrib/debug/browser/debugColors.ts",
+      "defaultHexes": {
+        "dark": "#333333",
+        "light": "#F3F3F3"
+      }
+    },
+    "debugToolBar.border": {
+      "kind": "null",
+      "source": "src/vs/workbench/contrib/debug/browser/debugColors.ts"
+    },
+    "debugView.exceptionLabelBackground": {
+      "kind": "root",
+      "source": "src/vs/workbench/contrib/debug/browser/debugColors.ts",
+      "defaultHexes": {
+        "dark": "#6C2022",
+        "light": "#A31515"
+      },
+      "hasRedGreenDefault": true
+    },
+    "debugView.exceptionLabelForeground": {
+      "kind": "hybrid",
+      "source": "src/vs/workbench/contrib/debug/browser/debugColors.ts",
+      "parents": ["foreground"],
+      "defaultHexes": {
+        "light": "#FFF"
+      }
+    },
+    "debugView.stateLabelBackground": {
+      "kind": "root",
+      "source": "src/vs/workbench/contrib/debug/browser/debugColors.ts"
+    },
+    "debugView.stateLabelForeground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/debug/browser/debugColors.ts",
+      "parents": ["foreground"]
+    },
+    "debugView.valueChangedHighlight": {
+      "kind": "root",
+      "source": "src/vs/workbench/contrib/debug/browser/debugColors.ts"
+    },
+    "descriptionForeground": {
+      "kind": "hybrid",
+      "source": "src/vs/platform/theme/common/colors/baseColors.ts",
+      "parents": ["foreground"],
+      "defaultHexes": {
+        "light": "#717171"
+      }
+    },
+    "diffEditor.border": {
+      "kind": "null",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts"
+    },
+    "diffEditor.diagonalFill": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts",
+      "defaultHexes": {
+        "dark": "#cccccc33",
+        "light": "#22222233"
+      }
+    },
+    "diffEditor.insertedLineBackground": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts"
+    },
+    "diffEditor.insertedTextBackground": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts",
+      "defaultHexes": {
+        "dark": "#9ccc2c33",
+        "light": "#9ccc2c40"
+      },
+      "hasRedGreenDefault": true
+    },
+    "diffEditor.insertedTextBorder": {
+      "kind": "null",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts"
+    },
+    "diffEditor.removedLineBackground": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts"
+    },
+    "diffEditor.removedTextBackground": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts",
+      "defaultHexes": {
+        "dark": "#ff000033",
+        "light": "#ff000033"
+      },
+      "hasRedGreenDefault": true
+    },
+    "diffEditor.removedTextBorder": {
+      "kind": "null",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts"
+    },
+    "diffEditor.unchangedCodeBackground": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts",
+      "defaultHexes": {
+        "dark": "#74747429",
+        "light": "#b8b8b829"
+      }
+    },
+    "diffEditor.unchangedRegionBackground": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts",
+      "parents": ["sideBar.background"]
+    },
+    "diffEditor.unchangedRegionForeground": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts",
+      "parents": ["foreground"]
+    },
+    "diffEditorGutter.insertedLineBackground": {
+      "kind": "null",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts"
+    },
+    "diffEditorGutter.removedLineBackground": {
+      "kind": "null",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts"
+    },
+    "diffEditorOverview.insertedForeground": {
+      "kind": "null",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts"
+    },
+    "diffEditorOverview.removedForeground": {
+      "kind": "null",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts"
+    },
+    "disabledForeground": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/baseColors.ts",
+      "defaultHexes": {
+        "dark": "#CCCCCC80",
+        "light": "#61616180"
+      }
+    },
+    "dropdown.background": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/inputColors.ts",
+      "defaultHexes": {
+        "dark": "#3C3C3C"
+      }
+    },
+    "dropdown.border": {
+      "kind": "hybrid",
+      "source": "src/vs/platform/theme/common/colors/inputColors.ts",
+      "parents": ["dropdown.background"],
+      "defaultHexes": {
+        "light": "#CECECE"
+      }
+    },
+    "dropdown.foreground": {
+      "kind": "hybrid",
+      "source": "src/vs/platform/theme/common/colors/inputColors.ts",
+      "parents": ["foreground"],
+      "defaultHexes": {
+        "dark": "#F0F0F0"
+      }
+    },
+    "dropdown.listBackground": {
+      "kind": "null",
+      "source": "src/vs/platform/theme/common/colors/inputColors.ts"
+    },
+    "editor.background": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts",
+      "defaultHexes": {
+        "dark": "#1E1E1E",
+        "light": "#ffffff"
+      }
+    },
+    "editor.border": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["surface.border"]
+    },
+    "editor.compositionBorder": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts",
+      "defaultHexes": {
+        "dark": "#ffffff",
+        "light": "#000000"
+      }
+    },
+    "editor.findMatchBackground": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts",
+      "defaultHexes": {
+        "dark": "#515C6A",
+        "light": "#A8AC94"
+      }
+    },
+    "editor.findMatchBorder": {
+      "kind": "null",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts"
+    },
+    "editor.findMatchForeground": {
+      "kind": "null",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts"
+    },
+    "editor.findMatchHighlightBackground": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts",
+      "defaultHexes": {
+        "dark": "#EA5C0055",
+        "light": "#EA5C0055"
+      }
+    },
+    "editor.findMatchHighlightBorder": {
+      "kind": "null",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts"
+    },
+    "editor.findMatchHighlightForeground": {
+      "kind": "null",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts"
+    },
+    "editor.findRangeHighlightBackground": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts",
+      "defaultHexes": {
+        "dark": "#3a3d4166",
+        "light": "#b4b4b44d"
+      }
+    },
+    "editor.findRangeHighlightBorder": {
+      "kind": "null",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts"
+    },
+    "editor.foreground": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts",
+      "defaultHexes": {
+        "dark": "#BBBBBB",
+        "light": "#333333"
+      }
+    },
+    "editor.hoverHighlightBackground": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts",
+      "defaultHexes": {
+        "dark": "#264f7840",
+        "light": "#ADD6FF26"
+      }
+    },
+    "editor.inactiveLineHighlightBackground": {
+      "kind": "derived",
+      "source": "src/vs/editor/common/core/editorColorRegistry.ts",
+      "parents": ["editor.lineHighlightBackground"]
+    },
+    "editor.inactiveSelectionBackground": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts",
+      "parents": ["editor.selectionBackground"]
+    },
+    "editor.lineHighlightBackground": {
+      "kind": "null",
+      "source": "src/vs/editor/common/core/editorColorRegistry.ts"
+    },
+    "editor.lineHighlightBorder": {
+      "kind": "root",
+      "source": "src/vs/editor/common/core/editorColorRegistry.ts",
+      "defaultHexes": {
+        "dark": "#282828",
+        "light": "#eeeeee"
+      }
+    },
+    "editor.rangeHighlightBackground": {
+      "kind": "root",
+      "source": "src/vs/editor/common/core/editorColorRegistry.ts",
+      "defaultHexes": {
+        "dark": "#ffffff0b",
+        "light": "#fdff0033"
+      }
+    },
+    "editor.rangeHighlightBorder": {
+      "kind": "null",
+      "source": "src/vs/editor/common/core/editorColorRegistry.ts"
+    },
+    "editor.selectionBackground": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts",
+      "defaultHexes": {
+        "dark": "#264F78",
+        "light": "#ADD6FF"
+      }
+    },
+    "editor.selectionForeground": {
+      "kind": "null",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts"
+    },
+    "editor.selectionHighlightBackground": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts",
+      "parents": ["editor.selectionBackground", "editor.background"]
+    },
+    "editor.selectionHighlightBorder": {
+      "kind": "null",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts"
+    },
+    "editor.snippetFinalTabstopHighlightBackground": {
+      "kind": "null",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts"
+    },
+    "editor.snippetFinalTabstopHighlightBorder": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts",
+      "defaultHexes": {
+        "dark": "#525252"
+      }
+    },
+    "editor.snippetTabstopHighlightBackground": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts"
+    },
+    "editor.snippetTabstopHighlightBorder": {
+      "kind": "null",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts"
+    },
+    "editor.symbolHighlightBackground": {
+      "kind": "derived",
+      "source": "src/vs/editor/common/core/editorColorRegistry.ts",
+      "parents": ["editor.findMatchHighlightBackground"]
+    },
+    "editor.symbolHighlightBorder": {
+      "kind": "null",
+      "source": "src/vs/editor/common/core/editorColorRegistry.ts"
+    },
+    "editor.wordHighlightBackground": {
+      "kind": "root",
+      "source": "src/vs/editor/contrib/wordHighlighter/browser/highlightDecorations.ts",
+      "defaultHexes": {
+        "dark": "#575757B8",
+        "light": "#57575740"
+      }
+    },
+    "editor.wordHighlightBorder": {
+      "kind": "null",
+      "source": "src/vs/editor/contrib/wordHighlighter/browser/highlightDecorations.ts"
+    },
+    "editor.wordHighlightStrongBackground": {
+      "kind": "root",
+      "source": "src/vs/editor/contrib/wordHighlighter/browser/highlightDecorations.ts",
+      "defaultHexes": {
+        "dark": "#004972B8",
+        "light": "#0e639c40"
+      }
+    },
+    "editor.wordHighlightStrongBorder": {
+      "kind": "null",
+      "source": "src/vs/editor/contrib/wordHighlighter/browser/highlightDecorations.ts"
+    },
+    "editor.wordHighlightTextBackground": {
+      "kind": "derived",
+      "source": "src/vs/editor/contrib/wordHighlighter/browser/highlightDecorations.ts",
+      "parents": ["editor.wordHighlightBackground"]
+    },
+    "editor.wordHighlightTextBorder": {
+      "kind": "derived",
+      "source": "src/vs/editor/contrib/wordHighlighter/browser/highlightDecorations.ts",
+      "parents": ["editor.wordHighlightBorder"]
+    },
+    "editorActionList.background": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/listColors.ts",
+      "parents": ["editorWidget.background"]
+    },
+    "editorActionList.focusBackground": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/listColors.ts",
+      "parents": ["list.activeSelectionBackground"]
+    },
+    "editorActionList.focusForeground": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/listColors.ts",
+      "parents": ["list.activeSelectionForeground"]
+    },
+    "editorActionList.foreground": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/listColors.ts",
+      "parents": ["editorWidget.foreground"]
+    },
+    "editorActiveLineNumber.foreground": {
+      "kind": "root",
+      "source": "src/vs/editor/common/core/editorColorRegistry.ts",
+      "deprecated": true,
+      "defaultHexes": {
+        "dark": "#c6c6c6",
+        "light": "#0B216F"
+      }
+    },
+    "editorBracketHighlight.foreground1": {
+      "kind": "root",
+      "source": "src/vs/editor/common/core/editorColorRegistry.ts",
+      "defaultHexes": {
+        "dark": "#FFD700",
+        "light": "#0431FAFF"
+      }
+    },
+    "editorBracketHighlight.foreground2": {
+      "kind": "root",
+      "source": "src/vs/editor/common/core/editorColorRegistry.ts",
+      "defaultHexes": {
+        "dark": "#DA70D6",
+        "light": "#319331FF"
+      },
+      "hasRedGreenDefault": true
+    },
+    "editorBracketHighlight.foreground3": {
+      "kind": "root",
+      "source": "src/vs/editor/common/core/editorColorRegistry.ts",
+      "defaultHexes": {
+        "dark": "#179FFF",
+        "light": "#7B3814FF"
+      }
+    },
+    "editorBracketHighlight.foreground4": {
+      "kind": "root",
+      "source": "src/vs/editor/common/core/editorColorRegistry.ts"
+    },
+    "editorBracketHighlight.foreground5": {
+      "kind": "root",
+      "source": "src/vs/editor/common/core/editorColorRegistry.ts"
+    },
+    "editorBracketHighlight.foreground6": {
+      "kind": "root",
+      "source": "src/vs/editor/common/core/editorColorRegistry.ts"
+    },
+    "editorBracketHighlight.unexpectedBracket.foreground": {
+      "kind": "root",
+      "source": "src/vs/editor/common/core/editorColorRegistry.ts"
+    },
+    "editorBracketMatch.background": {
+      "kind": "root",
+      "source": "src/vs/editor/common/core/editorColorRegistry.ts",
+      "defaultHexes": {
+        "dark": "#0064001a",
+        "light": "#0064001a"
+      }
+    },
+    "editorBracketMatch.border": {
+      "kind": "root",
+      "source": "src/vs/editor/common/core/editorColorRegistry.ts",
+      "defaultHexes": {
+        "dark": "#888",
+        "light": "#B9B9B9"
+      }
+    },
+    "editorBracketMatch.foreground": {
+      "kind": "null",
+      "source": "src/vs/editor/common/core/editorColorRegistry.ts"
+    },
+    "editorBracketPairGuide.activeBackground1": {
+      "kind": "root",
+      "source": "src/vs/editor/common/core/editorColorRegistry.ts"
+    },
+    "editorBracketPairGuide.activeBackground2": {
+      "kind": "root",
+      "source": "src/vs/editor/common/core/editorColorRegistry.ts"
+    },
+    "editorBracketPairGuide.activeBackground3": {
+      "kind": "root",
+      "source": "src/vs/editor/common/core/editorColorRegistry.ts"
+    },
+    "editorBracketPairGuide.activeBackground4": {
+      "kind": "root",
+      "source": "src/vs/editor/common/core/editorColorRegistry.ts"
+    },
+    "editorBracketPairGuide.activeBackground5": {
+      "kind": "root",
+      "source": "src/vs/editor/common/core/editorColorRegistry.ts"
+    },
+    "editorBracketPairGuide.activeBackground6": {
+      "kind": "root",
+      "source": "src/vs/editor/common/core/editorColorRegistry.ts"
+    },
+    "editorBracketPairGuide.background1": {
+      "kind": "root",
+      "source": "src/vs/editor/common/core/editorColorRegistry.ts"
+    },
+    "editorBracketPairGuide.background2": {
+      "kind": "root",
+      "source": "src/vs/editor/common/core/editorColorRegistry.ts"
+    },
+    "editorBracketPairGuide.background3": {
+      "kind": "root",
+      "source": "src/vs/editor/common/core/editorColorRegistry.ts"
+    },
+    "editorBracketPairGuide.background4": {
+      "kind": "root",
+      "source": "src/vs/editor/common/core/editorColorRegistry.ts"
+    },
+    "editorBracketPairGuide.background5": {
+      "kind": "root",
+      "source": "src/vs/editor/common/core/editorColorRegistry.ts"
+    },
+    "editorBracketPairGuide.background6": {
+      "kind": "root",
+      "source": "src/vs/editor/common/core/editorColorRegistry.ts"
+    },
+    "editorCodeLens.foreground": {
+      "kind": "root",
+      "source": "src/vs/editor/common/core/editorColorRegistry.ts",
+      "defaultHexes": {
+        "dark": "#999999",
+        "light": "#919191"
+      }
+    },
+    "editorCommentsWidget.rangeActiveBackground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/comments/browser/commentColors.ts",
+      "parents": ["editorCommentsWidget.unresolvedBorder"]
+    },
+    "editorCommentsWidget.rangeBackground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/comments/browser/commentColors.ts",
+      "parents": ["editorCommentsWidget.unresolvedBorder"]
+    },
+    "editorCommentsWidget.rangeBorder": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/comments/browser/commentColors.ts",
+      "parents": ["editorCommentsWidget.unresolvedBorder"]
+    },
+    "editorCommentsWidget.replyInputBackground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/comments/browser/commentColors.ts",
+      "parents": ["peekViewTitle.background"]
+    },
+    "editorCommentsWidget.resolvedBorder": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/comments/browser/commentColors.ts",
+      "parents": ["commentsView.resolvedIcon"]
+    },
+    "editorCommentsWidget.unresolvedBorder": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/comments/browser/commentColors.ts",
+      "parents": ["commentsView.unresolvedIcon"]
+    },
+    "editorCursor.background": {
+      "kind": "null",
+      "source": "src/vs/editor/common/core/editorColorRegistry.ts"
+    },
+    "editorCursor.foreground": {
+      "kind": "root",
+      "source": "src/vs/editor/common/core/editorColorRegistry.ts",
+      "defaultHexes": {
+        "dark": "#AEAFAD"
+      }
+    },
+    "editorError.background": {
+      "kind": "null",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts"
+    },
+    "editorError.border": {
+      "kind": "null",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts"
+    },
+    "editorError.foreground": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts",
+      "defaultHexes": {
+        "dark": "#F14C4C",
+        "light": "#E51400"
+      },
+      "hasRedGreenDefault": true
+    },
+    "editorGhostText.background": {
+      "kind": "null",
+      "source": "src/vs/editor/common/core/editorColorRegistry.ts"
+    },
+    "editorGhostText.border": {
+      "kind": "null",
+      "source": "src/vs/editor/common/core/editorColorRegistry.ts"
+    },
+    "editorGhostText.foreground": {
+      "kind": "root",
+      "source": "src/vs/editor/common/core/editorColorRegistry.ts"
+    },
+    "editorGroup.border": {
+      "kind": "root",
+      "source": "src/vs/workbench/common/theme.ts",
+      "defaultHexes": {
+        "dark": "#444444",
+        "light": "#E7E7E7"
+      }
+    },
+    "editorGroup.dropBackground": {
+      "kind": "root",
+      "source": "src/vs/workbench/common/theme.ts"
+    },
+    "editorGroup.dropIntoPromptBackground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["editorWidget.background"]
+    },
+    "editorGroup.dropIntoPromptBorder": {
+      "kind": "null",
+      "source": "src/vs/workbench/common/theme.ts"
+    },
+    "editorGroup.dropIntoPromptForeground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["editorWidget.foreground"]
+    },
+    "editorGroup.emptyBackground": {
+      "kind": "null",
+      "source": "src/vs/workbench/common/theme.ts"
+    },
+    "editorGroup.focusedEmptyBorder": {
+      "kind": "null",
+      "source": "src/vs/workbench/common/theme.ts"
+    },
+    "editorGroupHeader.border": {
+      "kind": "null",
+      "source": "src/vs/workbench/common/theme.ts"
+    },
+    "editorGroupHeader.connectedTabsBackground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["editorGroupHeader.tabsBackground"]
+    },
+    "editorGroupHeader.noTabsBackground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["editor.background"]
+    },
+    "editorGroupHeader.tabsBackground": {
+      "kind": "root",
+      "source": "src/vs/workbench/common/theme.ts",
+      "defaultHexes": {
+        "dark": "#252526",
+        "light": "#F3F3F3"
+      }
+    },
+    "editorGroupHeader.tabsBorder": {
+      "kind": "null",
+      "source": "src/vs/workbench/common/theme.ts"
+    },
+    "editorGutter.addedBackground": {
+      "kind": "root",
+      "source": "src/vs/workbench/contrib/scm/common/quickDiff.ts",
+      "defaultHexes": {
+        "dark": "#487E02",
+        "light": "#48985D"
+      },
+      "hasRedGreenDefault": true
+    },
+    "editorGutter.addedSecondaryBackground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/scm/common/quickDiff.ts",
+      "parents": ["editorGutter.addedBackground"]
+    },
+    "editorGutter.background": {
+      "kind": "derived",
+      "source": "src/vs/editor/common/core/editorColorRegistry.ts",
+      "parents": ["editor.background"]
+    },
+    "editorGutter.deletedBackground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/scm/common/quickDiff.ts",
+      "parents": ["editorError.foreground"]
+    },
+    "editorGutter.deletedSecondaryBackground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/scm/common/quickDiff.ts",
+      "parents": ["editorGutter.deletedBackground"]
+    },
+    "editorGutter.foldingControlForeground": {
+      "kind": "derived",
+      "source": "src/vs/editor/common/core/editorColorRegistry.ts",
+      "parents": ["icon.foreground"]
+    },
+    "editorGutter.itemBackground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/scm/common/quickDiff.ts",
+      "parents": ["list.inactiveSelectionBackground", "editor.background"]
+    },
+    "editorGutter.itemGlyphForeground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/scm/common/quickDiff.ts",
+      "parents": ["editor.foreground"]
+    },
+    "editorGutter.modifiedBackground": {
+      "kind": "root",
+      "source": "src/vs/workbench/contrib/scm/common/quickDiff.ts",
+      "defaultHexes": {
+        "dark": "#1B81A8",
+        "light": "#2090D3"
+      }
+    },
+    "editorGutter.modifiedSecondaryBackground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/scm/common/quickDiff.ts",
+      "parents": ["editorGutter.modifiedBackground"]
+    },
+    "editorHint.border": {
+      "kind": "null",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts"
+    },
+    "editorHint.foreground": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts",
+      "defaultHexes": {
+        "light": "#6c6c6c"
+      }
+    },
+    "editorHoverWidget.background": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts",
+      "parents": ["editorWidget.background"]
+    },
+    "editorHoverWidget.border": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts",
+      "parents": ["editorWidget.border"]
+    },
+    "editorHoverWidget.foreground": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts",
+      "parents": ["editorWidget.foreground"]
+    },
+    "editorHoverWidget.linkForeground": {
+      "kind": "null",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts"
+    },
+    "editorHoverWidget.statusBarBackground": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts",
+      "parents": ["editorHoverWidget.background"]
+    },
+    "editorIndentGuide.activeBackground": {
+      "kind": "derived",
+      "source": "src/vs/editor/common/core/editorColorRegistry.ts",
+      "parents": ["editorWhitespace.foreground"],
+      "deprecated": true
+    },
+    "editorIndentGuide.activeBackground1": {
+      "kind": "derived",
+      "source": "src/vs/editor/common/core/editorColorRegistry.ts",
+      "parents": ["editorIndentGuide.activeBackground"]
+    },
+    "editorIndentGuide.activeBackground2": {
+      "kind": "root",
+      "source": "src/vs/editor/common/core/editorColorRegistry.ts"
+    },
+    "editorIndentGuide.activeBackground3": {
+      "kind": "root",
+      "source": "src/vs/editor/common/core/editorColorRegistry.ts"
+    },
+    "editorIndentGuide.activeBackground4": {
+      "kind": "root",
+      "source": "src/vs/editor/common/core/editorColorRegistry.ts"
+    },
+    "editorIndentGuide.activeBackground5": {
+      "kind": "root",
+      "source": "src/vs/editor/common/core/editorColorRegistry.ts"
+    },
+    "editorIndentGuide.activeBackground6": {
+      "kind": "root",
+      "source": "src/vs/editor/common/core/editorColorRegistry.ts"
+    },
+    "editorIndentGuide.background": {
+      "kind": "derived",
+      "source": "src/vs/editor/common/core/editorColorRegistry.ts",
+      "parents": ["editorWhitespace.foreground"],
+      "deprecated": true
+    },
+    "editorIndentGuide.background1": {
+      "kind": "derived",
+      "source": "src/vs/editor/common/core/editorColorRegistry.ts",
+      "parents": ["editorIndentGuide.background"]
+    },
+    "editorIndentGuide.background2": {
+      "kind": "root",
+      "source": "src/vs/editor/common/core/editorColorRegistry.ts"
+    },
+    "editorIndentGuide.background3": {
+      "kind": "root",
+      "source": "src/vs/editor/common/core/editorColorRegistry.ts"
+    },
+    "editorIndentGuide.background4": {
+      "kind": "root",
+      "source": "src/vs/editor/common/core/editorColorRegistry.ts"
+    },
+    "editorIndentGuide.background5": {
+      "kind": "root",
+      "source": "src/vs/editor/common/core/editorColorRegistry.ts"
+    },
+    "editorIndentGuide.background6": {
+      "kind": "root",
+      "source": "src/vs/editor/common/core/editorColorRegistry.ts"
+    },
+    "editorInfo.background": {
+      "kind": "null",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts"
+    },
+    "editorInfo.border": {
+      "kind": "null",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts"
+    },
+    "editorInfo.foreground": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts",
+      "defaultHexes": {
+        "dark": "#59a4f9",
+        "light": "#0063d3"
+      }
+    },
+    "editorInlayHint.background": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts",
+      "parents": ["badge.background"]
+    },
+    "editorInlayHint.foreground": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts",
+      "defaultHexes": {
+        "dark": "#969696",
+        "light": "#969696"
+      }
+    },
+    "editorInlayHint.parameterBackground": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts",
+      "parents": ["editorInlayHint.background"]
+    },
+    "editorInlayHint.parameterForeground": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts",
+      "parents": ["editorInlayHint.foreground"]
+    },
+    "editorInlayHint.typeBackground": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts",
+      "parents": ["editorInlayHint.background"]
+    },
+    "editorInlayHint.typeForeground": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts",
+      "parents": ["editorInlayHint.foreground"]
+    },
+    "editorLightBulb.foreground": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts",
+      "defaultHexes": {
+        "dark": "#FFCC00",
+        "light": "#DDB100"
+      }
+    },
+    "editorLightBulbAi.foreground": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts",
+      "parents": ["editorLightBulb.foreground"]
+    },
+    "editorLightBulbAutoFix.foreground": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts",
+      "defaultHexes": {
+        "dark": "#75BEFF",
+        "light": "#007ACC"
+      }
+    },
+    "editorLineNumber.activeForeground": {
+      "kind": "derived",
+      "source": "src/vs/editor/common/core/editorColorRegistry.ts",
+      "parents": ["editorActiveLineNumber.foreground"]
+    },
+    "editorLineNumber.dimmedForeground": {
+      "kind": "null",
+      "source": "src/vs/editor/common/core/editorColorRegistry.ts"
+    },
+    "editorLineNumber.foreground": {
+      "kind": "root",
+      "source": "src/vs/editor/common/core/editorColorRegistry.ts",
+      "defaultHexes": {
+        "dark": "#858585",
+        "light": "#237893"
+      }
+    },
+    "editorLink.activeForeground": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts",
+      "defaultHexes": {
+        "dark": "#4E94CE"
+      }
+    },
+    "editorMinimap.inlineChatInserted": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/inlineChat/common/inlineChat.ts",
+      "parents": ["diffEditor.insertedTextBackground"]
+    },
+    "editorMultiCursor.primary.background": {
+      "kind": "derived",
+      "source": "src/vs/editor/common/core/editorColorRegistry.ts",
+      "parents": ["editorCursor.background"]
+    },
+    "editorMultiCursor.primary.foreground": {
+      "kind": "derived",
+      "source": "src/vs/editor/common/core/editorColorRegistry.ts",
+      "parents": ["editorCursor.foreground"]
+    },
+    "editorMultiCursor.secondary.background": {
+      "kind": "derived",
+      "source": "src/vs/editor/common/core/editorColorRegistry.ts",
+      "parents": ["editorCursor.background"]
+    },
+    "editorMultiCursor.secondary.foreground": {
+      "kind": "derived",
+      "source": "src/vs/editor/common/core/editorColorRegistry.ts",
+      "parents": ["editorCursor.foreground"]
+    },
+    "editorOverviewRuler.addedForeground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/scm/common/quickDiff.ts",
+      "parents": ["editorGutter.addedBackground"]
+    },
+    "editorOverviewRuler.background": {
+      "kind": "null",
+      "source": "src/vs/editor/common/core/editorColorRegistry.ts"
+    },
+    "editorOverviewRuler.border": {
+      "kind": "root",
+      "source": "src/vs/editor/common/core/editorColorRegistry.ts",
+      "defaultHexes": {
+        "dark": "#7f7f7f4d",
+        "light": "#7f7f7f4d"
+      }
+    },
+    "editorOverviewRuler.commonContentForeground": {
+      "kind": "hybrid",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts",
+      "parents": ["merge.commonHeaderBackground"]
+    },
+    "editorOverviewRuler.currentContentForeground": {
+      "kind": "hybrid",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts",
+      "parents": ["merge.currentHeaderBackground"]
+    },
+    "editorOverviewRuler.deletedForeground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/scm/common/quickDiff.ts",
+      "parents": ["editorGutter.deletedBackground"]
+    },
+    "editorOverviewRuler.errorForeground": {
+      "kind": "root",
+      "source": "src/vs/editor/common/core/editorColorRegistry.ts"
+    },
+    "editorOverviewRuler.findMatchForeground": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts",
+      "defaultHexes": {
+        "dark": "#d186167e",
+        "light": "#d186167e"
+      }
+    },
+    "editorOverviewRuler.incomingContentForeground": {
+      "kind": "hybrid",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts",
+      "parents": ["merge.incomingHeaderBackground"]
+    },
+    "editorOverviewRuler.infoForeground": {
+      "kind": "derived",
+      "source": "src/vs/editor/common/core/editorColorRegistry.ts",
+      "parents": ["editorInfo.foreground"]
+    },
+    "editorOverviewRuler.inlineChatInserted": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/inlineChat/common/inlineChat.ts",
+      "parents": ["diffEditor.insertedTextBackground"]
+    },
+    "editorOverviewRuler.inlineChatRemoved": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/inlineChat/common/inlineChat.ts",
+      "parents": ["diffEditor.removedTextBackground"]
+    },
+    "editorOverviewRuler.modifiedForeground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/scm/common/quickDiff.ts",
+      "parents": ["editorGutter.modifiedBackground"]
+    },
+    "editorOverviewRuler.rangeHighlightForeground": {
+      "kind": "root",
+      "source": "src/vs/editor/common/core/editorColorRegistry.ts"
+    },
+    "editorOverviewRuler.selectionHighlightForeground": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts"
+    },
+    "editorOverviewRuler.warningForeground": {
+      "kind": "derived",
+      "source": "src/vs/editor/common/core/editorColorRegistry.ts",
+      "parents": ["editorWarning.foreground"]
+    },
+    "editorOverviewRuler.wordHighlightForeground": {
+      "kind": "root",
+      "source": "src/vs/editor/contrib/wordHighlighter/browser/highlightDecorations.ts"
+    },
+    "editorOverviewRuler.wordHighlightStrongForeground": {
+      "kind": "root",
+      "source": "src/vs/editor/contrib/wordHighlighter/browser/highlightDecorations.ts"
+    },
+    "editorOverviewRuler.wordHighlightTextForeground": {
+      "kind": "derived",
+      "source": "src/vs/editor/contrib/wordHighlighter/browser/highlightDecorations.ts",
+      "parents": ["editorOverviewRuler.selectionHighlightForeground"]
+    },
+    "editorPane.background": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["editor.background"]
+    },
+    "editorRuler.foreground": {
+      "kind": "root",
+      "source": "src/vs/editor/common/core/editorColorRegistry.ts",
+      "defaultHexes": {
+        "dark": "#5A5A5A"
+      }
+    },
+    "editorStickyScroll.background": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts",
+      "parents": ["editor.background"]
+    },
+    "editorStickyScroll.border": {
+      "kind": "null",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts"
+    },
+    "editorStickyScroll.shadow": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts",
+      "parents": ["scrollbar.shadow"]
+    },
+    "editorStickyScrollGutter.background": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts",
+      "parents": ["editor.background"]
+    },
+    "editorStickyScrollHover.background": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts",
+      "defaultHexes": {
+        "dark": "#2A2D2E",
+        "light": "#F0F0F0"
+      }
+    },
+    "editorSuggestWidget.background": {
+      "kind": "derived",
+      "source": "src/vs/editor/contrib/suggest/browser/suggestWidget.ts",
+      "parents": ["editorWidget.background"]
+    },
+    "editorSuggestWidget.border": {
+      "kind": "derived",
+      "source": "src/vs/editor/contrib/suggest/browser/suggestWidget.ts",
+      "parents": ["editorWidget.border"]
+    },
+    "editorSuggestWidget.focusHighlightForeground": {
+      "kind": "root",
+      "source": "src/vs/editor/contrib/suggest/browser/suggestWidget.ts"
+    },
+    "editorSuggestWidget.focusOutline": {
+      "kind": "derived",
+      "source": "src/vs/editor/contrib/suggest/browser/suggestWidget.ts",
+      "parents": ["contrastActiveBorder"]
+    },
+    "editorSuggestWidget.foreground": {
+      "kind": "derived",
+      "source": "src/vs/editor/contrib/suggest/browser/suggestWidget.ts",
+      "parents": ["editor.foreground"]
+    },
+    "editorSuggestWidget.highlightForeground": {
+      "kind": "derived",
+      "source": "src/vs/editor/contrib/suggest/browser/suggestWidget.ts",
+      "parents": ["list.highlightForeground"]
+    },
+    "editorSuggestWidget.selectedBackground": {
+      "kind": "derived",
+      "source": "src/vs/editor/contrib/suggest/browser/suggestWidget.ts",
+      "parents": ["quickInputList.focusBackground"]
+    },
+    "editorSuggestWidget.selectedForeground": {
+      "kind": "derived",
+      "source": "src/vs/editor/contrib/suggest/browser/suggestWidget.ts",
+      "parents": ["quickInputList.focusForeground"]
+    },
+    "editorSuggestWidget.selectedIconForeground": {
+      "kind": "derived",
+      "source": "src/vs/editor/contrib/suggest/browser/suggestWidget.ts",
+      "parents": ["quickInputList.focusIconForeground"]
+    },
+    "editorSuggestWidgetStatus.foreground": {
+      "kind": "derived",
+      "source": "src/vs/editor/contrib/suggest/browser/suggestWidget.ts",
+      "parents": ["editorSuggestWidget.foreground"]
+    },
+    "editorUnicodeHighlight.background": {
+      "kind": "derived",
+      "source": "src/vs/editor/common/core/editorColorRegistry.ts",
+      "parents": ["editorWarning.background"]
+    },
+    "editorUnicodeHighlight.border": {
+      "kind": "derived",
+      "source": "src/vs/editor/common/core/editorColorRegistry.ts",
+      "parents": ["editorWarning.foreground"]
+    },
+    "editorUnnecessaryCode.border": {
+      "kind": "null",
+      "source": "src/vs/editor/common/core/editorColorRegistry.ts"
+    },
+    "editorUnnecessaryCode.opacity": {
+      "kind": "root",
+      "source": "src/vs/editor/common/core/editorColorRegistry.ts"
+    },
+    "editorWarning.background": {
+      "kind": "null",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts"
+    },
+    "editorWarning.border": {
+      "kind": "null",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts"
+    },
+    "editorWarning.foreground": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts",
+      "defaultHexes": {
+        "dark": "#CCA700",
+        "light": "#BF8803"
+      }
+    },
+    "editorWhitespace.foreground": {
+      "kind": "root",
+      "source": "src/vs/editor/common/core/editorColorRegistry.ts",
+      "defaultHexes": {
+        "dark": "#e3e4e229",
+        "light": "#33333333"
+      }
+    },
+    "editorWidget.background": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts",
+      "defaultHexes": {
+        "dark": "#252526",
+        "light": "#F3F3F3"
+      }
+    },
+    "editorWidget.border": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts",
+      "parents": ["editorWidget.foreground"]
+    },
+    "editorWidget.foreground": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts",
+      "parents": ["foreground"]
+    },
+    "editorWidget.resizeBorder": {
+      "kind": "null",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts"
+    },
+    "editorWordWrapIndicator.foreground": {
+      "kind": "derived",
+      "source": "src/vs/editor/common/core/editorColorRegistry.ts",
+      "parents": ["editorWhitespace.foreground"]
+    },
+    "errorForeground": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/baseColors.ts",
+      "defaultHexes": {
+        "dark": "#F48771",
+        "light": "#A1260D"
+      },
+      "hasRedGreenDefault": true
+    },
+    "extensionBadge.remoteBackground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["activityBarBadge.background"]
+    },
+    "extensionBadge.remoteForeground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["activityBarBadge.foreground"]
+    },
+    "extensionButton.background": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/extensions/browser/extensionsActions.ts",
+      "parents": ["button.secondaryBackground"]
+    },
+    "extensionButton.border": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/extensions/browser/extensionsActions.ts",
+      "parents": ["button.secondaryBorder"]
+    },
+    "extensionButton.foreground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/extensions/browser/extensionsActions.ts",
+      "parents": ["button.secondaryForeground"]
+    },
+    "extensionButton.hoverBackground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/extensions/browser/extensionsActions.ts",
+      "parents": ["button.secondaryHoverBackground"]
+    },
+    "extensionButton.prominentBackground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/extensions/browser/extensionsActions.ts",
+      "parents": ["button.background"]
+    },
+    "extensionButton.prominentForeground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/extensions/browser/extensionsActions.ts",
+      "parents": ["button.foreground"]
+    },
+    "extensionButton.prominentHoverBackground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/extensions/browser/extensionsActions.ts",
+      "parents": ["button.hoverBackground"]
+    },
+    "extensionButton.separator": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/extensions/browser/extensionsActions.ts",
+      "parents": ["button.separator"]
+    },
+    "extensionIcon.preReleaseForeground": {
+      "kind": "root",
+      "source": "src/vs/workbench/contrib/extensions/browser/extensionsWidgets.ts",
+      "defaultHexes": {
+        "dark": "#1d9271",
+        "light": "#1d9271"
+      }
+    },
+    "extensionIcon.privateForeground": {
+      "kind": "root",
+      "source": "src/vs/workbench/contrib/extensions/browser/extensionsWidgets.ts",
+      "defaultHexes": {
+        "dark": "#ffffff60",
+        "light": "#00000060"
+      }
+    },
+    "extensionIcon.sponsorForeground": {
+      "kind": "root",
+      "source": "src/vs/workbench/contrib/extensions/browser/extensionsWidgets.ts",
+      "defaultHexes": {
+        "dark": "#D758B3",
+        "light": "#B51E78"
+      },
+      "hasRedGreenDefault": true
+    },
+    "extensionIcon.starForeground": {
+      "kind": "root",
+      "source": "src/vs/workbench/contrib/extensions/browser/extensionsWidgets.ts",
+      "defaultHexes": {
+        "dark": "#FF8E00",
+        "light": "#DF6100"
+      }
+    },
+    "focusBorder": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/baseColors.ts",
+      "defaultHexes": {
+        "dark": "#007FD4",
+        "light": "#0090F1"
+      }
+    },
+    "foreground": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/baseColors.ts",
+      "defaultHexes": {
+        "dark": "#CCCCCC",
+        "light": "#616161"
+      }
+    },
+    "git.blame.editorDecorationForeground": {
+      "kind": "derived",
+      "source": "extensions/git/package.json",
+      "parents": ["editorInlayHint.foreground"]
+    },
+    "gitDecoration.addedResourceForeground": {
+      "kind": "root",
+      "source": "extensions/git/package.json",
+      "defaultHexes": {
+        "dark": "#81b88b",
+        "light": "#587c0c"
+      },
+      "hasRedGreenDefault": true
+    },
+    "gitDecoration.conflictingResourceForeground": {
+      "kind": "root",
+      "source": "extensions/git/package.json",
+      "defaultHexes": {
+        "dark": "#e4676b",
+        "light": "#ad0707"
+      },
+      "hasRedGreenDefault": true
+    },
+    "gitDecoration.deletedResourceForeground": {
+      "kind": "root",
+      "source": "extensions/git/package.json",
+      "defaultHexes": {
+        "dark": "#c74e39",
+        "light": "#ad0707"
+      },
+      "hasRedGreenDefault": true
+    },
+    "gitDecoration.ignoredResourceForeground": {
+      "kind": "root",
+      "source": "extensions/git/package.json",
+      "defaultHexes": {
+        "dark": "#8C8C8C",
+        "light": "#8E8E90"
+      }
+    },
+    "gitDecoration.modifiedResourceForeground": {
+      "kind": "root",
+      "source": "extensions/git/package.json",
+      "defaultHexes": {
+        "dark": "#E2C08D",
+        "light": "#895503"
+      }
+    },
+    "gitDecoration.renamedResourceForeground": {
+      "kind": "root",
+      "source": "extensions/git/package.json",
+      "defaultHexes": {
+        "dark": "#73C991",
+        "light": "#007100"
+      },
+      "hasRedGreenDefault": true
+    },
+    "gitDecoration.stageDeletedResourceForeground": {
+      "kind": "root",
+      "source": "extensions/git/package.json",
+      "defaultHexes": {
+        "dark": "#c74e39",
+        "light": "#ad0707"
+      },
+      "hasRedGreenDefault": true
+    },
+    "gitDecoration.stageModifiedResourceForeground": {
+      "kind": "root",
+      "source": "extensions/git/package.json",
+      "defaultHexes": {
+        "dark": "#E2C08D",
+        "light": "#895503"
+      }
+    },
+    "gitDecoration.submoduleResourceForeground": {
+      "kind": "root",
+      "source": "extensions/git/package.json",
+      "defaultHexes": {
+        "dark": "#8db9e2",
+        "light": "#1258a7"
+      }
+    },
+    "gitDecoration.untrackedResourceForeground": {
+      "kind": "root",
+      "source": "extensions/git/package.json",
+      "defaultHexes": {
+        "dark": "#73C991",
+        "light": "#007100"
+      },
+      "hasRedGreenDefault": true
+    },
+    "icon.foreground": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/baseColors.ts",
+      "defaultHexes": {
+        "dark": "#C5C5C5",
+        "light": "#424242"
+      }
+    },
+    "inlineChat.background": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/inlineChat/common/inlineChat.ts",
+      "parents": ["editorWidget.background"]
+    },
+    "inlineChat.border": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/inlineChat/common/inlineChat.ts",
+      "parents": ["editorWidget.border"]
+    },
+    "inlineChat.foreground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/inlineChat/common/inlineChat.ts",
+      "parents": ["editorWidget.foreground"]
+    },
+    "inlineChat.shadow": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/inlineChat/common/inlineChat.ts",
+      "parents": ["widget.shadow"]
+    },
+    "inlineChatDiff.inserted": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/inlineChat/common/inlineChat.ts",
+      "parents": ["diffEditor.insertedTextBackground"]
+    },
+    "inlineChatDiff.removed": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/inlineChat/common/inlineChat.ts",
+      "parents": ["diffEditor.removedTextBackground"]
+    },
+    "inlineChatInput.background": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/inlineChat/common/inlineChat.ts",
+      "parents": ["input.background"]
+    },
+    "inlineChatInput.border": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/inlineChat/common/inlineChat.ts",
+      "parents": ["editorWidget.border"]
+    },
+    "inlineChatInput.focusBorder": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/inlineChat/common/inlineChat.ts",
+      "parents": ["focusBorder"]
+    },
+    "inlineChatInput.placeholderForeground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/inlineChat/common/inlineChat.ts",
+      "parents": ["input.placeholderForeground"]
+    },
+    "input.background": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/inputColors.ts",
+      "defaultHexes": {
+        "dark": "#3C3C3C"
+      }
+    },
+    "input.border": {
+      "kind": "null",
+      "source": "src/vs/platform/theme/common/colors/inputColors.ts"
+    },
+    "input.foreground": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/inputColors.ts",
+      "parents": ["foreground"]
+    },
+    "input.placeholderForeground": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/inputColors.ts",
+      "parents": ["foreground"]
+    },
+    "inputOption.activeBackground": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/inputColors.ts",
+      "parents": ["focusBorder"]
+    },
+    "inputOption.activeBorder": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/inputColors.ts",
+      "defaultHexes": {
+        "dark": "#007ACC",
+        "light": "#007ACC"
+      }
+    },
+    "inputOption.activeForeground": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/inputColors.ts"
+    },
+    "inputOption.hoverBackground": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/inputColors.ts",
+      "defaultHexes": {
+        "dark": "#5a5d5e80",
+        "light": "#b8b8b850"
+      }
+    },
+    "inputValidation.errorBackground": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/inputColors.ts",
+      "defaultHexes": {
+        "dark": "#5A1D1D",
+        "light": "#F2DEDE"
+      },
+      "hasRedGreenDefault": true
+    },
+    "inputValidation.errorBorder": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/inputColors.ts",
+      "defaultHexes": {
+        "dark": "#BE1100",
+        "light": "#BE1100"
+      },
+      "hasRedGreenDefault": true
+    },
+    "inputValidation.errorForeground": {
+      "kind": "null",
+      "source": "src/vs/platform/theme/common/colors/inputColors.ts"
+    },
+    "inputValidation.infoBackground": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/inputColors.ts",
+      "defaultHexes": {
+        "dark": "#063B49",
+        "light": "#D6ECF2"
+      }
+    },
+    "inputValidation.infoBorder": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/inputColors.ts",
+      "defaultHexes": {
+        "dark": "#007acc",
+        "light": "#007acc"
+      }
+    },
+    "inputValidation.infoForeground": {
+      "kind": "null",
+      "source": "src/vs/platform/theme/common/colors/inputColors.ts"
+    },
+    "inputValidation.warningBackground": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/inputColors.ts",
+      "defaultHexes": {
+        "dark": "#352A05",
+        "light": "#F6F5D2"
+      }
+    },
+    "inputValidation.warningBorder": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/inputColors.ts",
+      "defaultHexes": {
+        "dark": "#B89500",
+        "light": "#B89500"
+      }
+    },
+    "inputValidation.warningForeground": {
+      "kind": "null",
+      "source": "src/vs/platform/theme/common/colors/inputColors.ts"
+    },
+    "keybindingLabel.background": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/inputColors.ts"
+    },
+    "keybindingLabel.border": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/inputColors.ts"
+    },
+    "keybindingLabel.bottomBorder": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/inputColors.ts"
+    },
+    "keybindingLabel.foreground": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/inputColors.ts"
+    },
+    "list.activeSelectionBackground": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/listColors.ts",
+      "defaultHexes": {
+        "dark": "#04395E",
+        "light": "#0060C0"
+      }
+    },
+    "list.activeSelectionForeground": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/listColors.ts"
+    },
+    "list.activeSelectionIconForeground": {
+      "kind": "null",
+      "source": "src/vs/platform/theme/common/colors/listColors.ts"
+    },
+    "list.deemphasizedForeground": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/listColors.ts",
+      "defaultHexes": {
+        "dark": "#8C8C8C",
+        "light": "#8E8E90"
+      }
+    },
+    "list.dropBackground": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/listColors.ts",
+      "defaultHexes": {
+        "dark": "#062F4A",
+        "light": "#D6EBFF"
+      }
+    },
+    "list.dropBetweenBackground": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/listColors.ts",
+      "parents": ["icon.foreground"]
+    },
+    "list.errorForeground": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/listColors.ts",
+      "defaultHexes": {
+        "dark": "#F88070",
+        "light": "#B01011"
+      },
+      "hasRedGreenDefault": true
+    },
+    "list.filterMatchBackground": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/listColors.ts",
+      "parents": ["editor.findMatchHighlightBackground"]
+    },
+    "list.filterMatchBorder": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/listColors.ts",
+      "parents": ["editor.findMatchHighlightBorder"]
+    },
+    "list.focusAndSelectionOutline": {
+      "kind": "null",
+      "source": "src/vs/platform/theme/common/colors/listColors.ts"
+    },
+    "list.focusBackground": {
+      "kind": "null",
+      "source": "src/vs/platform/theme/common/colors/listColors.ts"
+    },
+    "list.focusForeground": {
+      "kind": "null",
+      "source": "src/vs/platform/theme/common/colors/listColors.ts"
+    },
+    "list.focusHighlightForeground": {
+      "kind": "hybrid",
+      "source": "src/vs/platform/theme/common/colors/listColors.ts",
+      "parents": ["list.highlightForeground", "list.activeSelectionBackground"]
+    },
+    "list.focusOutline": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/listColors.ts",
+      "parents": ["focusBorder"]
+    },
+    "list.highlightForeground": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/listColors.ts",
+      "defaultHexes": {
+        "dark": "#2AAAFF",
+        "light": "#0066BF"
+      }
+    },
+    "list.hoverBackground": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/listColors.ts",
+      "defaultHexes": {
+        "dark": "#2A2D2E",
+        "light": "#F0F0F0"
+      }
+    },
+    "list.hoverForeground": {
+      "kind": "null",
+      "source": "src/vs/platform/theme/common/colors/listColors.ts"
+    },
+    "list.inactiveFocusBackground": {
+      "kind": "null",
+      "source": "src/vs/platform/theme/common/colors/listColors.ts"
+    },
+    "list.inactiveFocusOutline": {
+      "kind": "null",
+      "source": "src/vs/platform/theme/common/colors/listColors.ts"
+    },
+    "list.inactiveSelectionBackground": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/listColors.ts",
+      "defaultHexes": {
+        "dark": "#37373D",
+        "light": "#E4E6F1"
+      }
+    },
+    "list.inactiveSelectionForeground": {
+      "kind": "null",
+      "source": "src/vs/platform/theme/common/colors/listColors.ts"
+    },
+    "list.inactiveSelectionIconForeground": {
+      "kind": "null",
+      "source": "src/vs/platform/theme/common/colors/listColors.ts"
+    },
+    "list.invalidItemForeground": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/listColors.ts",
+      "defaultHexes": {
+        "dark": "#B89500",
+        "light": "#B89500"
+      }
+    },
+    "list.warningForeground": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/listColors.ts",
+      "defaultHexes": {
+        "dark": "#CCA700",
+        "light": "#855F00"
+      }
+    },
+    "listFilterWidget.background": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/listColors.ts",
+      "parents": ["editorWidget.background"]
+    },
+    "listFilterWidget.noMatchesOutline": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/listColors.ts",
+      "defaultHexes": {
+        "dark": "#BE1100",
+        "light": "#BE1100"
+      },
+      "hasRedGreenDefault": true
+    },
+    "listFilterWidget.outline": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/listColors.ts"
+    },
+    "listFilterWidget.shadow": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/listColors.ts",
+      "parents": ["widget.shadow"]
+    },
+    "menu.background": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/menuColors.ts",
+      "parents": ["dropdown.background"]
+    },
+    "menu.border": {
+      "kind": "null",
+      "source": "src/vs/platform/theme/common/colors/menuColors.ts"
+    },
+    "menu.foreground": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/menuColors.ts",
+      "parents": ["dropdown.foreground"]
+    },
+    "menu.selectionBackground": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/menuColors.ts",
+      "parents": ["list.activeSelectionBackground"]
+    },
+    "menu.selectionBorder": {
+      "kind": "null",
+      "source": "src/vs/platform/theme/common/colors/menuColors.ts"
+    },
+    "menu.selectionForeground": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/menuColors.ts",
+      "parents": ["list.activeSelectionForeground"]
+    },
+    "menu.separatorBackground": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/menuColors.ts",
+      "parents": ["foreground"]
+    },
+    "menubar.selectionBackground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["toolbar.hoverBackground"]
+    },
+    "menubar.selectionBorder": {
+      "kind": "null",
+      "source": "src/vs/workbench/common/theme.ts"
+    },
+    "menubar.selectionForeground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["titleBar.activeForeground"]
+    },
+    "merge.border": {
+      "kind": "null",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts"
+    },
+    "merge.commonContentBackground": {
+      "kind": "hybrid",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts",
+      "parents": ["merge.commonHeaderBackground"]
+    },
+    "merge.commonHeaderBackground": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts"
+    },
+    "merge.currentContentBackground": {
+      "kind": "hybrid",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts",
+      "parents": ["merge.currentHeaderBackground"]
+    },
+    "merge.currentHeaderBackground": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts"
+    },
+    "merge.incomingContentBackground": {
+      "kind": "hybrid",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts",
+      "parents": ["merge.incomingHeaderBackground"]
+    },
+    "merge.incomingHeaderBackground": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts"
+    },
+    "minimap.background": {
+      "kind": "null",
+      "source": "src/vs/platform/theme/common/colors/minimapColors.ts"
+    },
+    "minimap.errorHighlight": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/minimapColors.ts"
+    },
+    "minimap.findMatchHighlight": {
+      "kind": "hybrid",
+      "source": "src/vs/platform/theme/common/colors/minimapColors.ts",
+      "parents": ["editorOverviewRuler.findMatchForeground"]
+    },
+    "minimap.foregroundOpacity": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/minimapColors.ts"
+    },
+    "minimap.infoHighlight": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/minimapColors.ts",
+      "parents": ["editorInfo.foreground"]
+    },
+    "minimap.selectionHighlight": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/minimapColors.ts",
+      "parents": ["editor.selectionBackground"]
+    },
+    "minimap.selectionOccurrenceHighlight": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/minimapColors.ts",
+      "parents": ["editor.selectionHighlightBackground"]
+    },
+    "minimap.warningHighlight": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/minimapColors.ts",
+      "parents": ["editorWarning.foreground"]
+    },
+    "minimapGutter.addedBackground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/scm/common/quickDiff.ts",
+      "parents": ["editorGutter.addedBackground"]
+    },
+    "minimapGutter.deletedBackground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/scm/common/quickDiff.ts",
+      "parents": ["editorGutter.deletedBackground"]
+    },
+    "minimapGutter.modifiedBackground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/scm/common/quickDiff.ts",
+      "parents": ["editorGutter.modifiedBackground"]
+    },
+    "minimapSlider.activeBackground": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/minimapColors.ts",
+      "parents": ["scrollbarSlider.activeBackground"]
+    },
+    "minimapSlider.background": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/minimapColors.ts",
+      "parents": ["scrollbarSlider.background"]
+    },
+    "minimapSlider.hoverBackground": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/minimapColors.ts",
+      "parents": ["scrollbarSlider.hoverBackground"]
+    },
+    "modernActivityBar.activeBackground": {
+      "kind": "null",
+      "source": "src/vs/workbench/common/theme.ts",
+      "deprecated": true
+    },
+    "modernActivityBar.activeForeground": {
+      "kind": "null",
+      "source": "src/vs/workbench/common/theme.ts",
+      "deprecated": true
+    },
+    "modernActivityBar.background": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["activityBar.background"]
+    },
+    "modernActivityBar.border": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["surface.border"]
+    },
+    "modernActivityBar.hoverBackground": {
+      "kind": "null",
+      "source": "src/vs/workbench/common/theme.ts",
+      "deprecated": true
+    },
+    "modernActivityBar.hoverForeground": {
+      "kind": "null",
+      "source": "src/vs/workbench/common/theme.ts",
+      "deprecated": true
+    },
+    "modernActivityBar.inactiveBackground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["modernActivityBar.background"]
+    },
+    "modernActivityBarItem.activeBackground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": [
+        "modernActivityBar.activeBackground",
+        "modernTab.activeBackground"
+      ]
+    },
+    "modernActivityBarItem.activeForeground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": [
+        "modernActivityBar.activeForeground",
+        "modernTab.activeForeground"
+      ]
+    },
+    "modernActivityBarItem.hoverBackground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": [
+        "modernActivityBar.hoverBackground",
+        "modernTab.hoverBackground"
+      ]
+    },
+    "modernActivityBarItem.hoverForeground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": [
+        "modernActivityBar.hoverForeground",
+        "modernTab.hoverForeground"
+      ]
+    },
+    "modernEditorTab.activeActionBackground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["modernEditorTab.activeBackground", "editor.background"]
+    },
+    "modernEditorTab.activeBackground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["modernTab.activeBackground"]
+    },
+    "modernEditorTab.activeForeground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["modernTab.activeForeground"]
+    },
+    "modernEditorTab.activeHoverActionBackground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["modernEditorTab.activeHoverBackground", "editor.background"]
+    },
+    "modernEditorTab.activeHoverBackground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["modernEditorTab.hoverBackground"]
+    },
+    "modernEditorTab.hoverActionBackground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["modernEditorTab.hoverBackground", "editor.background"]
+    },
+    "modernEditorTab.hoverBackground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["modernTab.hoverBackground"]
+    },
+    "modernEditorTab.hoverForeground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["modernTab.hoverForeground"]
+    },
+    "modernEditorTab.inactiveBackground": {
+      "kind": "root",
+      "source": "src/vs/workbench/common/theme.ts"
+    },
+    "modernEditorTab.selectedActionBackground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["tab.selectedBackground", "editor.background"]
+    },
+    "modernPanel.border": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["surface.border"]
+    },
+    "modernSash.gripForeground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["foreground"]
+    },
+    "modernSideBar.background": {
+      "kind": "null",
+      "source": "src/vs/workbench/common/theme.ts"
+    },
+    "modernSideBar.border": {
+      "kind": "null",
+      "source": "src/vs/workbench/common/theme.ts"
+    },
+    "modernSideBar.foreground": {
+      "kind": "null",
+      "source": "src/vs/workbench/common/theme.ts"
+    },
+    "modernTab.activeBackground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["list.inactiveSelectionBackground"]
+    },
+    "modernTab.activeForeground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["list.inactiveSelectionForeground", "foreground"]
+    },
+    "modernTab.hoverBackground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["list.hoverBackground"]
+    },
+    "modernTab.hoverForeground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["list.hoverForeground", "foreground"]
+    },
+    "modernUI.inactiveShellBackground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["titleBar.inactiveBackground"]
+    },
+    "modernUI.shellBackground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["titleBar.activeBackground"]
+    },
+    "notebook.cellBorderColor": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/notebook/browser/notebookEditorWidget.ts",
+      "parents": ["list.inactiveSelectionBackground"]
+    },
+    "notebook.cellEditorBackground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/notebook/browser/notebookEditorWidget.ts",
+      "parents": ["sideBar.background"]
+    },
+    "notebook.cellHoverBackground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/notebook/browser/notebookEditorWidget.ts",
+      "parents": ["notebook.focusedCellBackground"]
+    },
+    "notebook.cellInsertionIndicator": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/notebook/browser/notebookEditorWidget.ts",
+      "parents": ["focusBorder"]
+    },
+    "notebook.cellStatusBarItemHoverBackground": {
+      "kind": "root",
+      "source": "src/vs/workbench/contrib/notebook/browser/notebookEditorWidget.ts"
+    },
+    "notebook.cellToolbarSeparator": {
+      "kind": "root",
+      "source": "src/vs/workbench/contrib/notebook/browser/notebookEditorWidget.ts"
+    },
+    "notebook.editorBackground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/notebook/browser/notebookEditorWidget.ts",
+      "parents": ["editorPane.background"]
+    },
+    "notebook.focusedCellBackground": {
+      "kind": "null",
+      "source": "src/vs/workbench/contrib/notebook/browser/notebookEditorWidget.ts"
+    },
+    "notebook.focusedCellBorder": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/notebook/browser/notebookEditorWidget.ts",
+      "parents": ["focusBorder"]
+    },
+    "notebook.focusedEditorBorder": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/notebook/browser/notebookEditorWidget.ts",
+      "parents": ["focusBorder"]
+    },
+    "notebook.inactiveFocusedCellBorder": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/notebook/browser/notebookEditorWidget.ts",
+      "parents": ["notebook.cellBorderColor"]
+    },
+    "notebook.inactiveSelectedCellBorder": {
+      "kind": "null",
+      "source": "src/vs/workbench/contrib/notebook/browser/notebookEditorWidget.ts"
+    },
+    "notebook.outputContainerBackgroundColor": {
+      "kind": "null",
+      "source": "src/vs/workbench/contrib/notebook/browser/notebookEditorWidget.ts"
+    },
+    "notebook.outputContainerBorderColor": {
+      "kind": "null",
+      "source": "src/vs/workbench/contrib/notebook/browser/notebookEditorWidget.ts"
+    },
+    "notebook.selectedCellBackground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/notebook/browser/notebookEditorWidget.ts",
+      "parents": ["list.inactiveSelectionBackground"]
+    },
+    "notebook.selectedCellBorder": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/notebook/browser/notebookEditorWidget.ts",
+      "parents": ["notebook.cellBorderColor"]
+    },
+    "notebook.symbolHighlightBackground": {
+      "kind": "root",
+      "source": "src/vs/workbench/contrib/notebook/browser/notebookEditorWidget.ts"
+    },
+    "notebookEditorOverviewRuler.runningCellForeground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/notebook/browser/notebookEditorWidget.ts",
+      "parents": ["debugIcon.startForeground"]
+    },
+    "notebookScrollbarSlider.activeBackground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/notebook/browser/notebookEditorWidget.ts",
+      "parents": ["scrollbarSlider.activeBackground"]
+    },
+    "notebookScrollbarSlider.background": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/notebook/browser/notebookEditorWidget.ts",
+      "parents": ["scrollbarSlider.background"]
+    },
+    "notebookScrollbarSlider.hoverBackground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/notebook/browser/notebookEditorWidget.ts",
+      "parents": ["scrollbarSlider.hoverBackground"]
+    },
+    "notebookStatusErrorIcon.foreground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/notebook/browser/notebookEditorWidget.ts",
+      "parents": ["errorForeground"]
+    },
+    "notebookStatusRunningIcon.foreground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/notebook/browser/notebookEditorWidget.ts",
+      "parents": ["foreground"]
+    },
+    "notebookStatusSuccessIcon.foreground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/notebook/browser/notebookEditorWidget.ts",
+      "parents": ["debugIcon.startForeground"]
+    },
+    "notificationCenter.border": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["widget.border"]
+    },
+    "notificationCenterHeader.background": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["notifications.background"]
+    },
+    "notificationCenterHeader.foreground": {
+      "kind": "null",
+      "source": "src/vs/workbench/common/theme.ts"
+    },
+    "notificationLink.foreground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["textLink.foreground"]
+    },
+    "notifications.background": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["editorWidget.background"]
+    },
+    "notifications.border": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["notificationCenterHeader.background"]
+    },
+    "notifications.foreground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["editorWidget.foreground"]
+    },
+    "notificationsErrorIcon.foreground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["editorError.foreground"]
+    },
+    "notificationsInfoIcon.foreground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["editorInfo.foreground"]
+    },
+    "notificationsWarningIcon.foreground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["editorWarning.foreground"]
+    },
+    "notificationToast.border": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["widget.border"]
+    },
+    "outputView.background": {
+      "kind": "null",
+      "source": "src/vs/workbench/common/theme.ts"
+    },
+    "outputViewStickyScroll.background": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["outputView.background"]
+    },
+    "panel.background": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["editor.background"]
+    },
+    "panel.border": {
+      "kind": "root",
+      "source": "src/vs/workbench/common/theme.ts"
+    },
+    "panel.dropBorder": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["panelTitle.activeForeground"]
+    },
+    "panelInput.border": {
+      "kind": "hybrid",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["input.border"]
+    },
+    "panelSection.border": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["panel.border"]
+    },
+    "panelSection.dropBackground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["editorGroup.dropBackground"]
+    },
+    "panelSectionHeader.background": {
+      "kind": "root",
+      "source": "src/vs/workbench/common/theme.ts"
+    },
+    "panelSectionHeader.border": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["contrastBorder"]
+    },
+    "panelSectionHeader.foreground": {
+      "kind": "null",
+      "source": "src/vs/workbench/common/theme.ts"
+    },
+    "panelStickyScroll.background": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["panel.background"]
+    },
+    "panelStickyScroll.border": {
+      "kind": "null",
+      "source": "src/vs/workbench/common/theme.ts"
+    },
+    "panelStickyScroll.shadow": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["scrollbar.shadow"]
+    },
+    "panelTitle.activeBorder": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["panelTitle.activeForeground"]
+    },
+    "panelTitle.activeForeground": {
+      "kind": "root",
+      "source": "src/vs/workbench/common/theme.ts",
+      "defaultHexes": {
+        "dark": "#E7E7E7",
+        "light": "#424242"
+      }
+    },
+    "panelTitle.border": {
+      "kind": "null",
+      "source": "src/vs/workbench/common/theme.ts"
+    },
+    "panelTitle.connectedTabsBorder": {
+      "kind": "null",
+      "source": "src/vs/workbench/common/theme.ts"
+    },
+    "panelTitle.inactiveForeground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["panelTitle.activeForeground"]
+    },
+    "panelTitleBadge.background": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["activityBarBadge.background"]
+    },
+    "panelTitleBadge.foreground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["activityBarBadge.foreground"]
+    },
+    "peekView.border": {
+      "kind": "derived",
+      "source": "src/vs/editor/contrib/peekView/browser/peekView.ts",
+      "parents": ["editorInfo.foreground"]
+    },
+    "peekViewEditor.background": {
+      "kind": "root",
+      "source": "src/vs/editor/contrib/peekView/browser/peekView.ts",
+      "defaultHexes": {
+        "dark": "#001F33",
+        "light": "#F2F8FC"
+      }
+    },
+    "peekViewEditor.matchHighlightBackground": {
+      "kind": "root",
+      "source": "src/vs/editor/contrib/peekView/browser/peekView.ts",
+      "defaultHexes": {
+        "dark": "#ff8f0099",
+        "light": "#f5d802de"
+      }
+    },
+    "peekViewEditor.matchHighlightBorder": {
+      "kind": "null",
+      "source": "src/vs/editor/contrib/peekView/browser/peekView.ts"
+    },
+    "peekViewEditorGutter.background": {
+      "kind": "derived",
+      "source": "src/vs/editor/contrib/peekView/browser/peekView.ts",
+      "parents": ["peekViewEditor.background"]
+    },
+    "peekViewEditorStickyScroll.background": {
+      "kind": "derived",
+      "source": "src/vs/editor/contrib/peekView/browser/peekView.ts",
+      "parents": ["peekViewEditor.background"]
+    },
+    "peekViewEditorStickyScrollGutter.background": {
+      "kind": "derived",
+      "source": "src/vs/editor/contrib/peekView/browser/peekView.ts",
+      "parents": ["peekViewEditor.background"]
+    },
+    "peekViewResult.background": {
+      "kind": "root",
+      "source": "src/vs/editor/contrib/peekView/browser/peekView.ts",
+      "defaultHexes": {
+        "dark": "#252526",
+        "light": "#F3F3F3"
+      }
+    },
+    "peekViewResult.fileForeground": {
+      "kind": "root",
+      "source": "src/vs/editor/contrib/peekView/browser/peekView.ts",
+      "defaultHexes": {
+        "light": "#1E1E1E"
+      }
+    },
+    "peekViewResult.lineForeground": {
+      "kind": "root",
+      "source": "src/vs/editor/contrib/peekView/browser/peekView.ts",
+      "defaultHexes": {
+        "dark": "#bbbbbb",
+        "light": "#646465"
+      }
+    },
+    "peekViewResult.matchHighlightBackground": {
+      "kind": "root",
+      "source": "src/vs/editor/contrib/peekView/browser/peekView.ts",
+      "defaultHexes": {
+        "dark": "#ea5c004d",
+        "light": "#ea5c004d"
+      }
+    },
+    "peekViewResult.selectionBackground": {
+      "kind": "root",
+      "source": "src/vs/editor/contrib/peekView/browser/peekView.ts",
+      "defaultHexes": {
+        "dark": "#3399ff33",
+        "light": "#3399ff33"
+      }
+    },
+    "peekViewResult.selectionForeground": {
+      "kind": "root",
+      "source": "src/vs/editor/contrib/peekView/browser/peekView.ts",
+      "defaultHexes": {
+        "light": "#6C6C6C"
+      }
+    },
+    "peekViewTitle.background": {
+      "kind": "root",
+      "source": "src/vs/editor/contrib/peekView/browser/peekView.ts",
+      "defaultHexes": {
+        "dark": "#252526",
+        "light": "#F3F3F3"
+      }
+    },
+    "peekViewTitleDescription.foreground": {
+      "kind": "root",
+      "source": "src/vs/editor/contrib/peekView/browser/peekView.ts",
+      "defaultHexes": {
+        "dark": "#ccccccb3",
+        "light": "#616161"
+      }
+    },
+    "peekViewTitleLabel.foreground": {
+      "kind": "root",
+      "source": "src/vs/editor/contrib/peekView/browser/peekView.ts"
+    },
+    "pickerGroup.border": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/quickpickColors.ts",
+      "defaultHexes": {
+        "dark": "#3F3F46",
+        "light": "#CCCEDB"
+      }
+    },
+    "pickerGroup.foreground": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/quickpickColors.ts",
+      "defaultHexes": {
+        "dark": "#3794FF",
+        "light": "#0066BF"
+      }
+    },
+    "ports.iconRunningProcessForeground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/remote/browser/tunnelView.ts",
+      "parents": ["statusBarItem.remoteBackground"]
+    },
+    "problemsErrorIcon.foreground": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts",
+      "parents": ["editorError.foreground"]
+    },
+    "problemsInfoIcon.foreground": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts",
+      "parents": ["editorInfo.foreground"]
+    },
+    "problemsWarningIcon.foreground": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts",
+      "parents": ["editorWarning.foreground"]
+    },
+    "profileBadge.background": {
+      "kind": "root",
+      "source": "src/vs/workbench/common/theme.ts",
+      "defaultHexes": {
+        "dark": "#4D4D4D",
+        "light": "#C4C4C4"
+      }
+    },
+    "profileBadge.foreground": {
+      "kind": "root",
+      "source": "src/vs/workbench/common/theme.ts",
+      "defaultHexes": {
+        "light": "#333333"
+      }
+    },
+    "progressBar.background": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/miscColors.ts"
+    },
+    "quickInput.background": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/quickpickColors.ts",
+      "parents": ["editorWidget.background"]
+    },
+    "quickInput.foreground": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/quickpickColors.ts",
+      "parents": ["editorWidget.foreground"]
+    },
+    "quickInput.list.focusBackground": {
+      "kind": "null",
+      "source": "src/vs/platform/theme/common/colors/quickpickColors.ts",
+      "deprecated": true
+    },
+    "quickInputList.focusBackground": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/quickpickColors.ts",
+      "parents": [
+        "quickInput.list.focusBackground",
+        "list.activeSelectionBackground"
+      ]
+    },
+    "quickInputList.focusForeground": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/quickpickColors.ts",
+      "parents": ["list.activeSelectionForeground"]
+    },
+    "quickInputList.focusHighlightForeground": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/quickpickColors.ts",
+      "parents": ["list.focusHighlightForeground"]
+    },
+    "quickInputList.focusIconForeground": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/quickpickColors.ts",
+      "parents": ["list.activeSelectionIconForeground"]
+    },
+    "quickInputTitle.background": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/quickpickColors.ts"
+    },
+    "radio.activeBackground": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/inputColors.ts",
+      "parents": ["inputOption.activeBackground"]
+    },
+    "radio.activeBorder": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/inputColors.ts",
+      "parents": ["inputOption.activeBorder"]
+    },
+    "radio.activeForeground": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/inputColors.ts",
+      "parents": ["inputOption.activeForeground"]
+    },
+    "radio.inactiveBackground": {
+      "kind": "null",
+      "source": "src/vs/platform/theme/common/colors/inputColors.ts"
+    },
+    "radio.inactiveBorder": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/inputColors.ts",
+      "parents": ["radio.activeForeground"]
+    },
+    "radio.inactiveForeground": {
+      "kind": "null",
+      "source": "src/vs/platform/theme/common/colors/inputColors.ts"
+    },
+    "radio.inactiveHoverBackground": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/inputColors.ts",
+      "parents": ["inputOption.hoverBackground"]
+    },
+    "sash.hoverBorder": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/miscColors.ts",
+      "parents": ["focusBorder"]
+    },
+    "scrollbar.background": {
+      "kind": "null",
+      "source": "src/vs/platform/theme/common/colors/miscColors.ts"
+    },
+    "scrollbar.shadow": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/miscColors.ts",
+      "defaultHexes": {
+        "dark": "#000000",
+        "light": "#DDDDDD"
+      }
+    },
+    "scrollbarSlider.activeBackground": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/miscColors.ts"
+    },
+    "scrollbarSlider.background": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/miscColors.ts"
+    },
+    "scrollbarSlider.hoverBackground": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/miscColors.ts"
+    },
+    "search.resultsInfoForeground": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/searchColors.ts",
+      "parents": ["foreground"]
+    },
+    "searchEditor.findMatchBackground": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/searchColors.ts",
+      "parents": ["editor.findMatchHighlightBackground"]
+    },
+    "searchEditor.findMatchBorder": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/searchColors.ts",
+      "parents": ["editor.findMatchHighlightBorder"]
+    },
+    "selection.background": {
+      "kind": "null",
+      "source": "src/vs/platform/theme/common/colors/baseColors.ts"
+    },
+    "settings.checkboxBackground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/preferences/common/settingsEditorColorRegistry.ts",
+      "parents": ["checkbox.background"]
+    },
+    "settings.checkboxBorder": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/preferences/common/settingsEditorColorRegistry.ts",
+      "parents": ["checkbox.border"]
+    },
+    "settings.checkboxForeground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/preferences/common/settingsEditorColorRegistry.ts",
+      "parents": ["checkbox.foreground"]
+    },
+    "settings.dropdownBorder": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/preferences/common/settingsEditorColorRegistry.ts",
+      "parents": ["dropdown.border"]
+    },
+    "settings.dropdownForeground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/preferences/common/settingsEditorColorRegistry.ts",
+      "parents": ["dropdown.foreground"]
+    },
+    "settings.dropdownListBorder": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/preferences/common/settingsEditorColorRegistry.ts",
+      "parents": ["editorWidget.border"]
+    },
+    "settings.focusedRowBackground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/preferences/common/settingsEditorColorRegistry.ts",
+      "parents": ["list.hoverBackground"]
+    },
+    "settings.focusedRowBorder": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/preferences/common/settingsEditorColorRegistry.ts",
+      "parents": ["focusBorder"]
+    },
+    "settings.headerBorder": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/preferences/common/settingsEditorColorRegistry.ts",
+      "parents": ["panel.border"]
+    },
+    "settings.headerForeground": {
+      "kind": "root",
+      "source": "src/vs/workbench/contrib/preferences/common/settingsEditorColorRegistry.ts",
+      "defaultHexes": {
+        "dark": "#e7e7e7",
+        "light": "#444444"
+      }
+    },
+    "settings.modifiedItemIndicator": {
+      "kind": "root",
+      "source": "src/vs/workbench/contrib/preferences/common/settingsEditorColorRegistry.ts"
+    },
+    "settings.numberInputBackground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/preferences/common/settingsEditorColorRegistry.ts",
+      "parents": ["input.background"]
+    },
+    "settings.numberInputBorder": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/preferences/common/settingsEditorColorRegistry.ts",
+      "parents": ["input.border"]
+    },
+    "settings.numberInputForeground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/preferences/common/settingsEditorColorRegistry.ts",
+      "parents": ["input.foreground"]
+    },
+    "settings.rowHoverBackground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/preferences/common/settingsEditorColorRegistry.ts",
+      "parents": ["list.hoverBackground"]
+    },
+    "settings.sashBorder": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/preferences/common/settingsEditorColorRegistry.ts",
+      "parents": ["panel.border"]
+    },
+    "settings.settingsHeaderHoverForeground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/preferences/common/settingsEditorColorRegistry.ts",
+      "parents": ["settings.headerForeground"]
+    },
+    "settings.textInputBackground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/preferences/common/settingsEditorColorRegistry.ts",
+      "parents": ["input.background"]
+    },
+    "settings.textInputBorder": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/preferences/common/settingsEditorColorRegistry.ts",
+      "parents": ["input.border"]
+    },
+    "settings.textInputForeground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/preferences/common/settingsEditorColorRegistry.ts",
+      "parents": ["input.foreground"]
+    },
+    "sideBar.background": {
+      "kind": "root",
+      "source": "src/vs/workbench/common/theme.ts",
+      "defaultHexes": {
+        "dark": "#252526",
+        "light": "#F3F3F3"
+      }
+    },
+    "sideBar.border": {
+      "kind": "null",
+      "source": "src/vs/workbench/common/theme.ts"
+    },
+    "sideBar.dropBackground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["editorGroup.dropBackground"]
+    },
+    "sideBar.foreground": {
+      "kind": "null",
+      "source": "src/vs/workbench/common/theme.ts"
+    },
+    "sideBarActivityBarTop.border": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["sideBarSectionHeader.border"]
+    },
+    "sideBarSectionHeader.background": {
+      "kind": "root",
+      "source": "src/vs/workbench/common/theme.ts"
+    },
+    "sideBarSectionHeader.border": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["contrastBorder"]
+    },
+    "sideBarSectionHeader.foreground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["sideBar.foreground"]
+    },
+    "sideBarStickyScroll.background": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["sideBar.background"]
+    },
+    "sideBarStickyScroll.border": {
+      "kind": "null",
+      "source": "src/vs/workbench/common/theme.ts"
+    },
+    "sideBarStickyScroll.shadow": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["scrollbar.shadow"]
+    },
+    "sideBarTitle.background": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["sideBar.background"]
+    },
+    "sideBarTitle.border": {
+      "kind": "null",
+      "source": "src/vs/workbench/common/theme.ts"
+    },
+    "sideBarTitle.connectedTabsBorder": {
+      "kind": "null",
+      "source": "src/vs/workbench/common/theme.ts"
+    },
+    "sideBarTitle.foreground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["sideBar.foreground"]
+    },
+    "sideBySideEditor.horizontalBorder": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["editorGroup.border"]
+    },
+    "sideBySideEditor.verticalBorder": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["editorGroup.border"]
+    },
+    "statusBar.background": {
+      "kind": "root",
+      "source": "src/vs/workbench/common/theme.ts",
+      "defaultHexes": {
+        "dark": "#007ACC",
+        "light": "#007ACC"
+      }
+    },
+    "statusBar.border": {
+      "kind": "null",
+      "source": "src/vs/workbench/common/theme.ts"
+    },
+    "statusBar.debuggingBackground": {
+      "kind": "root",
+      "source": "src/vs/workbench/contrib/debug/browser/statusbarColorProvider.ts",
+      "defaultHexes": {
+        "dark": "#CC6633",
+        "light": "#CC6633"
+      }
+    },
+    "statusBar.debuggingBorder": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/debug/browser/statusbarColorProvider.ts",
+      "parents": ["statusBar.border"]
+    },
+    "statusBar.debuggingForeground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/debug/browser/statusbarColorProvider.ts",
+      "parents": ["statusBar.foreground"]
+    },
+    "statusBar.focusBorder": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["statusBar.foreground"]
+    },
+    "statusBar.foreground": {
+      "kind": "root",
+      "source": "src/vs/workbench/common/theme.ts",
+      "defaultHexes": {
+        "dark": "#FFFFFF",
+        "light": "#FFFFFF"
+      }
+    },
+    "statusBar.inactiveBackground": {
+      "kind": "null",
+      "source": "src/vs/workbench/common/theme.ts"
+    },
+    "statusBar.noFolderBackground": {
+      "kind": "root",
+      "source": "src/vs/workbench/common/theme.ts",
+      "defaultHexes": {
+        "dark": "#68217A",
+        "light": "#68217A"
+      }
+    },
+    "statusBar.noFolderBorder": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["statusBar.border"]
+    },
+    "statusBar.noFolderForeground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["statusBar.foreground"]
+    },
+    "statusBarItem.activeBackground": {
+      "kind": "root",
+      "source": "src/vs/workbench/common/theme.ts"
+    },
+    "statusBarItem.compactHoverBackground": {
+      "kind": "root",
+      "source": "src/vs/workbench/common/theme.ts"
+    },
+    "statusBarItem.errorBackground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["errorForeground"]
+    },
+    "statusBarItem.errorForeground": {
+      "kind": "root",
+      "source": "src/vs/workbench/common/theme.ts"
+    },
+    "statusBarItem.errorHoverBackground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["statusBarItem.hoverBackground"]
+    },
+    "statusBarItem.errorHoverForeground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["statusBarItem.hoverForeground"]
+    },
+    "statusBarItem.focusBorder": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["statusBar.foreground"]
+    },
+    "statusBarItem.hoverBackground": {
+      "kind": "root",
+      "source": "src/vs/workbench/common/theme.ts"
+    },
+    "statusBarItem.hoverForeground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["statusBar.foreground"]
+    },
+    "statusBarItem.offlineBackground": {
+      "kind": "root",
+      "source": "src/vs/workbench/common/theme.ts"
+    },
+    "statusBarItem.offlineForeground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["statusBarItem.remoteForeground"]
+    },
+    "statusBarItem.offlineHoverBackground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["statusBarItem.hoverBackground"]
+    },
+    "statusBarItem.offlineHoverForeground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["statusBarItem.hoverForeground"]
+    },
+    "statusBarItem.prominentBackground": {
+      "kind": "root",
+      "source": "src/vs/workbench/common/theme.ts"
+    },
+    "statusBarItem.prominentForeground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["statusBar.foreground"]
+    },
+    "statusBarItem.prominentHoverBackground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["statusBarItem.hoverBackground"]
+    },
+    "statusBarItem.prominentHoverForeground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["statusBarItem.hoverForeground"]
+    },
+    "statusBarItem.remoteBackground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["activityBarBadge.background"]
+    },
+    "statusBarItem.remoteForeground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["activityBarBadge.foreground"]
+    },
+    "statusBarItem.remoteHoverBackground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["statusBarItem.hoverBackground"]
+    },
+    "statusBarItem.remoteHoverForeground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["statusBarItem.hoverForeground"]
+    },
+    "statusBarItem.warningBackground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["editorWarning.foreground"]
+    },
+    "statusBarItem.warningForeground": {
+      "kind": "root",
+      "source": "src/vs/workbench/common/theme.ts"
+    },
+    "statusBarItem.warningHoverBackground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["statusBarItem.hoverBackground"]
+    },
+    "statusBarItem.warningHoverForeground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["statusBarItem.hoverForeground"]
+    },
+    "strongForeground": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/baseColors.ts",
+      "defaultHexes": {
+        "dark": "#FFFFFF",
+        "light": "#000000"
+      }
+    },
+    "surface.background": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["sideBar.background", "editor.background"]
+    },
+    "surface.border": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["foreground", "surface.background"]
+    },
+    "surface.foreground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["sideBar.foreground"]
+    },
+    "tab.activeBackground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["editor.background"]
+    },
+    "tab.activeBorder": {
+      "kind": "null",
+      "source": "src/vs/workbench/common/theme.ts"
+    },
+    "tab.activeBorderTop": {
+      "kind": "null",
+      "source": "src/vs/workbench/common/theme.ts"
+    },
+    "tab.activeForeground": {
+      "kind": "root",
+      "source": "src/vs/workbench/common/theme.ts",
+      "defaultHexes": {
+        "light": "#333333"
+      }
+    },
+    "tab.activeModifiedBorder": {
+      "kind": "root",
+      "source": "src/vs/workbench/common/theme.ts",
+      "defaultHexes": {
+        "dark": "#3399CC",
+        "light": "#33AAEE"
+      }
+    },
+    "tab.border": {
+      "kind": "root",
+      "source": "src/vs/workbench/common/theme.ts",
+      "defaultHexes": {
+        "dark": "#252526",
+        "light": "#F3F3F3"
+      }
+    },
+    "tab.divider": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["tab.border"]
+    },
+    "tab.dragAndDropBorder": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["tab.activeForeground"]
+    },
+    "tab.hoverBackground": {
+      "kind": "null",
+      "source": "src/vs/workbench/common/theme.ts"
+    },
+    "tab.hoverBorder": {
+      "kind": "null",
+      "source": "src/vs/workbench/common/theme.ts"
+    },
+    "tab.hoverForeground": {
+      "kind": "null",
+      "source": "src/vs/workbench/common/theme.ts"
+    },
+    "tab.inactiveBackground": {
+      "kind": "root",
+      "source": "src/vs/workbench/common/theme.ts",
+      "defaultHexes": {
+        "dark": "#2D2D2D",
+        "light": "#ECECEC"
+      }
+    },
+    "tab.inactiveForeground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["tab.activeForeground"]
+    },
+    "tab.inactiveModifiedBorder": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["tab.activeModifiedBorder"]
+    },
+    "tab.lastPinnedBorder": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["tree.indentGuidesStroke"]
+    },
+    "tab.selectedBackground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["list.inactiveSelectionBackground"]
+    },
+    "tab.selectedBorderTop": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["focusBorder"]
+    },
+    "tab.selectedForeground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["tab.activeForeground"]
+    },
+    "tab.unfocusedActiveBackground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["tab.activeBackground"]
+    },
+    "tab.unfocusedActiveBorder": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["tab.activeBorder"]
+    },
+    "tab.unfocusedActiveBorderTop": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["tab.activeBorderTop"]
+    },
+    "tab.unfocusedActiveForeground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["tab.activeForeground"]
+    },
+    "tab.unfocusedActiveModifiedBorder": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["tab.activeModifiedBorder"]
+    },
+    "tab.unfocusedHoverBackground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["tab.hoverBackground"]
+    },
+    "tab.unfocusedHoverBorder": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["tab.hoverBorder"]
+    },
+    "tab.unfocusedHoverForeground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["tab.hoverForeground"]
+    },
+    "tab.unfocusedInactiveBackground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["tab.inactiveBackground"]
+    },
+    "tab.unfocusedInactiveForeground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["tab.inactiveForeground"]
+    },
+    "tab.unfocusedInactiveModifiedBorder": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["tab.inactiveModifiedBorder"]
+    },
+    "terminal.ansiBlack": {
+      "kind": "root",
+      "source": "src/vs/workbench/contrib/terminal/common/terminalColorRegistry.ts",
+      "defaultHexes": {
+        "dark": "#000000",
+        "light": "#000000"
+      }
+    },
+    "terminal.ansiBlue": {
+      "kind": "root",
+      "source": "src/vs/workbench/contrib/terminal/common/terminalColorRegistry.ts",
+      "defaultHexes": {
+        "dark": "#2472c8",
+        "light": "#0451a5"
+      }
+    },
+    "terminal.ansiBrightBlack": {
+      "kind": "root",
+      "source": "src/vs/workbench/contrib/terminal/common/terminalColorRegistry.ts",
+      "defaultHexes": {
+        "dark": "#666666",
+        "light": "#666666"
+      }
+    },
+    "terminal.ansiBrightBlue": {
+      "kind": "root",
+      "source": "src/vs/workbench/contrib/terminal/common/terminalColorRegistry.ts",
+      "defaultHexes": {
+        "dark": "#3b8eea",
+        "light": "#3b8eea"
+      }
+    },
+    "terminal.ansiBrightCyan": {
+      "kind": "root",
+      "source": "src/vs/workbench/contrib/terminal/common/terminalColorRegistry.ts",
+      "defaultHexes": {
+        "dark": "#29b8db",
+        "light": "#29b8db"
+      }
+    },
+    "terminal.ansiBrightGreen": {
+      "kind": "root",
+      "source": "src/vs/workbench/contrib/terminal/common/terminalColorRegistry.ts",
+      "defaultHexes": {
+        "dark": "#23d18b",
+        "light": "#14CE14"
+      },
+      "hasRedGreenDefault": true
+    },
+    "terminal.ansiBrightMagenta": {
+      "kind": "root",
+      "source": "src/vs/workbench/contrib/terminal/common/terminalColorRegistry.ts",
+      "defaultHexes": {
+        "dark": "#d670d6",
+        "light": "#d670d6"
+      }
+    },
+    "terminal.ansiBrightRed": {
+      "kind": "root",
+      "source": "src/vs/workbench/contrib/terminal/common/terminalColorRegistry.ts",
+      "defaultHexes": {
+        "dark": "#f14c4c",
+        "light": "#f14c4c"
+      },
+      "hasRedGreenDefault": true
+    },
+    "terminal.ansiBrightWhite": {
+      "kind": "root",
+      "source": "src/vs/workbench/contrib/terminal/common/terminalColorRegistry.ts",
+      "defaultHexes": {
+        "dark": "#e5e5e5",
+        "light": "#a5a5a5"
+      }
+    },
+    "terminal.ansiBrightYellow": {
+      "kind": "root",
+      "source": "src/vs/workbench/contrib/terminal/common/terminalColorRegistry.ts",
+      "defaultHexes": {
+        "dark": "#f5f543",
+        "light": "#b5ba00"
+      }
+    },
+    "terminal.ansiCyan": {
+      "kind": "root",
+      "source": "src/vs/workbench/contrib/terminal/common/terminalColorRegistry.ts",
+      "defaultHexes": {
+        "dark": "#11a8cd",
+        "light": "#0598bc"
+      }
+    },
+    "terminal.ansiGreen": {
+      "kind": "root",
+      "source": "src/vs/workbench/contrib/terminal/common/terminalColorRegistry.ts",
+      "defaultHexes": {
+        "dark": "#0DBC79",
+        "light": "#107C10"
+      },
+      "hasRedGreenDefault": true
+    },
+    "terminal.ansiMagenta": {
+      "kind": "root",
+      "source": "src/vs/workbench/contrib/terminal/common/terminalColorRegistry.ts",
+      "defaultHexes": {
+        "dark": "#bc3fbc",
+        "light": "#bc05bc"
+      }
+    },
+    "terminal.ansiRed": {
+      "kind": "root",
+      "source": "src/vs/workbench/contrib/terminal/common/terminalColorRegistry.ts",
+      "defaultHexes": {
+        "dark": "#cd3131",
+        "light": "#cd3131"
+      },
+      "hasRedGreenDefault": true
+    },
+    "terminal.ansiWhite": {
+      "kind": "root",
+      "source": "src/vs/workbench/contrib/terminal/common/terminalColorRegistry.ts",
+      "defaultHexes": {
+        "dark": "#e5e5e5",
+        "light": "#555555"
+      }
+    },
+    "terminal.ansiYellow": {
+      "kind": "root",
+      "source": "src/vs/workbench/contrib/terminal/common/terminalColorRegistry.ts",
+      "defaultHexes": {
+        "dark": "#e5e510",
+        "light": "#949800"
+      }
+    },
+    "terminal.background": {
+      "kind": "null",
+      "source": "src/vs/workbench/contrib/terminal/common/terminalColorRegistry.ts"
+    },
+    "terminal.border": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/terminal/common/terminalColorRegistry.ts",
+      "parents": ["panel.border"]
+    },
+    "terminal.dropBackground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/terminal/common/terminalColorRegistry.ts",
+      "parents": ["editorGroup.dropBackground"]
+    },
+    "terminal.findMatchBackground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/terminal/common/terminalColorRegistry.ts",
+      "parents": ["editor.findMatchBackground"]
+    },
+    "terminal.findMatchBorder": {
+      "kind": "null",
+      "source": "src/vs/workbench/contrib/terminal/common/terminalColorRegistry.ts"
+    },
+    "terminal.findMatchHighlightBackground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/terminal/common/terminalColorRegistry.ts",
+      "parents": ["editor.findMatchHighlightBackground"]
+    },
+    "terminal.findMatchHighlightBorder": {
+      "kind": "null",
+      "source": "src/vs/workbench/contrib/terminal/common/terminalColorRegistry.ts"
+    },
+    "terminal.foreground": {
+      "kind": "root",
+      "source": "src/vs/workbench/contrib/terminal/common/terminalColorRegistry.ts",
+      "defaultHexes": {
+        "dark": "#CCCCCC",
+        "light": "#333333"
+      }
+    },
+    "terminal.hoverHighlightBackground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/terminal/common/terminalColorRegistry.ts",
+      "parents": ["editor.hoverHighlightBackground"]
+    },
+    "terminal.inactiveSelectionBackground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/terminal/common/terminalColorRegistry.ts",
+      "parents": ["terminal.selectionBackground"]
+    },
+    "terminal.initialHintForeground": {
+      "kind": "root",
+      "source": "src/vs/workbench/contrib/terminal/common/terminalColorRegistry.ts",
+      "defaultHexes": {
+        "dark": "#ffffff56",
+        "light": "#0007"
+      }
+    },
+    "terminal.selectionBackground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/terminal/common/terminalColorRegistry.ts",
+      "parents": ["editor.selectionBackground"]
+    },
+    "terminal.selectionForeground": {
+      "kind": "null",
+      "source": "src/vs/workbench/contrib/terminal/common/terminalColorRegistry.ts"
+    },
+    "terminal.tab.activeBorder": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/terminal/common/terminalColorRegistry.ts",
+      "parents": ["tab.activeBorder"]
+    },
+    "terminalCommandDecoration.defaultBackground": {
+      "kind": "root",
+      "source": "src/vs/workbench/contrib/terminal/common/terminalColorRegistry.ts",
+      "defaultHexes": {
+        "dark": "#ffffff40",
+        "light": "#00000040"
+      }
+    },
+    "terminalCommandDecoration.errorBackground": {
+      "kind": "root",
+      "source": "src/vs/workbench/contrib/terminal/common/terminalColorRegistry.ts",
+      "defaultHexes": {
+        "dark": "#F14C4C",
+        "light": "#E51400"
+      },
+      "hasRedGreenDefault": true
+    },
+    "terminalCommandDecoration.successBackground": {
+      "kind": "root",
+      "source": "src/vs/workbench/contrib/terminal/common/terminalColorRegistry.ts",
+      "defaultHexes": {
+        "dark": "#1B81A8",
+        "light": "#2090D3"
+      }
+    },
+    "terminalCursor.background": {
+      "kind": "null",
+      "source": "src/vs/workbench/contrib/terminal/common/terminalColorRegistry.ts"
+    },
+    "terminalCursor.foreground": {
+      "kind": "null",
+      "source": "src/vs/workbench/contrib/terminal/common/terminalColorRegistry.ts"
+    },
+    "terminalOverviewRuler.border": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/terminal/common/terminalColorRegistry.ts",
+      "parents": ["editorOverviewRuler.border"]
+    },
+    "terminalOverviewRuler.cursorForeground": {
+      "kind": "root",
+      "source": "src/vs/workbench/contrib/terminal/common/terminalColorRegistry.ts"
+    },
+    "terminalOverviewRuler.findMatchForeground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/terminal/common/terminalColorRegistry.ts",
+      "parents": ["editorOverviewRuler.findMatchForeground"]
+    },
+    "textBlockQuote.background": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/baseColors.ts",
+      "defaultHexes": {
+        "dark": "#222222",
+        "light": "#f2f2f2"
+      }
+    },
+    "textBlockQuote.border": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/baseColors.ts",
+      "defaultHexes": {
+        "dark": "#007acc80",
+        "light": "#007acc80"
+      }
+    },
+    "textCodeBlock.background": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/baseColors.ts",
+      "defaultHexes": {
+        "dark": "#0a0a0a66",
+        "light": "#dcdcdc66"
+      }
+    },
+    "textLink.activeForeground": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/baseColors.ts",
+      "defaultHexes": {
+        "dark": "#3794FF",
+        "light": "#006AB1"
+      }
+    },
+    "textLink.foreground": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/baseColors.ts",
+      "defaultHexes": {
+        "dark": "#3794FF",
+        "light": "#006AB1"
+      }
+    },
+    "textPreformat.background": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/baseColors.ts",
+      "defaultHexes": {
+        "dark": "#FFFFFF1A",
+        "light": "#0000001A"
+      }
+    },
+    "textPreformat.border": {
+      "kind": "null",
+      "source": "src/vs/platform/theme/common/colors/baseColors.ts"
+    },
+    "textPreformat.foreground": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/baseColors.ts",
+      "defaultHexes": {
+        "dark": "#D7BA7D",
+        "light": "#A31515"
+      },
+      "hasRedGreenDefault": true
+    },
+    "textSeparator.foreground": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/baseColors.ts",
+      "defaultHexes": {
+        "dark": "#ffffff2e",
+        "light": "#0000002e"
+      }
+    },
+    "titleBar.activeBackground": {
+      "kind": "root",
+      "source": "src/vs/workbench/common/theme.ts",
+      "defaultHexes": {
+        "dark": "#3C3C3C",
+        "light": "#DDDDDD"
+      }
+    },
+    "titleBar.activeForeground": {
+      "kind": "root",
+      "source": "src/vs/workbench/common/theme.ts",
+      "defaultHexes": {
+        "dark": "#CCCCCC",
+        "light": "#333333"
+      }
+    },
+    "titleBar.border": {
+      "kind": "null",
+      "source": "src/vs/workbench/common/theme.ts"
+    },
+    "titleBar.inactiveBackground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["titleBar.activeBackground"]
+    },
+    "titleBar.inactiveForeground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/common/theme.ts",
+      "parents": ["titleBar.activeForeground"]
+    },
+    "toolbar.activeBackground": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts",
+      "parents": ["toolbar.hoverBackground"]
+    },
+    "toolbar.hoverBackground": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts",
+      "defaultHexes": {
+        "dark": "#5a5d5e50",
+        "light": "#b8b8b850"
+      }
+    },
+    "toolbar.hoverOutline": {
+      "kind": "null",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts"
+    },
+    "tree.inactiveIndentGuidesStroke": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/listColors.ts",
+      "parents": ["tree.indentGuidesStroke"]
+    },
+    "tree.indentGuidesStroke": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/listColors.ts",
+      "defaultHexes": {
+        "dark": "#585858",
+        "light": "#a9a9a9"
+      }
+    },
+    "tree.tableColumnsBorder": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/listColors.ts",
+      "defaultHexes": {
+        "dark": "#CCCCCC20",
+        "light": "#61616120"
+      }
+    },
+    "tree.tableOddRowsBackground": {
+      "kind": "derived",
+      "source": "src/vs/platform/theme/common/colors/listColors.ts",
+      "parents": ["foreground"]
+    },
+    "walkthrough.stepTitle.foreground": {
+      "kind": "root",
+      "source": "src/vs/workbench/contrib/welcomeGettingStarted/browser/gettingStartedColors.ts",
+      "defaultHexes": {
+        "dark": "#ffffff",
+        "light": "#000000"
+      }
+    },
+    "welcomePage.background": {
+      "kind": "null",
+      "source": "src/vs/workbench/contrib/welcomeGettingStarted/browser/gettingStartedColors.ts"
+    },
+    "welcomePage.progress.background": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/welcomeGettingStarted/browser/gettingStartedColors.ts",
+      "parents": ["input.background"]
+    },
+    "welcomePage.progress.foreground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/welcomeGettingStarted/browser/gettingStartedColors.ts",
+      "parents": ["textLink.foreground"]
+    },
+    "welcomePage.tileBackground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/welcomeGettingStarted/browser/gettingStartedColors.ts",
+      "parents": ["editorWidget.background"]
+    },
+    "welcomePage.tileBorder": {
+      "kind": "root",
+      "source": "src/vs/workbench/contrib/welcomeGettingStarted/browser/gettingStartedColors.ts",
+      "defaultHexes": {
+        "dark": "#ffffff1a",
+        "light": "#0000001a"
+      }
+    },
+    "welcomePage.tileHoverBackground": {
+      "kind": "derived",
+      "source": "src/vs/workbench/contrib/welcomeGettingStarted/browser/gettingStartedColors.ts",
+      "parents": ["editorWidget.background"]
+    },
+    "widget.border": {
+      "kind": "null",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts"
+    },
+    "widget.shadow": {
+      "kind": "root",
+      "source": "src/vs/platform/theme/common/colors/editorColors.ts"
+    },
+    "window.activeBorder": {
+      "kind": "null",
+      "source": "src/vs/workbench/common/theme.ts"
+    },
+    "window.inactiveBorder": {
+      "kind": "null",
+      "source": "src/vs/workbench/common/theme.ts"
+    }
+  }
+}

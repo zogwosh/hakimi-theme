@@ -12,8 +12,13 @@ import { getThemeTokens } from '../src/tokens/index.mjs';
 import {
   resolveTokenPath,
   VSCODE_OMITTED_DERIVED_KEYS,
+  VSCODE_RED_GREEN_AUDIT_ALLOWLIST,
   VSCODE_WORKBENCH_SCHEMA,
 } from '../src/vscode/workbenchSchema.mjs';
+
+const vscodeRegistryLock = JSON.parse(
+  fs.readFileSync('src/vscode/vscode-registry.lock.json', 'utf8'),
+);
 
 console.log(
   'Verifying Unified VS Code, Zed Editor, Obsidian & Dist Semantic Tokens...',
@@ -723,6 +728,124 @@ for (const flavor of ['dark', 'light']) {
 
   console.log(
     `   ✓ Verified Root-Only Schema (${schemaKeys.length} keys = ${rootCount} roots + ${overrideCount} overrides), ${apcaPairsChecked} APCA pairs, ${VSCODE_OMITTED_DERIVED_KEYS.length} omitted cascade/phantom guards & inputBg geometry.`,
+  );
+
+  // ---------------------------------------------------------------------------
+  // 11. Upstream VS Code Lockfile Contract & Fallback-DAG Simulation Audit
+  // ---------------------------------------------------------------------------
+  console.log(
+    `11. Upstream VS Code Registry Lockfile Contract (${vscodeRegistryLock.upstream.commitSha.slice(0, 7)}):`,
+  );
+  const reg = vscodeRegistryLock.colors;
+
+  // 11a. Existence, Non-Deprecation & Root-ness Purity
+  for (const [colorKey, slot] of Object.entries(VSCODE_WORKBENCH_SCHEMA)) {
+    const entry = reg[colorKey];
+    assert(
+      entry,
+      `Phantom key "${colorKey}" is not registered in microsoft/vscode lockfile!`,
+    );
+    assert(
+      !entry.deprecated,
+      `Schema key "${colorKey}" is deprecated in microsoft/vscode!`,
+    );
+    if (slot.role === 'root') {
+      const isEffectiveRoot =
+        entry.kind === 'root' ||
+        entry.kind === 'hybrid' ||
+        (entry.kind === 'derived' &&
+          Array.isArray(entry.parents) &&
+          entry.parents.length > 0 &&
+          entry.parents.every((p) => reg[p]?.deprecated));
+      assert(
+        isEffectiveRoot,
+        `Schema key "${colorKey}" is marked role='root' but upstream kind is "${entry.kind}" (parents: ${JSON.stringify(entry.parents ?? [])})!`,
+      );
+    }
+  }
+
+  // 11b. Zero Red/Green Hardcoded Root Blind Spots
+  for (const [regKey, entry] of Object.entries(reg)) {
+    if (entry.deprecated || !entry.hasRedGreenDefault) continue;
+    if (entry.kind !== 'root' && entry.kind !== 'hybrid') continue;
+    const covered =
+      Boolean(VSCODE_WORKBENCH_SCHEMA[regKey]) ||
+      Boolean(VSCODE_RED_GREEN_AUDIT_ALLOWLIST[regKey]);
+    assert(
+      covered,
+      `Deuteranopia blind spot in upstream lockfile: "${regKey}" (${entry.source}) has hardcoded red/green defaults ${JSON.stringify(entry.defaultHexes)} and is neither covered by workbenchSchema nor allowlisted!`,
+    );
+  }
+
+  // 11c. Fallback-DAG Cascade Simulation for Omitted Derived Children
+  const simulateCascade = (key, visited = new Set()) => {
+    if (vsColors[key] !== undefined)
+      return { color: vsColors[key], source: key };
+    if (visited.has(key)) return null;
+    visited.add(key);
+    const entry = reg[key];
+    if (!entry) return null;
+    if (entry.kind === 'null') return { color: null, source: `${key}(null)` };
+    if (Array.isArray(entry.parents)) {
+      for (const parent of entry.parents) {
+        const resolved = simulateCascade(parent, visited);
+        if (resolved) return resolved;
+      }
+    }
+    return null;
+  };
+
+  let simulatedCascades = 0;
+  for (const omittedKey of VSCODE_OMITTED_DERIVED_KEYS) {
+    if (omittedKey.startsWith('auxiliaryBar.')) {
+      assert.strictEqual(
+        reg[omittedKey],
+        undefined,
+        `Expected phantom key "${omittedKey}" to remain absent from upstream lockfile.`,
+      );
+      continue;
+    }
+    const resolved = simulateCascade(omittedKey);
+    assert(
+      resolved !== null,
+      `VS Code ${flavor}: omitted key "${omittedKey}" failed to cascade to any Hakimi token or null default!`,
+    );
+    simulatedCascades++;
+  }
+
+  // 11d. Simulated APCA Contrast on Key Cascaded (fg, bg) Pairs
+  const cascadedApcaPairs = [
+    ['quickInput.foreground', 'quickInput.background', 60],
+    ['quickInputList.focusForeground', 'quickInput.background', 60],
+    ['quickInputList.focusHighlightForeground', 'quickInput.background', 45],
+    ['menu.foreground', 'menu.background', 60],
+    ['menu.selectionForeground', 'menu.background', 60],
+    ['notifications.foreground', 'notifications.background', 60],
+    ['notificationsErrorIcon.foreground', 'notifications.background', 45],
+    ['notificationsWarningIcon.foreground', 'notifications.background', 45],
+    ['notificationsInfoIcon.foreground', 'notifications.background', 45],
+    [
+      'extensionButton.prominentForeground',
+      'extensionButton.prominentBackground',
+      55,
+    ],
+  ];
+  for (const [fgKey, bgKey, minLc] of cascadedApcaPairs) {
+    const fgRes = simulateCascade(fgKey);
+    const bgRes = simulateCascade(bgKey);
+    assert(
+      fgRes?.color && bgRes?.color,
+      `VS Code ${flavor}: failed to resolve cascaded APCA pair (${fgKey}, ${bgKey})`,
+    );
+    const lc = Math.abs(apcaLc(flatten(fgRes.color, bgRes.color), bgRes.color));
+    assert(
+      lc >= minLc,
+      `VS Code ${flavor} cascaded APCA failure: "${fgKey}" (${fgRes.color} via ${fgRes.source}) on "${bgKey}" (${bgRes.color} via ${bgRes.source}) has Lc ${lc.toFixed(1)} < ${minLc}!`,
+    );
+  }
+
+  console.log(
+    `   ✓ Verified 0 phantom/deprecated keys, root-ness purity, 0 red/green blind spots across ${Object.keys(reg).length} upstream keys, ${simulatedCascades} DAG cascades & ${cascadedApcaPairs.length} cascaded APCA pairs.`,
   );
 }
 
