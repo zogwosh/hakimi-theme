@@ -69,8 +69,8 @@ src/
     derivation.mjs          OKLCH 四层工作区背景与 12 阶中性色梯派生
     semanticTokens.mjs      功能语义（bgColor/fgColor/borderColor/control/shadow）+ 领域语义（editor/scrollbar/diff/syntax/terminal）
     index.mjs               Token 入口、公开 Token 树与扁平化导出工具
-  vscode/                   VS Code 主题适配器（跨端基准；2026 声明式 395 槽位 Schema）
-    workbenchSchema.mjs     官方 2026-light/dark 继承链全量并集（360）+ Hakimi 无障碍与冷灰隔离扩展（35）
+  vscode/                   VS Code 主题适配器（跨端基准；源码级 Root-Only 回退树 196 槽位 Schema）
+    workbenchSchema.mjs     基于 microsoft/vscode registerColor DAG 精简的 166 根节点 + 30 显式断链覆盖
     workbenchColors.mjs     Schema 驱动的纯声明式 Workbench 编译器
     syntaxHighlighting.mjs  LSP Semantic Tokens + TextMate 双重编码规则
   zed/                      Zed Editor 主题适配器（Tree-sitter Captures）

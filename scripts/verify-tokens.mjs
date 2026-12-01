@@ -11,6 +11,7 @@ import {
 import { getThemeTokens } from '../src/tokens/index.mjs';
 import {
   resolveTokenPath,
+  VSCODE_OMITTED_DERIVED_KEYS,
   VSCODE_WORKBENCH_SCHEMA,
 } from '../src/vscode/workbenchSchema.mjs';
 
@@ -681,37 +682,47 @@ for (const flavor of ['dark', 'light']) {
     );
   }
 
-  // Hakimi low-fatigue focus-ring & calm selection guardrails
-  for (const outlineKey of [
-    'list.focusOutline',
-    'list.focusAndSelectionOutline',
-    'menu.selectionBorder',
-    'editorSuggestWidget.focusOutline',
-  ]) {
+  // Root-Only Fallback-Graph & Hakimi low-fatigue guardrails
+  for (const omittedKey of VSCODE_OMITTED_DERIVED_KEYS) {
     assert.strictEqual(
-      vsColors[outlineKey],
-      tokens.borderColor.transparent,
-      `VS Code ${flavor}: "${outlineKey}" must be transparent to avoid blue focus-box clutter!`,
+      vsColors[omittedKey],
+      undefined,
+      `VS Code ${flavor}: "${omittedKey}" must remain omitted to respect native fallback DAG (or remove phantom keys)!`,
     );
   }
   assert.strictEqual(
-    vsColors['quickInputList.focusBackground'],
-    tokens.control.bgActive,
-    `VS Code ${flavor}: quickInputList.focusBackground must use calm control.bgActive (not saturated emphasis fill)!`,
+    vsColors['list.focusOutline'],
+    tokens.borderColor.transparent,
+    `VS Code ${flavor}: "list.focusOutline" must be transparent to avoid blue focus-box clutter!`,
   );
   assert.strictEqual(
-    vsColors['quickInputList.focusHighlightForeground'],
+    vsColors['list.activeSelectionBackground'],
+    tokens.control.bgActive,
+    `VS Code ${flavor}: list.activeSelectionBackground (root for QuickInput/Menu/Suggest) must use calm control.bgActive!`,
+  );
+  assert.strictEqual(
+    vsColors['list.highlightForeground'],
     tokens.fgColor.accent,
-    `VS Code ${flavor}: quickInputList.focusHighlightForeground must preserve fgColor.accent match highlighting!`,
+    `VS Code ${flavor}: list.highlightForeground (root for QuickInput/Suggest highlights) must preserve fgColor.accent!`,
   );
   assert.strictEqual(
     vsColors['keybindingLabel.background'],
     tokens.control.bgActive,
     `VS Code ${flavor}: keybindingLabel.background must isolate warm surfaces from default cool-gray fallback!`,
   );
+  assert.strictEqual(
+    vsColors['gitDecoration.renamedResourceForeground'],
+    tokens.fgColor.success,
+    `VS Code ${flavor}: gitDecoration.renamedResourceForeground must take over default green for deuteranopia safety!`,
+  );
+
+  const rootCount = Object.values(VSCODE_WORKBENCH_SCHEMA).filter(
+    (s) => s.role === 'root',
+  ).length;
+  const overrideCount = schemaKeys.length - rootCount;
 
   console.log(
-    `   ✓ Verified all ${schemaKeys.length} VS Code 2026 schema slots, ${apcaPairsChecked} APCA (fg, bg) pairs, inputBg geometry, low-fatigue focus rules & 4-zone distinctness.`,
+    `   ✓ Verified Root-Only Schema (${schemaKeys.length} keys = ${rootCount} roots + ${overrideCount} overrides), ${apcaPairsChecked} APCA pairs, ${VSCODE_OMITTED_DERIVED_KEYS.length} omitted cascade/phantom guards & inputBg geometry.`,
   );
 }
 
