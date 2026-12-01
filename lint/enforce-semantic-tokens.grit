@@ -1,0 +1,22 @@
+or {
+  JsStringLiteralExpression() as $str where {
+    $str <: r".*#[0-9a-fA-F]{3,8}\b.*",
+    register_diagnostic(span=$str, message="Hardcoded hex colors are forbidden in theme adapters. Define a semantic token in src/tokens/ instead.", severity="error")
+  },
+  JsTemplateChunkElement() as $chunk where {
+    $chunk <: r"[\s\S]*#[0-9a-fA-F]{3,8}\b[\s\S]*",
+    register_diagnostic(span=$chunk, message="Hardcoded hex colors in template literals are forbidden in theme adapters. Use semantic tokens from src/tokens/ instead.", severity="error")
+  },
+  JsStringLiteralExpression() as $str where {
+    $str <: r".*\b(?:rgba?|hsla?|oklch)\(\s*\d.*",
+    register_diagnostic(span=$str, message="Hardcoded functional color literals (rgb/rgba/hsl/oklch) are forbidden in theme adapters. Use semantic tokens from src/tokens/ instead.", severity="error")
+  },
+  JsTemplateChunkElement() as $chunk where {
+    $chunk <: r"[\s\S]*\b(?:rgba?|hsla?|oklch)\(\s*\d[\s\S]*",
+    register_diagnostic(span=$chunk, message="Hardcoded functional color literals in template literals are forbidden in theme adapters. Use semantic tokens from src/tokens/ instead.", severity="error")
+  },
+  JsStringLiteralExpression() as $str where {
+    $str <: r".*\b(?:rosewater|flamingo|mauve|sapphire|maroon|crust|mantle|surface0|surface1|surface2|ctp-)\b.*",
+    register_diagnostic(span=$str, message="Legacy Catppuccin token names are forbidden. Use Hakimi semantic tokens from src/tokens/ instead.", severity="error")
+  }
+}

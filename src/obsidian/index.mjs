@@ -24,13 +24,20 @@ export const manifest = {
  * Compiles the complete Obsidian theme.css string in a clean, top-down structure.
  * Purely driven by the unified 3-Tier Semantic Tokens and conforms to Obsidian standards.
  *
- * @param {Object} [_palettes=null] Optional parameter for backwards compatibility
+ * @param {{ light?: object, dark?: object } | null} [themeTokens=null] Precomputed semantic tokens
+ * @param {string} [version='2.0.1'] Package version for banner comment
  * @returns {string} Complete compiled theme.css content
  */
-export function compileObsidianTheme(_palettes = null) {
-  const banner = compileThemeBanner();
-  const darkThemeVariables = compileFlavorThemeVariables('dark');
-  const lightThemeVariables = compileFlavorThemeVariables('light');
+export function compileObsidianTheme(themeTokens = null, version = '2.0.1') {
+  const banner = compileThemeBanner(version);
+  const darkThemeVariables = compileFlavorThemeVariables(
+    'dark',
+    themeTokens?.dark ?? null,
+  );
+  const lightThemeVariables = compileFlavorThemeVariables(
+    'light',
+    themeTokens?.light ?? null,
+  );
   const chromeRules = compileChromeStructuralRules();
   const syntaxRules = compileCodeSyntaxRules();
   const componentRules = compileComponentRules();
@@ -48,12 +55,13 @@ export function compileObsidianTheme(_palettes = null) {
 /**
  * Compiles the top-level theme banner and copyright comment.
  *
+ * @param {string} version
  * @returns {string}
  */
-function compileThemeBanner() {
+function compileThemeBanner(version) {
   return `/* -----------------------------------------------------------------------------
  * Hakimi Deuteranopia Safe Theme for Obsidian
- * Version: 2.0.0
+ * Version: ${version}
  * Pure Semantic Design Tokens & Deuteranopia Color Calibration
  * Conforms to Obsidian Developer Documentation (https://docs.obsidian.md/Themes)
  * ----------------------------------------------------------------------------- */`;
@@ -63,10 +71,11 @@ function compileThemeBanner() {
  * Compiles all CSS variables for a specific theme flavor ('dark' | 'light').
  *
  * @param {'dark' | 'light'} flavor
+ * @param {object | null} [providedTokens=null]
  * @returns {string}
  */
-export function compileFlavorThemeVariables(flavor) {
-  const tokens = getThemeTokens(flavor);
+export function compileFlavorThemeVariables(flavor, providedTokens = null) {
+  const tokens = providedTokens ?? getThemeTokens(flavor);
   const selector = flavor === 'light' ? '.theme-light' : '.theme-dark';
 
   const declarations = [

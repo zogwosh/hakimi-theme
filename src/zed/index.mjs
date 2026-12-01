@@ -1,6 +1,6 @@
 import { getThemeTokens } from '../tokens/index.mjs';
-import { getZedWorkbenchColors } from './workbenchColors.mjs';
 import { getZedSyntax } from './syntax.mjs';
+import { getZedWorkbenchColors } from './workbenchColors.mjs';
 
 export const manifest = {
   id: 'hakimi-deuteranopia-theme',
@@ -18,9 +18,9 @@ export const manifest = {
  * Uses pure Semantic Tokens and Workbench/Tree-sitter captures conforming to Zed's schema:
  * https://zed.dev/schema/themes/v0.2.0.json
  */
-export function compileZedTheme(mode = 'dark') {
+export function compileZedTheme(mode = 'dark', providedTokens = null) {
   const isDark = mode === 'dark';
-  const tokens = getThemeTokens(mode);
+  const tokens = providedTokens ?? getThemeTokens(mode);
   const workbenchColors = getZedWorkbenchColors(tokens);
   const syntax = getZedSyntax(tokens);
 
@@ -36,13 +36,16 @@ export function compileZedTheme(mode = 'dark') {
 
 /**
  * Compiles the complete Zed theme family containing Light and Dark themes.
- * Accepts optional palettes argument for backwards compatibility with build scripts.
+ * Accepts precomputed theme tokens ({ light, dark }) from the build pipeline.
  */
-export function compileZedThemeFamily(_palettes = null) {
+export function compileZedThemeFamily(themeTokens = null) {
   return {
     $schema: 'https://zed.dev/schema/themes/v0.2.0.json',
     name: 'Hakimi Deuteranopia Safe',
     author: 'hakimi',
-    themes: [compileZedTheme('light'), compileZedTheme('dark')],
+    themes: [
+      compileZedTheme('light', themeTokens?.light ?? null),
+      compileZedTheme('dark', themeTokens?.dark ?? null),
+    ],
   };
 }

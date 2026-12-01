@@ -24,6 +24,9 @@ if (vaults.length === 0) {
 const srcDir = path.resolve('obsidian');
 const themeCss = fs.readFileSync(path.join(srcDir, 'theme.css'));
 const license = fs.readFileSync(path.join(srcDir, 'LICENSE'));
+const sourceManifest = JSON.parse(
+  fs.readFileSync(path.join(srcDir, 'manifest.json'), 'utf8'),
+);
 
 let installedCount = 0;
 
@@ -44,11 +47,8 @@ for (const vault of vaults) {
 
     const manifestPath = path.join(targetDir, 'manifest.json');
     const manifest = {
+      ...sourceManifest,
       name: themeName,
-      version: '2.0.0',
-      minAppVersion: '1.13.0',
-      author: 'hakimi',
-      authorUrl: 'https://github.com/zogwosh/hakimi-theme',
     };
     fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2));
 

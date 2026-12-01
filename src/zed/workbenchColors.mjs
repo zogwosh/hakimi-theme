@@ -1,16 +1,14 @@
-import { opacity } from '../colors.mjs';
-
 /**
- * Builds the complete Zed Workbench UI Colors map from Semantic Tokens.
+ * Builds the complete Zed Workbench UI Colors map from Primer-style Semantic Tokens.
  *
  * Conforms to the official Zed Theme Schema:
  * https://zed.dev/schema/themes/v0.2.0.json
  *
- * Strictly implements the 4-zone spatial background model:
- * 1. TitleBar & StatusBar & TabBar Header: tokens.bg.chrome (Zone 1: Chrome Frame)
- * 2. Primary SideBar / Project Panel: tokens.bg.sidebar (Zone 2: Primary Navigation)
- * 3. Bottom Panel / Auxiliary & Terminal: tokens.bg.panel (Zone 3: Output & Auxiliary)
- * 4. Editor Area & Active Connected Tab: tokens.bg.editor (Zone 4: Editor Canvas)
+ * Strictly aligned with VS Code semantic token mappings and the 4-zone spatial model:
+ * 1. TitleBar & StatusBar & TabBar Header: tokens.bgColor.inset
+ * 2. Primary SideBar / Project Panel: tokens.bgColor.muted
+ * 3. Bottom Panel / Auxiliary & Terminal: tokens.bgColor.elevated
+ * 4. Editor Area & Active Connected Tab: tokens.bgColor.default
  */
 export function getZedWorkbenchColors(tokens) {
   return {
@@ -33,59 +31,50 @@ export function getZedWorkbenchColors(tokens) {
  */
 function getFrameAndChromeColors(tokens) {
   return {
-    'status_bar.background': tokens.bg.chrome,
-    'title_bar.background': tokens.bg.chrome,
-    'title_bar.inactive_background': tokens.bg.chrome,
-    'tab_bar.background': tokens.bg.chrome,
-    'tab.inactive_background': tokens.bg.chrome,
-    'tab.active_background': tokens.bg.editor, // Connected seamless tab
-    'toolbar.background': tokens.bg.editor,
-    'scrollbar.track.background': tokens.bg.chrome,
-    'scrollbar.track.border': tokens.border.subtle,
-    'scrollbar.thumb.background': tokens.bg.surfaceActive,
-    'scrollbar.thumb.hover_background': tokens.bg.surfaceSelected,
-    'scrollbar.thumb.active_background': null,
+    'status_bar.background': tokens.bgColor.inset,
+    'title_bar.background': tokens.bgColor.inset,
+    'title_bar.inactive_background': tokens.bgColor.inset,
+    'tab_bar.background': tokens.bgColor.inset,
+    'tab.inactive_background': tokens.bgColor.inset,
+    'tab.active_background': tokens.bgColor.default, // Connected seamless tab
+    'toolbar.background': tokens.bgColor.default,
+    'scrollbar.track.background': tokens.bgColor.inset,
+    'scrollbar.track.border': tokens.borderColor.default,
+    'scrollbar.thumb.background': tokens.scrollbar.thumbBg,
+    'scrollbar.thumb.hover_background': tokens.scrollbar.thumbHoverBg,
+    'scrollbar.thumb.active_background': tokens.scrollbar.thumbActiveBg,
     'scrollbar.thumb.border': null,
   };
 }
 
 /**
- * Zone 4: Main Editor Canvas and gutter surfaces.
+ * Zone 4: Main Editor Canvas and gutter surfaces (aligned with VS Code).
  */
 function getEditorColors(tokens) {
   return {
-    'editor.background': tokens.bg.editor,
-    'editor.gutter.background': tokens.bg.editor,
-    'editor.subheader.background': tokens.bg.panel,
-    'editor.foreground': tokens.fg.default,
-    'editor.active_line.background': tokens.bg.lineHighlight,
+    'editor.background': tokens.bgColor.default,
+    'editor.gutter.background': tokens.bgColor.default,
+    'editor.subheader.background': tokens.bgColor.elevated,
+    'editor.foreground': tokens.fgColor.default,
+    'editor.active_line.background': tokens.editor.lineHighlightBg,
     'editor.highlighted_line.background': null,
-    'editor.line_number': tokens.fg.muted,
-    'editor.active_line_number': tokens.fg.accent,
-    'editor.invisible': opacity(tokens.fg.muted, 0.35),
-    'editor.wrap_guide': tokens.border.subtle,
-    'editor.active_wrap_guide': tokens.border.strong,
-    'editor.indent_guide': tokens.border.subtle,
-    'editor.indent_guide_active': tokens.border.strong,
-    'editor.document_highlight.bracket_background': opacity(
-      tokens.fg.accent,
-      0.15,
-    ),
-    'editor.document_highlight.read_background': opacity(
-      tokens.syntax.string,
-      0.18,
-    ),
-    'editor.document_highlight.write_background': opacity(
-      tokens.syntax.type,
-      0.18,
-    ),
-    'editor.debugger_active_line.background': opacity(
-      tokens.syntax.number,
-      0.1,
-    ),
-    'minimap.thumb.background': opacity(tokens.fg.accent, 0.2),
-    'minimap.thumb.hover_background': opacity(tokens.fg.accent, 0.35),
-    'minimap.thumb.active_background': opacity(tokens.fg.accent, 0.5),
+    'editor.line_number': tokens.editor.lineNumberFg,
+    'editor.active_line_number': tokens.editor.lineNumberActiveFg,
+    'editor.invisible': tokens.editor.whitespaceFg,
+    'editor.wrap_guide': tokens.borderColor.muted,
+    'editor.active_wrap_guide': tokens.borderColor.emphasis,
+    'editor.indent_guide': tokens.editor.indentGuideBorder,
+    'editor.indent_guide_active': tokens.editor.indentGuideActiveBorder,
+    'editor.document_highlight.bracket_background':
+      tokens.editor.bracketMatchBg,
+    'editor.document_highlight.read_background': tokens.editor.wordHighlightBg,
+    'editor.document_highlight.write_background':
+      tokens.editor.wordHighlightStrongBg,
+    'editor.debugger_active_line.background':
+      tokens.editor.debuggerActiveLineBg,
+    'minimap.thumb.background': tokens.scrollbar.thumbBg,
+    'minimap.thumb.hover_background': tokens.scrollbar.thumbHoverBg,
+    'minimap.thumb.active_background': tokens.scrollbar.thumbActiveBg,
     'minimap.thumb.border': null,
   };
 }
@@ -95,15 +84,15 @@ function getEditorColors(tokens) {
  */
 function getPanelColors(tokens) {
   return {
-    background: tokens.bg.sidebar,
-    'surface.background': tokens.bg.sidebar,
-    'panel.background': tokens.bg.sidebar,
-    'panel.overlay_background': tokens.bg.sidebar,
-    'elevated_surface.background': tokens.bg.panel,
-    'panel.focused_border': tokens.border.focus,
-    'panel.indent_guide': tokens.border.subtle,
-    'panel.indent_guide_active': tokens.border.strong,
-    'panel.indent_guide_hover': tokens.border.focus,
+    background: tokens.bgColor.muted,
+    'surface.background': tokens.bgColor.muted,
+    'panel.background': tokens.bgColor.muted,
+    'panel.overlay_background': tokens.bgColor.muted,
+    'elevated_surface.background': tokens.bgColor.elevated,
+    'panel.focused_border': tokens.borderColor.accentEmphasis,
+    'panel.indent_guide': tokens.editor.indentGuideBorder,
+    'panel.indent_guide_active': tokens.editor.indentGuideActiveBorder,
+    'panel.indent_guide_hover': tokens.borderColor.accentEmphasis,
   };
 }
 
@@ -113,17 +102,17 @@ function getPanelColors(tokens) {
 function getElementColors(tokens) {
   return {
     'background.appearance': 'opaque',
-    'element.background': tokens.bg.chrome,
-    'element.hover': tokens.bg.surfaceHover,
-    'element.active': tokens.bg.surfaceActive,
-    'element.selected': tokens.bg.surfaceSelected,
-    'element.disabled': opacity(tokens.fg.subtle, 0.2),
-    'ghost_element.background': tokens.border.transparent,
-    'ghost_element.hover': tokens.bg.surfaceHover,
-    'ghost_element.active': tokens.bg.surfaceActive,
-    'ghost_element.selected': tokens.bg.surfaceSelected,
-    'ghost_element.disabled': tokens.border.transparent,
-    'drop_target.background': opacity(tokens.fg.accent, 0.2),
+    'element.background': tokens.bgColor.inset,
+    'element.hover': tokens.control.bgHover,
+    'element.active': tokens.control.bgActive,
+    'element.selected': tokens.control.bgSelected,
+    'element.disabled': tokens.control.bgDisabled,
+    'ghost_element.background': tokens.borderColor.transparent,
+    'ghost_element.hover': tokens.control.bgHover,
+    'ghost_element.active': tokens.control.bgActive,
+    'ghost_element.selected': tokens.control.bgSelected,
+    'ghost_element.disabled': tokens.borderColor.transparent,
+    'drop_target.background': tokens.control.dropTargetBg,
   };
 }
 
@@ -132,17 +121,17 @@ function getElementColors(tokens) {
  */
 function getTextAndIconColors(tokens) {
   return {
-    text: tokens.fg.default,
-    'text.muted': tokens.fg.muted,
-    'text.placeholder': tokens.fg.subtle,
-    'text.disabled': tokens.fg.subtle,
-    'text.accent': tokens.fg.accent,
-    icon: tokens.fg.default,
-    'icon.muted': tokens.fg.muted,
-    'icon.placeholder': tokens.fg.subtle,
-    'icon.disabled': tokens.fg.subtle,
-    'icon.accent': tokens.fg.accent,
-    'link_text.hover': tokens.fg.accent,
+    text: tokens.fgColor.default,
+    'text.muted': tokens.fgColor.muted,
+    'text.placeholder': tokens.fgColor.subtle,
+    'text.disabled': tokens.fgColor.subtle,
+    'text.accent': tokens.fgColor.accent,
+    icon: tokens.fgColor.default,
+    'icon.muted': tokens.fgColor.muted,
+    'icon.placeholder': tokens.fgColor.subtle,
+    'icon.disabled': tokens.fgColor.subtle,
+    'icon.accent': tokens.fgColor.accent,
+    'link_text.hover': tokens.fgColor.accent,
   };
 }
 
@@ -151,24 +140,24 @@ function getTextAndIconColors(tokens) {
  */
 function getBorderColors(tokens) {
   return {
-    border: tokens.border.subtle,
-    'border.variant': tokens.border.muted,
-    'border.focused': tokens.border.focus,
-    'border.selected': tokens.border.focus,
-    'border.transparent': tokens.border.transparent,
-    'border.disabled': tokens.border.subtle,
-    'pane.focused_border': tokens.border.focus,
-    'pane_group.border': tokens.border.subtle,
+    border: tokens.borderColor.default,
+    'border.variant': tokens.borderColor.muted,
+    'border.focused': tokens.borderColor.accentEmphasis,
+    'border.selected': tokens.borderColor.accentEmphasis,
+    'border.transparent': tokens.borderColor.transparent,
+    'border.disabled': tokens.borderColor.default,
+    'pane.focused_border': tokens.borderColor.accentEmphasis,
+    'pane_group.border': tokens.borderColor.default,
   };
 }
 
 /**
- * Search matches and in-editor highlights.
+ * Search matches and in-editor highlights (aligned with VS Code).
  */
 function getSearchAndHighlightColors(tokens) {
   return {
-    'search.match_background': opacity(tokens.syntax.property, 0.3),
-    'search.active_match_background': opacity(tokens.intent.warning, 0.35),
+    'search.match_background': tokens.editor.findMatchMutedBg,
+    'search.active_match_background': tokens.editor.findMatchBg,
   };
 }
 
@@ -178,61 +167,61 @@ function getSearchAndHighlightColors(tokens) {
 function getDiagnosticsAndGitColors(tokens) {
   return {
     // Intent & Diagnostics
-    info: tokens.intent.info,
-    'info.border': tokens.intent.info,
-    'info.background': opacity(tokens.intent.info, 0.15),
-    warning: tokens.intent.warning,
-    'warning.border': tokens.intent.warning,
-    'warning.background': opacity(tokens.intent.warning, 0.15),
-    error: tokens.intent.danger,
-    'error.border': tokens.intent.danger,
-    'error.background': opacity(tokens.intent.danger, 0.15),
-    success: tokens.intent.success,
-    'success.border': tokens.intent.success,
-    'success.background': opacity(tokens.intent.success, 0.15),
-    unreachable: tokens.intent.danger,
-    'unreachable.border': tokens.intent.danger,
-    'unreachable.background': opacity(tokens.intent.danger, 0.15),
-    hint: tokens.fg.muted,
-    'hint.border': tokens.border.subtle,
-    'hint.background': tokens.bg.panel,
-    predictive: tokens.fg.subtle,
-    'predictive.border': tokens.border.subtle,
-    'predictive.background': tokens.bg.panel,
+    info: tokens.fgColor.info,
+    'info.border': tokens.fgColor.info,
+    'info.background': tokens.bgColor.infoMuted,
+    warning: tokens.fgColor.attention,
+    'warning.border': tokens.fgColor.attention,
+    'warning.background': tokens.bgColor.attentionMuted,
+    error: tokens.fgColor.danger,
+    'error.border': tokens.fgColor.danger,
+    'error.background': tokens.bgColor.dangerMuted,
+    success: tokens.fgColor.success,
+    'success.border': tokens.fgColor.success,
+    'success.background': tokens.bgColor.successMuted,
+    unreachable: tokens.fgColor.danger,
+    'unreachable.border': tokens.fgColor.danger,
+    'unreachable.background': tokens.bgColor.dangerMuted,
+    hint: tokens.fgColor.muted,
+    'hint.border': tokens.borderColor.default,
+    'hint.background': tokens.bgColor.elevated,
+    predictive: tokens.fgColor.subtle,
+    'predictive.border': tokens.borderColor.default,
+    'predictive.background': tokens.bgColor.elevated,
 
     // File statuses
-    created: tokens.intent.success,
-    'created.border': tokens.intent.success,
-    'created.background': opacity(tokens.intent.success, 0.15),
-    deleted: tokens.intent.danger,
-    'deleted.border': tokens.intent.danger,
-    'deleted.background': opacity(tokens.intent.danger, 0.15),
-    modified: tokens.intent.warning,
-    'modified.border': tokens.intent.warning,
-    'modified.background': opacity(tokens.intent.warning, 0.15),
-    conflict: tokens.syntax.number,
-    'conflict.border': tokens.syntax.number,
-    'conflict.background': opacity(tokens.syntax.number, 0.15),
-    renamed: tokens.fg.accent,
-    'renamed.border': tokens.fg.accent,
-    'renamed.background': opacity(tokens.fg.accent, 0.15),
-    hidden: tokens.fg.subtle,
-    'hidden.border': tokens.border.subtle,
-    'hidden.background': tokens.bg.panel,
-    ignored: tokens.fg.subtle,
-    'ignored.border': tokens.border.subtle,
-    'ignored.background': opacity(tokens.fg.subtle, 0.15),
+    created: tokens.fgColor.success,
+    'created.border': tokens.fgColor.success,
+    'created.background': tokens.bgColor.successMuted,
+    deleted: tokens.fgColor.danger,
+    'deleted.border': tokens.fgColor.danger,
+    'deleted.background': tokens.bgColor.dangerMuted,
+    modified: tokens.fgColor.attention,
+    'modified.border': tokens.fgColor.attention,
+    'modified.background': tokens.bgColor.attentionMuted,
+    conflict: tokens.fgColor.severe,
+    'conflict.border': tokens.fgColor.severe,
+    'conflict.background': tokens.bgColor.severeMuted,
+    renamed: tokens.fgColor.accent,
+    'renamed.border': tokens.fgColor.accent,
+    'renamed.background': tokens.bgColor.accentMuted,
+    hidden: tokens.fgColor.subtle,
+    'hidden.border': tokens.borderColor.default,
+    'hidden.background': tokens.bgColor.elevated,
+    ignored: tokens.fgColor.subtle,
+    'ignored.border': tokens.borderColor.default,
+    'ignored.background': tokens.bgColor.subtleMuted,
 
     // Version control markers
-    'version_control.added': tokens.intent.success,
-    'version_control.deleted': tokens.intent.danger,
-    'version_control.modified': tokens.intent.warning,
-    'version_control.renamed': tokens.fg.accent,
-    'version_control.conflict': tokens.syntax.number,
-    'version_control.conflict_marker.ours': opacity(tokens.intent.success, 0.2),
-    'version_control.conflict_marker.theirs': opacity(tokens.fg.accent, 0.2),
-    'version_control.ignored': tokens.fg.subtle,
-    'debugger.accent': tokens.intent.danger,
+    'version_control.added': tokens.fgColor.success,
+    'version_control.deleted': tokens.fgColor.danger,
+    'version_control.modified': tokens.fgColor.attention,
+    'version_control.renamed': tokens.fgColor.accent,
+    'version_control.conflict': tokens.fgColor.severe,
+    'version_control.conflict_marker.ours': tokens.diff.conflictOursBg,
+    'version_control.conflict_marker.theirs': tokens.diff.conflictTheirsBg,
+    'version_control.ignored': tokens.fgColor.subtle,
+    'debugger.accent': tokens.fgColor.danger,
   };
 }
 
@@ -243,11 +232,11 @@ function getTerminalColors(tokens) {
   const { terminal } = tokens;
 
   return {
-    'terminal.background': terminal.background,
-    'terminal.ansi.background': terminal.background,
-    'terminal.foreground': terminal.foreground,
-    'terminal.dim_foreground': tokens.fg.subtle,
-    'terminal.bright_foreground': tokens.fg.highContrast,
+    'terminal.background': terminal.bg,
+    'terminal.ansi.background': terminal.bg,
+    'terminal.foreground': terminal.fg,
+    'terminal.dim_foreground': tokens.fgColor.subtle,
+    'terminal.bright_foreground': tokens.fgColor.emphasis,
     'terminal.ansi.black': terminal.ansiBlack,
     'terminal.ansi.white': terminal.ansiWhite,
     'terminal.ansi.red': terminal.ansiRed,
@@ -280,48 +269,33 @@ function getTerminalColors(tokens) {
  */
 function getVimColors(tokens) {
   return {
-    'vim.mode.text': tokens.fg.onAccent,
-    'vim.normal.foreground': tokens.fg.onAccent,
-    'vim.normal.background': tokens.fg.accent,
-    'vim.helix_normal.foreground': tokens.fg.onAccent,
-    'vim.helix_normal.background': tokens.fg.accent,
-    'vim.visual.foreground': tokens.fg.onAccent,
-    'vim.visual.background': tokens.syntax.keyword,
-    'vim.visual_line.foreground': tokens.fg.onAccent,
-    'vim.visual_line.background': tokens.syntax.keyword,
-    'vim.visual_block.foreground': tokens.fg.onAccent,
-    'vim.visual_block.background': tokens.syntax.keyword,
-    'vim.helix_select.foreground': tokens.fg.onAccent,
-    'vim.helix_select.background': tokens.syntax.keyword,
-    'vim.insert.foreground': tokens.fg.onAccent,
-    'vim.insert.background': tokens.intent.success,
-    'vim.replace.foreground': tokens.fg.onAccent,
-    'vim.replace.background': tokens.intent.danger,
+    'vim.mode.text': tokens.fgColor.onEmphasis,
+    'vim.normal.foreground': tokens.fgColor.onEmphasis,
+    'vim.normal.background': tokens.bgColor.accentEmphasis,
+    'vim.helix_normal.foreground': tokens.fgColor.onEmphasis,
+    'vim.helix_normal.background': tokens.bgColor.accentEmphasis,
+    'vim.visual.foreground': tokens.fgColor.onEmphasis,
+    'vim.visual.background': tokens.syntax.fg.keyword,
+    'vim.visual_line.foreground': tokens.fgColor.onEmphasis,
+    'vim.visual_line.background': tokens.syntax.fg.keyword,
+    'vim.visual_block.foreground': tokens.fgColor.onEmphasis,
+    'vim.visual_block.background': tokens.syntax.fg.keyword,
+    'vim.helix_select.foreground': tokens.fgColor.onEmphasis,
+    'vim.helix_select.background': tokens.syntax.fg.keyword,
+    'vim.insert.foreground': tokens.fgColor.onEmphasis,
+    'vim.insert.background': tokens.bgColor.successEmphasis,
+    'vim.replace.foreground': tokens.fgColor.onEmphasis,
+    'vim.replace.background': tokens.bgColor.dangerEmphasis,
   };
 }
 
 /**
  * Multi-user collaboration player colors and palette accents.
- * Calibrated specifically for deuteranopia discrimination.
+ * Player 0 strictly uses VS Code's editor cursor and selection tokens.
  */
 function getPlayerColors(tokens) {
-  const isDark = tokens.mode === 'dark';
-  const deutanRainbow = [
-    tokens.intent.danger,
-    tokens.syntax.number,
-    tokens.syntax.type,
-    tokens.syntax.property,
-    tokens.fg.accent,
-    tokens.syntax.keyword,
-    tokens.syntax.string,
-  ];
-
   return {
-    accents: deutanRainbow,
-    players: deutanRainbow.map((color) => ({
-      cursor: color,
-      selection: opacity(color, isDark ? 0.28 : 0.22),
-      background: color,
-    })),
+    accents: tokens.meta.collaboration.accents,
+    players: tokens.meta.collaboration.players,
   };
 }
