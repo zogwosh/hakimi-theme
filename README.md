@@ -108,7 +108,7 @@ npm run release:vscode:patch  # 自动升 patch 版本、校验打包 VSIX、提
 npm run package:npm           # 打包 npm 发布归档至 artifacts/
 ```
 
-> **VS Code 自动发布**：推送 `v*.*.*` tag 或在 GitHub Actions 运行 **Release VS Code Extension** 工作流，将自动创建 GitHub Release 并附带 `.vsix`；若在仓库 Secrets 配置了 `VSCE_PAT`，还会自动提交发布至 VS Code Marketplace。
+> **VS Code 自动发布（Trusted Publishing / OIDC）**：推送 `v*.*.*` tag 或在 GitHub Actions 运行 **Release VS Code Extension** 工作流，将自动创建 GitHub Release 并附带 `.vsix`，并通过 OIDC 免密钥（Trusted Publishing）直接发布至 VS Code Marketplace。
 
 ---
 

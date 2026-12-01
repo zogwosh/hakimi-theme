@@ -17,7 +17,7 @@ on:
         required: false
         type: string
       publish_marketplace:
-        description: Publish to VS Code Marketplace if VSCE_PAT secret is configured
+        description: Publish to VS Code Marketplace via Trusted Publishing (OIDC)
         required: false
         default: true
         type: boolean
@@ -27,6 +27,7 @@ on:
 
 permissions:
   contents: write
+  id-token: write
 
 jobs:
   release-vscode:
@@ -87,15 +88,8 @@ jobs:
             --title "Hakimi Deuteranopia Safe ${{ steps.meta.outputs.tag }}" \
             --generate-notes
 
-      - name: Publish to VS Code Marketplace (if VSCE_PAT is configured)
+      - name: Publish to VS Code Marketplace via Trusted Publishing (OIDC)
         if: ${{ github.event_name == 'push' || inputs.publish_marketplace }}
-        env:
-          VSCE_PAT: ${{ secrets.VSCE_PAT }}
         run: |
-          if [ -z "$VSCE_PAT" ]; then
-            echo "VSCE_PAT secret is not configured; skipping VS Code Marketplace publish (GitHub Release VSIX is ready)."
-            exit 0
-          fi
-          node node_modules/@vscode/vsce/vsce publish \
-            --packagePath "${{ steps.meta.outputs.vsix }}" \
-            -p "$VSCE_PAT"
+          node node_modules/@vscode/vsce/vsce publish --oidc \
+            --packagePath "${{ steps.meta.outputs.vsix }}"
