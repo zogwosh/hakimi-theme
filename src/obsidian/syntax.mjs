@@ -5,21 +5,22 @@
  * @returns {string} CSS declarations for code variables
  */
 export function compileCodeSyntaxVariables(tokens) {
+  const { fg: syntaxFg } = tokens.syntax;
   return [
     '  /* --- Code Blocks & Syntax Variables --- */',
-    `  --code-background: ${tokens.bg.panel};`,
-    `  --code-normal: ${tokens.fg.default};`,
-    `  --code-comment: ${tokens.syntax.comment};`,
-    `  --code-keyword: ${tokens.syntax.keyword};`,
-    `  --code-function: ${tokens.syntax.function};`,
-    `  --code-string: ${tokens.syntax.string};`,
-    `  --code-value: ${tokens.syntax.number};`,
-    `  --code-property: ${tokens.syntax.property};`,
-    `  --code-operator: ${tokens.syntax.operator};`,
-    `  --code-punctuation: ${tokens.syntax.punctuation};`,
-    `  --code-tag: ${tokens.syntax.tag};`,
-    `  --code-important: ${tokens.syntax.regex};`,
-    `  --code-error: ${tokens.syntax.error};`,
+    `  --code-background: ${tokens.bgColor.elevated};`,
+    `  --code-normal: ${tokens.fgColor.default};`,
+    `  --code-comment: ${syntaxFg.comment};`,
+    `  --code-keyword: ${syntaxFg.keyword};`,
+    `  --code-function: ${syntaxFg.function};`,
+    `  --code-string: ${syntaxFg.string};`,
+    `  --code-value: ${syntaxFg.number};`,
+    `  --code-property: ${syntaxFg.property};`,
+    `  --code-operator: ${syntaxFg.operator};`,
+    `  --code-punctuation: ${syntaxFg.punctuation};`,
+    `  --code-tag: ${syntaxFg.tag};`,
+    `  --code-important: ${syntaxFg.regex};`,
+    `  --code-error: ${syntaxFg.error};`,
   ].join('\n');
 }
 
@@ -91,11 +92,12 @@ pre > code {
   color: var(--code-punctuation);
 }
 
-/* Tags & Built-ins (Color: Violet) */
+/* Tags & Built-ins (Color: Violet, Style: Bold — aligned with VS Code) */
 .cm-s-obsidian .cm-tag,
 .token.tag,
 .token.builtin {
   color: var(--code-tag);
+  font-weight: 700;
 }
 
 /* Regular Expressions & Special (Color: Peach) */
@@ -104,10 +106,11 @@ pre > code {
   color: var(--code-important);
 }
 
-/* Syntax Errors */
+/* Syntax Errors (Bold — aligned with VS Code) */
 .token.error,
 .cm-s-obsidian .cm-error {
   color: var(--code-error);
+  font-weight: 700;
   text-decoration: underline wavy var(--code-error);
 }`;
 }

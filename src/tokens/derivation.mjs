@@ -14,10 +14,15 @@ export function deriveWorkbenchBackgrounds(editorBaseHex, mode = 'dark') {
   const isDark = mode === 'dark';
 
   // Perceptual delta L offsets (approx ±1.5% to 3% lightness)
+  const editorAltLightnessDelta = isDark ? -0.008 : -0.01;
   const chromeLightnessDelta = isDark ? -0.03 : -0.035;
   const sidebarLightnessDelta = isDark ? -0.015 : -0.018;
   const panelLightnessDelta = isDark ? 0.015 : 0.018;
 
+  const editorAltColor = adjustOklchLightness(
+    editorBaseHex,
+    editorAltLightnessDelta,
+  );
   const chromeColor = adjustOklchLightness(editorBaseHex, chromeLightnessDelta);
   const sidebarColor = adjustOklchLightness(
     editorBaseHex,
@@ -27,9 +32,50 @@ export function deriveWorkbenchBackgrounds(editorBaseHex, mode = 'dark') {
 
   return {
     editor: editorBaseHex,
+    editorAlt: editorAltColor,
     chrome: chromeColor, // Used for TitleBar and StatusBar (footer) identically
     sidebar: sidebarColor, // Used for Primary SideBar
     panel: panelColor, // Used for Panels and Secondary SideBar
+  };
+}
+
+/**
+ * Derives a monotonic 12-step neutral scale in OKLCH lightness space,
+ * anchored on the editor background and neutral palette tokens.
+ */
+export function deriveNeutralScale({ backgrounds, neutrals, mode }) {
+  const isDark = mode === 'dark';
+
+  if (isDark) {
+    return {
+      '00': adjustOklchLightness(backgrounds.editor, -0.045),
+      '05': backgrounds.chrome,
+      10: backgrounds.sidebar,
+      20: backgrounds.editor,
+      25: backgrounds.panel,
+      30: neutrals.borderMuted,
+      35: neutrals.borderSubtle,
+      40: neutrals.borderStrong,
+      50: adjustOklchLightness(backgrounds.editor, 0.19),
+      60: neutrals.textSubtle,
+      70: neutrals.textMuted,
+      100: neutrals.textDefault,
+    };
+  }
+
+  return {
+    '00': backgrounds.editor,
+    '05': backgrounds.editorAlt,
+    10: backgrounds.sidebar,
+    20: backgrounds.chrome,
+    25: neutrals.borderMuted,
+    30: adjustOklchLightness(backgrounds.editor, -0.075),
+    35: neutrals.borderSubtle,
+    40: adjustOklchLightness(backgrounds.editor, -0.14),
+    50: neutrals.borderStrong,
+    60: neutrals.textSubtle,
+    70: neutrals.textMuted,
+    100: neutrals.textDefault,
   };
 }
 

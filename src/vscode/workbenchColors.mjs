@@ -1,16 +1,14 @@
-import { opacity } from '../colors.mjs';
-
 /**
- * Builds the complete VS Code Workbench UI Colors map from Semantic Tokens.
+ * Builds the complete VS Code Workbench UI Colors map from Primer-style Semantic Tokens.
  *
  * Directly conforms to the official VS Code Theme Color specification:
  * https://code.visualstudio.com/api/references/theme-color
  *
- * Strictly implements the 4 background zones requested:
- * 1. TitleBar & Footer (StatusBar) & Tab Bar Header: identical background (tokens.bg.chrome)
- * 2. Primary SideBar: dedicated background (tokens.bg.sidebar)
- * 3. Left/Right Panels (Bottom Panel & Secondary SideBar/AuxiliaryBar): dedicated background (tokens.bg.panel)
- * 4. Editor Area (Canvas, Active Tab, Breadcrumbs, Sticky Scroll, Gutters): seamless base background (tokens.bg.editor)
+ * Strictly implements the 4 background zones:
+ * 1. TitleBar & Footer (StatusBar) & Tab Bar Header: tokens.bgColor.inset
+ * 2. Primary SideBar: tokens.bgColor.muted
+ * 3. Bottom Panel & Secondary SideBar (AuxiliaryBar): tokens.bgColor.elevated
+ * 4. Editor Area (Canvas, Active Tab, Breadcrumbs, Sticky Scroll, Gutters): tokens.bgColor.default
  */
 export function getWorkbenchColors(tokens) {
   return {
@@ -37,361 +35,356 @@ export function getWorkbenchColors(tokens) {
 
 function getBaseColors(tokens) {
   return {
-    focusBorder: tokens.border.focus,
-    foreground: tokens.fg.default,
-    disabledForeground: tokens.fg.subtle,
-    'widget.shadow': tokens.bg.shadow,
-    'widget.border': tokens.border.subtle,
-    'surface.border': tokens.border.subtle,
-    'selection.background': tokens.bg.selection,
-    descriptionForeground: tokens.fg.muted,
-    errorForeground: tokens.intent.danger,
-    'icon.foreground': tokens.fg.accent,
-    'sash.hoverBorder': tokens.border.focus,
-    'keybindingLabel.background': tokens.bg.surfaceActive,
-    'keybindingLabel.foreground': tokens.fg.default,
-    'keybindingLabel.border': tokens.border.subtle,
-    'keybindingLabel.bottomBorder': tokens.border.strong,
+    focusBorder: tokens.borderColor.accentEmphasis,
+    foreground: tokens.fgColor.default,
+    disabledForeground: tokens.fgColor.subtle,
+    'widget.shadow': tokens.shadow.default,
+    'widget.border': tokens.borderColor.default,
+    'surface.border': tokens.borderColor.default,
+    'selection.background': tokens.editor.selectionBg,
+    descriptionForeground: tokens.fgColor.muted,
+    errorForeground: tokens.fgColor.danger,
+    'icon.foreground': tokens.fgColor.accent,
+    'sash.hoverBorder': tokens.borderColor.accentEmphasis,
+    'keybindingLabel.background': tokens.control.bgActive,
+    'keybindingLabel.foreground': tokens.fgColor.default,
+    'keybindingLabel.border': tokens.borderColor.default,
+    'keybindingLabel.bottomBorder': tokens.borderColor.emphasis,
   };
 }
 
 function getTextColors(tokens) {
   return {
-    'textBlockQuote.background': tokens.bg.sidebar,
-    'textBlockQuote.border': tokens.border.strong,
-    'textCodeBlock.background': tokens.bg.panel,
-    'textLink.activeForeground': tokens.fg.accent,
-    'textLink.foreground': tokens.fg.accent,
-    'textPreformat.foreground': tokens.syntax.keyword,
-    'textPreformat.background': opacity(tokens.fg.default, 0.1),
-    'textSeparator.foreground': tokens.border.subtle,
+    'textBlockQuote.background': tokens.bgColor.muted,
+    'textBlockQuote.border': tokens.borderColor.emphasis,
+    'textCodeBlock.background': tokens.bgColor.elevated,
+    'textLink.activeForeground': tokens.fgColor.accent,
+    'textLink.foreground': tokens.fgColor.accent,
+    'textPreformat.foreground': tokens.syntax.fg.keyword,
+    'textPreformat.background': tokens.bgColor.neutralMuted,
+    'textSeparator.foreground': tokens.borderColor.default,
   };
 }
 
 function getTitleBarAndStatusBarColors(tokens) {
   return {
-    // TitleBar (Zone 1: Chrome)
-    'titleBar.activeBackground': tokens.bg.chrome,
-    'titleBar.inactiveBackground': tokens.bg.chrome,
-    'titleBar.activeForeground': tokens.fg.default,
-    'titleBar.inactiveForeground': tokens.fg.muted,
-    'titleBar.border': tokens.border.subtle,
+    // TitleBar (Zone 1: Chrome Inset)
+    'titleBar.activeBackground': tokens.bgColor.inset,
+    'titleBar.inactiveBackground': tokens.bgColor.inset,
+    'titleBar.activeForeground': tokens.fgColor.default,
+    'titleBar.inactiveForeground': tokens.fgColor.muted,
+    'titleBar.border': tokens.borderColor.default,
 
     // Modern UI Shell (Zone 1: Chrome backdrop for floating workbench surfaces)
-    'modernUI.shellBackground': tokens.bg.chrome,
-    'modernUI.inactiveShellBackground': tokens.bg.chrome,
+    'modernUI.shellBackground': tokens.bgColor.inset,
+    'modernUI.inactiveShellBackground': tokens.bgColor.inset,
 
     // StatusBar (Footer — strictly identical to TitleBar)
-    'statusBar.background': tokens.bg.chrome,
-    'statusBar.inactiveBackground': tokens.bg.chrome,
-    'statusBar.foreground': tokens.fg.default,
-    'statusBar.border': tokens.border.subtle,
-    'statusBar.focusBorder': tokens.border.focus,
-    'statusBar.noFolderBackground': tokens.bg.chrome,
-    'statusBar.debuggingBackground': tokens.intent.warning,
-    'statusBar.debuggingForeground': tokens.fg.onAccent,
-    'statusBarItem.hoverBackground': tokens.bg.surfaceHover,
-    'statusBarItem.hoverForeground': tokens.fg.default,
-    'statusBarItem.activeBackground': tokens.bg.surfaceActive,
-    'statusBarItem.compactHoverBackground': tokens.bg.surfaceHover,
-    'statusBarItem.prominentBackground': tokens.bg.surfaceActive,
-    'statusBarItem.prominentHoverBackground': tokens.bg.surfaceHover,
-    'statusBarItem.remoteBackground': tokens.fg.accent,
-    'statusBarItem.remoteForeground': tokens.fg.onAccent,
-    'statusBarItem.errorBackground': tokens.intent.danger,
-    'statusBarItem.errorForeground': tokens.fg.onAccent,
-    'statusBarItem.warningBackground': tokens.intent.warning,
-    'statusBarItem.warningForeground': tokens.fg.onAccent,
-    'statusBarItem.focusBorder': tokens.border.focus,
+    'statusBar.background': tokens.bgColor.inset,
+    'statusBar.inactiveBackground': tokens.bgColor.inset,
+    'statusBar.foreground': tokens.fgColor.default,
+    'statusBar.border': tokens.borderColor.default,
+    'statusBar.focusBorder': tokens.borderColor.accentEmphasis,
+    'statusBar.noFolderBackground': tokens.bgColor.inset,
+    'statusBar.debuggingBackground': tokens.bgColor.attentionEmphasis,
+    'statusBar.debuggingForeground': tokens.fgColor.onEmphasis,
+    'statusBarItem.hoverBackground': tokens.control.bgHover,
+    'statusBarItem.hoverForeground': tokens.fgColor.default,
+    'statusBarItem.activeBackground': tokens.control.bgActive,
+    'statusBarItem.compactHoverBackground': tokens.control.bgHover,
+    'statusBarItem.prominentBackground': tokens.control.bgActive,
+    'statusBarItem.prominentHoverBackground': tokens.control.bgHover,
+    'statusBarItem.remoteBackground': tokens.bgColor.accentEmphasis,
+    'statusBarItem.remoteForeground': tokens.fgColor.onEmphasis,
+    'statusBarItem.errorBackground': tokens.bgColor.dangerEmphasis,
+    'statusBarItem.errorForeground': tokens.fgColor.onEmphasis,
+    'statusBarItem.warningBackground': tokens.bgColor.attentionEmphasis,
+    'statusBarItem.warningForeground': tokens.fgColor.onEmphasis,
+    'statusBarItem.focusBorder': tokens.borderColor.accentEmphasis,
   };
 }
 
 function getCommandCenterColors(tokens) {
   return {
-    'commandCenter.background': opacity(tokens.bg.editor, 0.6),
-    'commandCenter.activeBackground': tokens.bg.editor,
-    'commandCenter.border': tokens.border.subtle,
-    'commandCenter.foreground': tokens.fg.default,
-    'commandCenter.activeForeground': tokens.fg.default,
-    'commandCenter.inactiveForeground': tokens.fg.muted,
-    'commandCenter.inactiveBorder': tokens.border.subtle,
+    'commandCenter.background': tokens.bgColor.translucent,
+    'commandCenter.activeBackground': tokens.bgColor.default,
+    'commandCenter.border': tokens.borderColor.default,
+    'commandCenter.foreground': tokens.fgColor.default,
+    'commandCenter.activeForeground': tokens.fgColor.default,
+    'commandCenter.inactiveForeground': tokens.fgColor.muted,
+    'commandCenter.inactiveBorder': tokens.borderColor.default,
   };
 }
 
 function getSideBarColors(tokens) {
   return {
-    // Primary SideBar (Zone 2)
-    'sideBar.background': tokens.bg.sidebar,
-    'sideBar.foreground': tokens.fg.default,
-    'sideBar.border': tokens.border.subtle,
-    'sideBar.dropBackground': tokens.bg.surfaceActive,
-    'sideBarTitle.foreground': tokens.fg.default,
-    'sideBarSectionHeader.background': tokens.bg.sidebar,
-    'sideBarSectionHeader.foreground': tokens.fg.default,
-    'sideBarSectionHeader.border': tokens.border.subtle,
-    'sideBarStickyScroll.background': tokens.bg.sidebar,
+    // Primary SideBar (Zone 2: Muted Surface)
+    'sideBar.background': tokens.bgColor.muted,
+    'sideBar.foreground': tokens.fgColor.default,
+    'sideBar.border': tokens.borderColor.default,
+    'sideBar.dropBackground': tokens.control.bgActive,
+    'sideBarTitle.foreground': tokens.fgColor.default,
+    'sideBarSectionHeader.background': tokens.bgColor.muted,
+    'sideBarSectionHeader.foreground': tokens.fgColor.default,
+    'sideBarSectionHeader.border': tokens.borderColor.default,
+    'sideBarStickyScroll.background': tokens.bgColor.muted,
   };
 }
 
 function getActivityBarColors(tokens) {
   return {
-    'activityBar.background': tokens.bg.sidebar,
-    'activityBar.foreground': tokens.fg.accent,
-    'activityBar.inactiveForeground': tokens.fg.muted,
-    'activityBar.border': tokens.border.subtle,
-    'activityBarBadge.background': tokens.fg.accent,
-    'activityBarBadge.foreground': tokens.fg.onAccent,
-    'activityBar.activeBorder': tokens.border.focus,
-    'activityBar.activeBackground': tokens.bg.surfaceHover,
-    'activityBarTop.foreground': tokens.fg.accent,
-    'activityBarTop.inactiveForeground': tokens.fg.muted,
-    'activityBarTop.activeBorder': tokens.border.focus,
-    'modernActivityBarItem.activeBackground': tokens.bg.surfaceActive,
-    'modernActivityBarItem.hoverBackground': tokens.bg.surfaceHover,
-    'modernActivityBarItem.activeForeground': tokens.fg.default,
-    'modernActivityBarItem.hoverForeground': tokens.fg.default,
-    'modernActivityBar.border': tokens.border.subtle,
+    'activityBar.background': tokens.bgColor.muted,
+    'activityBar.foreground': tokens.fgColor.accent,
+    'activityBar.inactiveForeground': tokens.fgColor.muted,
+    'activityBar.border': tokens.borderColor.default,
+    'activityBarBadge.background': tokens.bgColor.accentEmphasis,
+    'activityBarBadge.foreground': tokens.fgColor.onEmphasis,
+    'activityBar.activeBorder': tokens.borderColor.accentEmphasis,
+    'activityBar.activeBackground': tokens.control.bgHover,
+    'activityBarTop.foreground': tokens.fgColor.accent,
+    'activityBarTop.inactiveForeground': tokens.fgColor.muted,
+    'activityBarTop.activeBorder': tokens.borderColor.accentEmphasis,
+    'modernActivityBarItem.activeBackground': tokens.control.bgActive,
+    'modernActivityBarItem.hoverBackground': tokens.control.bgHover,
+    'modernActivityBarItem.activeForeground': tokens.fgColor.default,
+    'modernActivityBarItem.hoverForeground': tokens.fgColor.default,
+    'modernActivityBar.border': tokens.borderColor.default,
   };
 }
 
 function getPanelAndAuxiliaryColors(tokens) {
   return {
-    // Bottom Panel & Terminals (Zone 3: Panels)
-    'panel.background': tokens.bg.panel,
-    'panel.border': tokens.border.subtle,
-    'panel.dropBorder': tokens.border.focus,
-    'panelInput.border': tokens.border.subtle,
-    'panelTitle.activeBorder': tokens.border.focus,
-    'panelTitle.activeForeground': tokens.fg.default,
-    'panelTitle.inactiveForeground': tokens.fg.muted,
-    'panelSection.border': tokens.border.subtle,
-    'panelSectionHeader.background': tokens.bg.panel,
-    'panelSectionHeader.foreground': tokens.fg.default,
-    'panelSectionHeader.border': tokens.border.subtle,
+    // Bottom Panel & Terminals (Zone 3: Elevated Surface)
+    'panel.background': tokens.bgColor.elevated,
+    'panel.border': tokens.borderColor.default,
+    'panel.dropBorder': tokens.borderColor.accentEmphasis,
+    'panelInput.border': tokens.borderColor.default,
+    'panelTitle.activeBorder': tokens.borderColor.accentEmphasis,
+    'panelTitle.activeForeground': tokens.fgColor.default,
+    'panelTitle.inactiveForeground': tokens.fgColor.muted,
+    'panelSection.border': tokens.borderColor.default,
+    'panelSectionHeader.background': tokens.bgColor.elevated,
+    'panelSectionHeader.foreground': tokens.fgColor.default,
+    'panelSectionHeader.border': tokens.borderColor.default,
 
     // Secondary SideBar (Auxiliary Bar / Right Panel) — strictly identical to Panel
-    'auxiliaryBar.background': tokens.bg.panel,
-    'auxiliaryBar.foreground': tokens.fg.default,
-    'auxiliaryBar.border': tokens.border.subtle,
-    'auxiliaryBarTitle.foreground': tokens.fg.default,
-    'auxiliaryBarSectionHeader.background': tokens.bg.panel,
-    'auxiliaryBarSectionHeader.foreground': tokens.fg.default,
-    'auxiliaryBarSectionHeader.border': tokens.border.subtle,
+    'auxiliaryBar.background': tokens.bgColor.elevated,
+    'auxiliaryBar.foreground': tokens.fgColor.default,
+    'auxiliaryBar.border': tokens.borderColor.default,
+    'auxiliaryBarTitle.foreground': tokens.fgColor.default,
+    'auxiliaryBarSectionHeader.background': tokens.bgColor.elevated,
+    'auxiliaryBarSectionHeader.foreground': tokens.fgColor.default,
+    'auxiliaryBarSectionHeader.border': tokens.borderColor.default,
   };
 }
 
 function getEditorColors(tokens) {
   return {
-    // Editor Area (Zone 4)
-    'editor.background': tokens.bg.editor,
-    'editor.foreground': tokens.fg.default,
-    'editorLineNumber.foreground': tokens.fg.subtle,
-    'editorLineNumber.activeForeground': tokens.fg.default,
-    'editorCursor.foreground': tokens.fg.accent,
-    'editor.selectionBackground': tokens.bg.selection,
-    'editor.inactiveSelectionBackground': tokens.bg.selectionInactive,
-    'editor.selectionHighlightBackground': tokens.bg.selectionInactive,
-    'editor.wordHighlightBackground': tokens.bg.selectionInactive,
-    'editor.wordHighlightStrongBackground': tokens.bg.selection,
-    'editor.findMatchBackground': opacity(tokens.intent.warning, 0.4),
-    'editor.findMatchHighlightBackground': opacity(tokens.intent.warning, 0.2),
-    'editor.lineHighlightBackground': tokens.bg.lineHighlight,
-    'editor.lineHighlightBorder': tokens.border.transparent,
-    'editorRuler.foreground': tokens.border.muted,
-    'editorOverviewRuler.border': tokens.border.subtle,
-    'editorWhitespace.foreground': tokens.border.subtle,
-    'editorIndentGuide.background1': tokens.border.muted,
-    'editorIndentGuide.activeBackground1': tokens.fg.muted,
-    'editorBracketMatch.background': tokens.bg.surfaceActive,
-    'editorBracketMatch.border': tokens.border.focus,
-    'editorError.foreground': tokens.intent.danger,
-    'editorWarning.foreground': tokens.intent.warning,
-    'editorInfo.foreground': tokens.intent.info,
-    'editorGutter.background': tokens.bg.editor,
-    'editorGutter.modifiedBackground': tokens.intent.warning,
-    'editorGutter.addedBackground': tokens.intent.success,
-    'editorGutter.deletedBackground': tokens.intent.danger,
-    'editorStickyScroll.background': tokens.bg.editor,
-    'editorStickyScrollHover.background': tokens.bg.surfaceHover,
+    // Editor Area (Zone 4: Default Canvas)
+    'editor.background': tokens.bgColor.default,
+    'editor.foreground': tokens.fgColor.default,
+    'editorLineNumber.foreground': tokens.editor.lineNumberFg,
+    'editorLineNumber.activeForeground': tokens.editor.lineNumberActiveFg,
+    'editorCursor.foreground': tokens.editor.cursor,
+    'editor.selectionBackground': tokens.editor.selectionBg,
+    'editor.inactiveSelectionBackground': tokens.editor.selectionInactiveBg,
+    'editor.selectionHighlightBackground': tokens.editor.wordHighlightBg,
+    'editor.wordHighlightBackground': tokens.editor.wordHighlightBg,
+    'editor.wordHighlightStrongBackground': tokens.editor.wordHighlightStrongBg,
+    'editor.findMatchBackground': tokens.editor.findMatchBg,
+    'editor.findMatchHighlightBackground': tokens.editor.findMatchMutedBg,
+    'editor.lineHighlightBackground': tokens.editor.lineHighlightBg,
+    'editor.lineHighlightBorder': tokens.borderColor.transparent,
+    'editorRuler.foreground': tokens.borderColor.muted,
+    'editorOverviewRuler.border': tokens.borderColor.default,
+    'editorWhitespace.foreground': tokens.editor.whitespaceFg,
+    'editorIndentGuide.background1': tokens.editor.indentGuideBorder,
+    'editorIndentGuide.activeBackground1':
+      tokens.editor.indentGuideActiveBorder,
+    'editorBracketMatch.background': tokens.editor.bracketMatchBg,
+    'editorBracketMatch.border': tokens.borderColor.accentEmphasis,
+    'editorError.foreground': tokens.fgColor.danger,
+    'editorWarning.foreground': tokens.fgColor.attention,
+    'editorInfo.foreground': tokens.fgColor.info,
+    'editorGutter.background': tokens.bgColor.default,
+    'editorGutter.modifiedBackground': tokens.bgColor.attentionEmphasis,
+    'editorGutter.addedBackground': tokens.bgColor.successEmphasis,
+    'editorGutter.deletedBackground': tokens.bgColor.dangerEmphasis,
+    'editorStickyScroll.background': tokens.bgColor.default,
+    'editorStickyScrollHover.background': tokens.control.bgHover,
   };
 }
 
 function getBreadcrumbColors(tokens) {
   return {
-    'breadcrumb.background': tokens.bg.editor,
-    'breadcrumb.foreground': tokens.fg.muted,
-    'breadcrumb.focusForeground': tokens.fg.default,
-    'breadcrumb.activeSelectionForeground': tokens.fg.accent,
-    'breadcrumbPicker.background': tokens.bg.panel,
+    'breadcrumb.background': tokens.bgColor.default,
+    'breadcrumb.foreground': tokens.fgColor.muted,
+    'breadcrumb.focusForeground': tokens.fgColor.default,
+    'breadcrumb.activeSelectionForeground': tokens.fgColor.accent,
+    'breadcrumbPicker.background': tokens.bgColor.elevated,
   };
 }
 
 function getTabAndGroupColors(tokens) {
   return {
-    // Editor Group Containers (Tab strip seamlessly merges with TitleBar chrome)
-    'editorGroup.border': tokens.border.subtle,
-    'editorGroup.emptyBackground': tokens.bg.editor,
-    'editorGroupHeader.tabsBackground': tokens.bg.chrome,
-    'editorGroupHeader.connectedTabsBackground': tokens.bg.chrome,
-    'editorGroupHeader.noTabsBackground': tokens.bg.editor,
-    'editorGroupHeader.tabsBorder': tokens.border.transparent,
+    // Editor Group Containers (Tab strip seamlessly merges with TitleBar inset)
+    'editorGroup.border': tokens.borderColor.default,
+    'editorGroup.emptyBackground': tokens.bgColor.default,
+    'editorGroupHeader.tabsBackground': tokens.bgColor.inset,
+    'editorGroupHeader.connectedTabsBackground': tokens.bgColor.inset,
+    'editorGroupHeader.noTabsBackground': tokens.bgColor.default,
+    'editorGroupHeader.tabsBorder': tokens.borderColor.transparent,
 
-    // Active Tab: seamlessly part of the editor canvas, distinct from the chrome strip
-    'tab.activeBackground': tokens.bg.editor,
-    'tab.activeForeground': tokens.fg.default,
-    'tab.activeBorder': tokens.border.transparent,
-    'tab.activeBorderTop': tokens.border.focus,
-    'tab.selectedBorderTop': opacity(tokens.fg.accent, 0.7),
+    // Active Tab: seamlessly part of the editor canvas, distinct from the inset strip
+    'tab.activeBackground': tokens.bgColor.default,
+    'tab.activeForeground': tokens.fgColor.default,
+    'tab.activeBorder': tokens.borderColor.transparent,
+    'tab.activeBorderTop': tokens.borderColor.accentEmphasis,
+    'tab.selectedBorderTop': tokens.borderColor.accentMuted,
 
-    // Inactive Tabs: clean unbordered items on the chrome strip
-    'tab.inactiveBackground': tokens.bg.chrome,
-    'tab.inactiveForeground': tokens.fg.muted,
+    // Inactive Tabs: clean unbordered items on the inset strip
+    'tab.inactiveBackground': tokens.bgColor.inset,
+    'tab.inactiveForeground': tokens.fgColor.muted,
 
     // Unfocused Active Tab
-    'tab.unfocusedActiveBackground': tokens.bg.editor,
-    'tab.unfocusedActiveForeground': tokens.fg.muted,
-    'tab.unfocusedActiveBorder': tokens.border.transparent,
-    'tab.unfocusedActiveBorderTop': tokens.border.transparent,
-    'tab.unfocusedHoverBackground': tokens.bg.surfaceHover,
+    'tab.unfocusedActiveBackground': tokens.bgColor.default,
+    'tab.unfocusedActiveForeground': tokens.fgColor.muted,
+    'tab.unfocusedActiveBorder': tokens.borderColor.transparent,
+    'tab.unfocusedActiveBorderTop': tokens.borderColor.transparent,
+    'tab.unfocusedHoverBackground': tokens.control.bgHover,
 
     // Tab Borders & Hovers
-    'tab.border': tokens.border.transparent,
-    'tab.lastPinnedBorder': tokens.border.subtle,
-    'tab.hoverBackground': tokens.bg.surfaceHover,
-    'tab.hoverForeground': tokens.fg.default,
+    'tab.border': tokens.borderColor.transparent,
+    'tab.lastPinnedBorder': tokens.borderColor.default,
+    'tab.hoverBackground': tokens.control.bgHover,
+    'tab.hoverForeground': tokens.fgColor.default,
   };
 }
 
 function getListAndTreeColors(tokens) {
   return {
-    'list.activeSelectionBackground': tokens.bg.surfaceActive,
-    'list.activeSelectionForeground': tokens.fg.default,
-    'list.activeSelectionIconForeground': tokens.fg.default,
-    'list.inactiveSelectionBackground': tokens.bg.surfaceSelected,
-    'list.inactiveSelectionForeground': tokens.fg.default,
-    'list.hoverBackground': tokens.bg.surfaceHover,
-    'list.hoverForeground': tokens.fg.default,
-    'list.focusBackground': tokens.bg.surfaceHover,
-    'list.focusOutline': tokens.border.focus,
-    'list.focusAndSelectionOutline': tokens.border.focus,
-    'list.highlightForeground': tokens.fg.accent,
-    'list.dropBackground': tokens.bg.surfaceActive,
-    'tree.indentGuidesStroke': tokens.border.muted,
+    'list.activeSelectionBackground': tokens.control.bgActive,
+    'list.activeSelectionForeground': tokens.fgColor.default,
+    'list.activeSelectionIconForeground': tokens.fgColor.default,
+    'list.inactiveSelectionBackground': tokens.control.bgSelected,
+    'list.inactiveSelectionForeground': tokens.fgColor.default,
+    'list.hoverBackground': tokens.control.bgHover,
+    'list.hoverForeground': tokens.fgColor.default,
+    'list.focusBackground': tokens.control.bgHover,
+    'list.focusOutline': tokens.borderColor.accentEmphasis,
+    'list.focusAndSelectionOutline': tokens.borderColor.accentEmphasis,
+    'list.highlightForeground': tokens.fgColor.accent,
+    'list.dropBackground': tokens.control.bgActive,
+    'tree.indentGuidesStroke': tokens.borderColor.muted,
   };
 }
 
 function getControlColors(tokens) {
   return {
-    'button.background': tokens.fg.accent,
-    'button.foreground': tokens.fg.onAccent,
-    'button.border': tokens.border.transparent,
-    'button.hoverBackground': opacity(tokens.fg.accent, 0.85),
-    'button.secondaryBackground': tokens.bg.surfaceActive,
-    'button.secondaryForeground': tokens.fg.default,
-    'button.secondaryHoverBackground': tokens.bg.surfaceSelected,
-    'checkbox.background': tokens.bg.editor,
-    'checkbox.foreground': tokens.fg.accent,
-    'checkbox.border': tokens.border.subtle,
-    'dropdown.background': tokens.bg.panel,
-    'dropdown.foreground': tokens.fg.default,
-    'dropdown.border': tokens.border.subtle,
-    'dropdown.listBackground': tokens.bg.panel,
-    'input.background': tokens.bg.editor,
-    'input.foreground': tokens.fg.default,
-    'input.border': tokens.border.subtle,
-    'input.placeholderForeground': tokens.fg.subtle,
-    'inputOption.activeBackground': tokens.bg.surfaceActive,
-    'inputOption.activeBorder': tokens.border.focus,
-    'inputOption.activeForeground': tokens.fg.default,
-    'badge.background': tokens.bg.surfaceActive,
-    'badge.foreground': tokens.fg.default,
-    'progressBar.background': tokens.fg.accent,
+    'button.background': tokens.bgColor.accentEmphasis,
+    'button.foreground': tokens.fgColor.onEmphasis,
+    'button.border': tokens.borderColor.transparent,
+    'button.hoverBackground': tokens.control.accentBgHover,
+    'button.secondaryBackground': tokens.control.bgActive,
+    'button.secondaryForeground': tokens.fgColor.default,
+    'button.secondaryHoverBackground': tokens.control.bgSelected,
+    'checkbox.background': tokens.bgColor.default,
+    'checkbox.foreground': tokens.fgColor.accent,
+    'checkbox.border': tokens.borderColor.default,
+    'dropdown.background': tokens.bgColor.elevated,
+    'dropdown.foreground': tokens.fgColor.default,
+    'dropdown.border': tokens.borderColor.default,
+    'dropdown.listBackground': tokens.bgColor.elevated,
+    'input.background': tokens.bgColor.default,
+    'input.foreground': tokens.fgColor.default,
+    'input.border': tokens.borderColor.default,
+    'input.placeholderForeground': tokens.fgColor.subtle,
+    'inputOption.activeBackground': tokens.control.bgActive,
+    'inputOption.activeBorder': tokens.borderColor.accentEmphasis,
+    'inputOption.activeForeground': tokens.fgColor.default,
+    'badge.background': tokens.control.bgActive,
+    'badge.foreground': tokens.fgColor.default,
+    'progressBar.background': tokens.bgColor.accentEmphasis,
   };
 }
 
 function getWidgetColors(tokens) {
   return {
-    'editorWidget.background': tokens.bg.panel,
-    'editorWidget.border': tokens.border.subtle,
-    'editorSuggestWidget.background': tokens.bg.panel,
-    'editorSuggestWidget.border': tokens.border.subtle,
-    'editorSuggestWidget.foreground': tokens.fg.default,
-    'editorSuggestWidget.selectedBackground': tokens.bg.surfaceActive,
-    'editorSuggestWidget.highlightForeground': tokens.fg.accent,
-    'editorHoverWidget.background': tokens.bg.panel,
-    'editorHoverWidget.border': tokens.border.subtle,
-    'quickInput.background': tokens.bg.panel,
-    'quickInput.foreground': tokens.fg.default,
-    'quickInputList.focusBackground': tokens.bg.surfaceActive,
-    'quickInputList.focusForeground': tokens.fg.default,
-    'pickerGroup.border': tokens.border.subtle,
-    'pickerGroup.foreground': tokens.fg.muted,
+    'editorWidget.background': tokens.bgColor.elevated,
+    'editorWidget.border': tokens.borderColor.default,
+    'editorSuggestWidget.background': tokens.bgColor.elevated,
+    'editorSuggestWidget.border': tokens.borderColor.default,
+    'editorSuggestWidget.foreground': tokens.fgColor.default,
+    'editorSuggestWidget.selectedBackground': tokens.control.bgActive,
+    'editorSuggestWidget.highlightForeground': tokens.fgColor.accent,
+    'editorHoverWidget.background': tokens.bgColor.elevated,
+    'editorHoverWidget.border': tokens.borderColor.default,
+    'quickInput.background': tokens.bgColor.elevated,
+    'quickInput.foreground': tokens.fgColor.default,
+    'quickInputList.focusBackground': tokens.control.bgActive,
+    'quickInputList.focusForeground': tokens.fgColor.default,
+    'pickerGroup.border': tokens.borderColor.default,
+    'pickerGroup.foreground': tokens.fgColor.muted,
   };
 }
 
 function getNotificationAndMenuColors(tokens) {
   return {
-    'notifications.background': tokens.bg.panel,
-    'notifications.border': tokens.border.subtle,
-    'notifications.foreground': tokens.fg.default,
-    'notificationCenterHeader.background': tokens.bg.panel,
-    'notificationCenterHeader.foreground': tokens.fg.default,
-    'menu.background': tokens.bg.panel,
-    'menu.border': tokens.border.subtle,
-    'menu.selectionBackground': tokens.bg.surfaceActive,
-    'menu.selectionForeground': tokens.fg.default,
+    'notifications.background': tokens.bgColor.elevated,
+    'notifications.border': tokens.borderColor.default,
+    'notifications.foreground': tokens.fgColor.default,
+    'notificationCenterHeader.background': tokens.bgColor.elevated,
+    'notificationCenterHeader.foreground': tokens.fgColor.default,
+    'menu.background': tokens.bgColor.elevated,
+    'menu.border': tokens.borderColor.default,
+    'menu.selectionBackground': tokens.control.bgActive,
+    'menu.selectionForeground': tokens.fgColor.default,
   };
 }
 
 function getPeekViewColors(tokens) {
   return {
-    'peekView.border': tokens.border.focus,
-    'peekViewEditor.background': tokens.bg.panel,
-    'peekViewEditorGutter.background': tokens.bg.panel,
-    'peekViewEditor.matchHighlightBackground': opacity(
-      tokens.intent.warning,
-      0.3,
-    ),
-    'peekViewResult.background': tokens.bg.panel,
-    'peekViewResult.fileForeground': tokens.fg.default,
-    'peekViewResult.lineForeground': tokens.fg.muted,
-    'peekViewResult.matchHighlightBackground': opacity(
-      tokens.intent.warning,
-      0.3,
-    ),
-    'peekViewResult.selectionBackground': tokens.bg.surfaceActive,
-    'peekViewResult.selectionForeground': tokens.fg.default,
-    'peekViewTitle.background': tokens.bg.chrome,
-    'peekViewTitleDescription.foreground': tokens.fg.muted,
-    'peekViewTitleLabel.foreground': tokens.fg.default,
+    'peekView.border': tokens.borderColor.accentEmphasis,
+    'peekViewEditor.background': tokens.bgColor.elevated,
+    'peekViewEditorGutter.background': tokens.bgColor.elevated,
+    'peekViewEditor.matchHighlightBackground': tokens.editor.findMatchMediumBg,
+    'peekViewResult.background': tokens.bgColor.elevated,
+    'peekViewResult.fileForeground': tokens.fgColor.default,
+    'peekViewResult.lineForeground': tokens.fgColor.muted,
+    'peekViewResult.matchHighlightBackground': tokens.editor.findMatchMediumBg,
+    'peekViewResult.selectionBackground': tokens.control.bgActive,
+    'peekViewResult.selectionForeground': tokens.fgColor.default,
+    'peekViewTitle.background': tokens.bgColor.inset,
+    'peekViewTitleDescription.foreground': tokens.fgColor.muted,
+    'peekViewTitleLabel.foreground': tokens.fgColor.default,
   };
 }
 
 function getScrollbarColors(tokens) {
   return {
-    'scrollbar.shadow': tokens.bg.shadow,
-    'scrollbarSlider.background': opacity(tokens.fg.muted, 0.2),
-    'scrollbarSlider.hoverBackground': opacity(tokens.fg.muted, 0.35),
-    'scrollbarSlider.activeBackground': opacity(tokens.fg.muted, 0.5),
+    'scrollbar.shadow': tokens.shadow.default,
+    'scrollbarSlider.background': tokens.scrollbar.thumbBg,
+    'scrollbarSlider.hoverBackground': tokens.scrollbar.thumbHoverBg,
+    'scrollbarSlider.activeBackground': tokens.scrollbar.thumbActiveBg,
   };
 }
 
 function getDiffColors(tokens) {
   return {
-    'diffEditor.insertedTextBackground': opacity(tokens.intent.success, 0.18),
-    'diffEditor.removedTextBackground': opacity(tokens.intent.danger, 0.18),
-    'diffEditor.insertedLineBackground': opacity(tokens.intent.success, 0.1),
-    'diffEditor.removedLineBackground': opacity(tokens.intent.danger, 0.1),
+    'diffEditor.insertedTextBackground': tokens.diff.additionTextBg,
+    'diffEditor.removedTextBackground': tokens.diff.deletionTextBg,
+    'diffEditor.insertedLineBackground': tokens.diff.additionLineBg,
+    'diffEditor.removedLineBackground': tokens.diff.deletionLineBg,
   };
 }
 
 function getTerminalColors(tokens) {
   return {
-    'terminal.background': tokens.terminal.background,
-    'terminal.foreground': tokens.terminal.foreground,
-    'terminalCursor.foreground': tokens.fg.accent,
-    'terminal.tab.activeBorder': tokens.border.focus,
-    'terminal.inactiveSelectionBackground': opacity(tokens.fg.accent, 0.15),
+    'terminal.background': tokens.terminal.bg,
+    'terminal.foreground': tokens.terminal.fg,
+    'terminalCursor.foreground': tokens.editor.cursor,
+    'terminal.tab.activeBorder': tokens.borderColor.accentEmphasis,
+    'terminal.inactiveSelectionBackground': tokens.terminal.inactiveSelectionBg,
     'terminal.ansiBlack': tokens.terminal.ansiBlack,
     'terminal.ansiRed': tokens.terminal.ansiRed,
     'terminal.ansiGreen': tokens.terminal.ansiGreen,

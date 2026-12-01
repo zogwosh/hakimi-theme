@@ -1,7 +1,8 @@
-import { flavors, theme, version } from '../dist/index.js';
 import fs from 'node:fs';
+import { flavorEntries, flavors, theme, version } from '../dist/index.js';
+import { flattenColorTokens, getThemeTokens } from '../src/tokens/index.mjs';
 
-console.log('Validating generated deuteranopia theme tokens...');
+console.log('Validating generated deuteranopia semantic theme tokens...');
 
 const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
 
@@ -19,32 +20,51 @@ if (theme !== 'deuteranopia') {
 console.log(`✓ Theme meta parameters are correct (${version}, ${theme})`);
 
 // 2. Check flavors exist
-if (!flavors.light || !flavors.dark) {
+if (!flavors.light || !flavors.dark || flavorEntries.length !== 2) {
   console.error('FAIL: Light or Dark flavor is missing in flavors', flavors);
   process.exit(1);
 }
 console.log('✓ Both light and dark flavors are present');
 
-const palette = JSON.parse(fs.readFileSync('src/palette.json', 'utf8'));
-
-// Validate every generated token against its source palette.
-for (const [flavorName, source] of Object.entries(palette)) {
+// 3. Validate every generated dist token against the unified src/tokens/ source of truth.
+for (const flavorName of ['light', 'dark']) {
+  const sourceTokens = getThemeTokens(flavorName);
+  const sourceFlat = flattenColorTokens(sourceTokens);
   const actual = flavors[flavorName].colors;
-  if (Object.keys(actual).sort().join() !== Object.keys(source).sort().join()) {
-    console.error('FAIL: Generated palette token names differ from the source');
+
+  if (
+    Object.keys(actual).sort().join() !== Object.keys(sourceFlat).sort().join()
+  ) {
+    console.error(
+      `FAIL: Generated ${flavorName} token names differ from src/tokens/`,
+    );
     process.exit(1);
   }
-  for (const [key, hex] of Object.entries(source)) {
+  for (const [key, hex] of Object.entries(sourceFlat)) {
     if (actual[key]?.hex !== hex) {
-      console.error(`FAIL: ${flavorName}.${key} differs from its source`);
+      console.error(
+        `FAIL: ${flavorName}.${key} (${actual[key]?.hex}) differs from src/tokens/ (${hex})`,
+      );
       process.exit(1);
     }
   }
+  if (
+    flavors[flavorName].tokens?.bgColor?.default !==
+    sourceTokens.bgColor.default
+  ) {
+    console.error(
+      `FAIL: ${flavorName} structured semantic tokens differ from src/tokens/`,
+    );
+    process.exit(1);
+  }
 }
-console.log('✓ Both palettes match all source tokens');
+console.log('✓ Both dist flavors match all unified src/tokens/ definitions');
 
-// 5. Verify styling and theme files exist and have content
+// 4. Verify styling and theme files exist and have content
 const styleFiles = [
+  'dist/palette.json',
+  'dist/index.js',
+  'dist/index.d.ts',
   'dist/hakimi-deuteranopia.css',
   'dist/hakimi-deuteranopia.scss',
   'dist/hakimi-deuteranopia.less',
@@ -66,7 +86,40 @@ for (const file of styleFiles) {
   }
 }
 console.log(
-  '✓ CSS, SCSS, Less, VSCode, Zed and Obsidian theme files successfully compiled',
+  '✓ CSS, SCSS, Less, JS/TS/JSON, VSCode, Zed and Obsidian theme files successfully compiled',
+);
+
+// 5. Verify dist CSS/SCSS/Less use Primer-style semantic --hakimi-* naming
+const distCss = fs.readFileSync('dist/hakimi-deuteranopia.css', 'utf8');
+const distScss = fs.readFileSync('dist/hakimi-deuteranopia.scss', 'utf8');
+const distLess = fs.readFileSync('dist/hakimi-deuteranopia.less', 'utf8');
+for (const requiredVar of [
+  '--hakimi-bg-color-default',
+  '--hakimi-fg-color-default',
+  '--hakimi-fg-color-on-emphasis',
+  '--hakimi-border-color-default',
+  '--hakimi-control-bg-hover',
+  '--hakimi-syntax-keyword',
+  '--hakimi-editor-cursor',
+  '--hakimi-editor-selection-bg',
+]) {
+  if (!distCss.includes(requiredVar)) {
+    console.error(
+      `FAIL: dist/hakimi-deuteranopia.css missing semantic variable ${requiredVar}`,
+    );
+    process.exit(1);
+  }
+}
+if (!distScss.includes('$hakimi-dark-bg-color-default:')) {
+  console.error('FAIL: dist/hakimi-deuteranopia.scss missing semantic tokens');
+  process.exit(1);
+}
+if (!distLess.includes('@hakimi-dark-bg-color-default:')) {
+  console.error('FAIL: dist/hakimi-deuteranopia.less missing semantic tokens');
+  process.exit(1);
+}
+console.log(
+  '✓ CSS, SCSS, and Less exports expose pure semantic --hakimi-* tokens',
 );
 
 // 6. Verify VSCode theme files content
@@ -91,7 +144,7 @@ if (
   console.error('FAIL: Dark theme metadata is incorrect', darkTheme);
   process.exit(1);
 }
-console.log('✓ Light and Dark theme configurations successfully validated');
+console.log('✓ Light and Dark VS Code theme configurations validated');
 
 // 7. Verify Zed theme family content
 const zedThemeFamily = JSON.parse(
@@ -212,5 +265,5 @@ console.log(
 );
 
 console.log(
-  '\nALL TESTS PASSED SUCCESSFULLY! The Light and Dark deuteranopia theme tokens are verified.',
+  '\nALL TESTS PASSED SUCCESSFULLY! Unified semantic tokens across dist, VS Code, Zed, and Obsidian are verified.',
 );

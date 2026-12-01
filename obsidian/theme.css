@@ -1,6 +1,6 @@
 /* -----------------------------------------------------------------------------
  * Hakimi Deuteranopia Safe Theme for Obsidian
- * Version: 2.0.0
+ * Version: 2.0.1
  * Pure Semantic Design Tokens & Deuteranopia Color Calibration
  * Conforms to Obsidian Developer Documentation (https://docs.obsidian.md/Themes)
  * ----------------------------------------------------------------------------- */
@@ -11,15 +11,15 @@
   --accent-s: 100.0%;
   --accent-l: 74.0%;
   --color-accent: #7ab2ff;
-  --color-accent-1: #79b8ff;
+  --color-accent-1: #8dc5ff;
   --color-accent-2: #7ab2ff;
   --interactive-accent: #7ab2ff;
-  --interactive-accent-hover: #79b8ff;
+  --interactive-accent-hover: #8dc5ff;
   --interactive-accent-rgb: 122, 178, 255;
 
   /* --- Four-Zone Spatial Backgrounds --- */
   --background-primary: #263238;
-  --background-primary-alt: #242f35;
+  --background-primary-alt: #243036;
   --background-secondary: #222e34;
   --background-secondary-alt: #1f2a30;
   --background-modifier-hover: #ffffff0d;
@@ -48,7 +48,7 @@
   --text-highlight-bg: rgba(var(--color-yellow-rgb), 0.4);
   --text-highlight-bg-active: rgba(var(--color-orange-rgb), 0.6);
   --text-accent: #7ab2ff;
-  --text-accent-hover: #79b8ff;
+  --text-accent-hover: #8dc5ff;
   --caret-color: #7ab2ff;
 
   /* --- Headings & Inline Titles --- */
@@ -63,18 +63,18 @@
   --h6-color: #e0e0e0;
 
   /* --- Neutral Base Scale (--color-base-*) --- */
-  --color-base-10: #1f2a30;
-  --color-base-20: #222e34;
-  --color-base-25: #263238;
-  --color-base-30: #2c3940;
-  --color-base-35: #324149;
-  --color-base-40: #33424a;
-  --color-base-50: #2b373e;
+  --color-base-10: #222e34;
+  --color-base-20: #263238;
+  --color-base-25: #2a363c;
+  --color-base-30: #2b373e;
+  --color-base-35: #33424a;
+  --color-base-40: #41535c;
+  --color-base-50: #58656c;
   --color-base-60: #6c7880;
   --color-base-70: #99a0a8;
   --color-base-100: #e0e0e0;
-  --color-base-00: #1f2a30;
-  --color-base-05: #1e272c;
+  --color-base-00: #1b272d;
+  --color-base-05: #1f2a30;
 
   /* --- Extended Semantic Colors & -rgb Channels --- */
   --color-red: #ff8585;
@@ -123,8 +123,8 @@
 
   /* --- Scrollbars --- */
   --scrollbar-bg: transparent;
-  --scrollbar-thumb-bg: #33424a;
-  --scrollbar-active-thumb-bg: #41535c;
+  --scrollbar-thumb-bg: #99a0a833;
+  --scrollbar-active-thumb-bg: #99a0a880;
 
   /* --- Navigation & File Explorer --- */
   --nav-item-color: #99a0a8;
@@ -155,11 +155,11 @@
 
   /* --- Link Variables --- */
   --link-color: #7ab2ff;
-  --link-color-hover: #79b8ff;
+  --link-color-hover: #8dc5ff;
   --link-decoration: none;
   --link-decoration-hover: underline;
   --link-external-color: #80dcff;
-  --link-external-color-hover: #56d4dd;
+  --link-external-color-hover: #94f0ff;
   --link-unresolved-color: #6c7880;
   --link-unresolved-opacity: 0.7;
   --link-unresolved-decoration-style: dashed;
@@ -204,7 +204,7 @@
   --tag-padding-x: 0.5em;
   --tag-padding-y: 0.15em;
   --checkbox-color: #7ab2ff;
-  --checkbox-color-hover: #79b8ff;
+  --checkbox-color-hover: #8dc5ff;
   --checkbox-marker-color: #141c21;
   --checkbox-border-color: #41535c;
   --checkbox-border-color-hover: #7ab2ff;
@@ -233,15 +233,15 @@
   --accent-s: 67.0%;
   --accent-l: 52.0%;
   --color-accent: #336fd6;
-  --color-accent-1: #0842a0;
+  --color-accent-1: #1a56bb;
   --color-accent-2: #336fd6;
   --interactive-accent: #336fd6;
-  --interactive-accent-hover: #0842a0;
+  --interactive-accent-hover: #1a56bb;
   --interactive-accent-rgb: 51, 111, 214;
 
   /* --- Four-Zone Spatial Backgrounds --- */
   --background-primary: #ffead8;
-  --background-primary-alt: #fce4cf;
+  --background-primary-alt: #fce7d5;
   --background-secondary: #f9e4d2;
   --background-secondary-alt: #f3decd;
   --background-modifier-hover: #0000000a;
@@ -270,7 +270,7 @@
   --text-highlight-bg: rgba(var(--color-yellow-rgb), 0.4);
   --text-highlight-bg-active: rgba(var(--color-orange-rgb), 0.6);
   --text-accent: #336fd6;
-  --text-accent-hover: #0842a0;
+  --text-accent-hover: #1a56bb;
   --caret-color: #336fd6;
 
   /* --- Headings & Inline Titles --- */
@@ -286,17 +286,17 @@
 
   /* --- Neutral Base Scale (--color-base-*) --- */
   --color-base-10: #f9e4d2;
-  --color-base-20: #f0d9c4;
-  --color-base-25: #f3decd;
-  --color-base-30: #e5ccb6;
-  --color-base-35: #dcc0a8;
-  --color-base-40: #dec9b7;
-  --color-base-50: #ebd9c9;
+  --color-base-20: #f3decd;
+  --color-base-25: #ebd9c9;
+  --color-base-30: #e6d1c0;
+  --color-base-35: #dec9b7;
+  --color-base-40: #d1bdab;
+  --color-base-50: #c4af9d;
   --color-base-60: #9e9085;
   --color-base-70: #6f706f;
   --color-base-100: #45494c;
   --color-base-00: #ffead8;
-  --color-base-05: #fae4d1;
+  --color-base-05: #fce7d5;
 
   /* --- Extended Semantic Colors & -rgb Channels --- */
   --color-red: #8a1f1f;
@@ -345,8 +345,8 @@
 
   /* --- Scrollbars --- */
   --scrollbar-bg: transparent;
-  --scrollbar-thumb-bg: #dec9b7;
-  --scrollbar-active-thumb-bg: #c4af9d;
+  --scrollbar-thumb-bg: #6f706f33;
+  --scrollbar-active-thumb-bg: #6f706f80;
 
   /* --- Navigation & File Explorer --- */
   --nav-item-color: #6f706f;
@@ -377,11 +377,11 @@
 
   /* --- Link Variables --- */
   --link-color: #336fd6;
-  --link-color-hover: #0842a0;
+  --link-color-hover: #1a56bb;
   --link-decoration: none;
   --link-decoration-hover: underline;
   --link-external-color: #005b9f;
-  --link-external-color-hover: #005b6a;
+  --link-external-color-hover: #004486;
   --link-unresolved-color: #9e9085;
   --link-unresolved-opacity: 0.7;
   --link-unresolved-decoration-style: dashed;
@@ -426,7 +426,7 @@
   --tag-padding-x: 0.5em;
   --tag-padding-y: 0.15em;
   --checkbox-color: #336fd6;
-  --checkbox-color-hover: #0842a0;
+  --checkbox-color-hover: #1a56bb;
   --checkbox-marker-color: #ffffff;
   --checkbox-border-color: #c4af9d;
   --checkbox-border-color-hover: #336fd6;
@@ -538,11 +538,12 @@ pre > code {
   color: var(--code-punctuation);
 }
 
-/* Tags & Built-ins (Color: Violet) */
+/* Tags & Built-ins (Color: Violet, Style: Bold — aligned with VS Code) */
 .cm-s-obsidian .cm-tag,
 .token.tag,
 .token.builtin {
   color: var(--code-tag);
+  font-weight: 700;
 }
 
 /* Regular Expressions & Special (Color: Peach) */
@@ -551,10 +552,11 @@ pre > code {
   color: var(--code-important);
 }
 
-/* Syntax Errors */
+/* Syntax Errors (Bold — aligned with VS Code) */
 .token.error,
 .cm-s-obsidian .cm-error {
   color: var(--code-error);
+  font-weight: 700;
   text-decoration: underline wavy var(--code-error);
 }
 

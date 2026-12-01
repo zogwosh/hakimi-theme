@@ -7,11 +7,8 @@
  *    - All 43 Official Theme Captures
  *    - Standard Tree-sitter Grammar Sub-captures (Rust, TS/JS, Python, Go, C++, etc.)
  *    - Fallback captures architecture
- * 2. Cognitive Dual-Coding Matrix (Color × Font Style):
- *    - Bold (700): Control flow, skeleton, declarations, concrete types, constants
- *    - Italic: Abstract contracts, interfaces, type parameters, function arguments, meta
- *    - Bold Italic (700 + italic): Platform standard library built-ins, authoritative documentation
- *    - Regular: Concrete runtime data, function calls, local variables, properties, literals
+ * 2. Cognitive Dual-Coding Matrix (Color × Font Style) sourced exclusively
+ *    from tokens.syntaxStyles (VS Code canonical reference).
  */
 
 const FONT_WEIGHT_BOLD = 700;
@@ -22,19 +19,20 @@ const FONT_STYLE_ITALIC = 'italic';
  * Organizes tokens into intentional semantic groups with consistent abstraction.
  */
 export function getZedSyntax(tokens) {
-  const { syntax, fg, intent } = tokens;
+  const { styles: syntaxStyles } = tokens.syntax;
+  const { fgColor } = tokens;
 
   return {
-    ...getKeywordSyntax(syntax),
-    ...getTypeSyntax(syntax),
-    ...getFunctionSyntax(syntax),
-    ...getVariableAndPropertySyntax(syntax),
-    ...getAttributeSyntax(syntax),
-    ...getLiteralAndStringSyntax(syntax, fg),
-    ...getCommentSyntax(syntax, fg),
-    ...getPunctuationAndOperatorSyntax(syntax),
-    ...getMarkupAndTagSyntax(syntax, fg),
-    ...getDiagnosticSyntax(syntax, intent, fg),
+    ...getKeywordSyntax(syntaxStyles),
+    ...getTypeSyntax(syntaxStyles),
+    ...getFunctionSyntax(syntaxStyles),
+    ...getVariableAndPropertySyntax(syntaxStyles),
+    ...getAttributeSyntax(syntaxStyles),
+    ...getLiteralAndStringSyntax(syntaxStyles, fgColor),
+    ...getCommentSyntax(syntaxStyles, fgColor),
+    ...getPunctuationAndOperatorSyntax(syntaxStyles),
+    ...getMarkupAndTagSyntax(syntaxStyles),
+    ...getDiagnosticSyntax(syntaxStyles, fgColor),
   };
 }
 
@@ -42,37 +40,33 @@ export function getZedSyntax(tokens) {
  * Keywords, control flow, declarations, and preprocessors.
  * Role: Structural skeleton and control flow anchors (Bold).
  */
-function getKeywordSyntax(syntax) {
+function getKeywordSyntax(syntaxStyles) {
   return {
     // Official captures
-    keyword: createStyle(syntax.keyword, { bold: true }),
-    label: createStyle(syntax.keyword, { italic: true }),
-    preproc: createStyle(syntax.keyword, { bold: true }),
+    keyword: toZedStyle(syntaxStyles.keyword),
+    label: toZedStyle(syntaxStyles.label),
+    preproc: toZedStyle(syntaxStyles.keyword),
 
     // Sub-captures & control grammar
-    'keyword.control': createStyle(syntax.keyword, { bold: true }),
-    'keyword.function': createStyle(syntax.keyword, { bold: true }),
-    'keyword.return': createStyle(syntax.keyword, { bold: true }),
-    'keyword.conditional': createStyle(syntax.keyword, { bold: true }),
-    'keyword.Conditional': createStyle(syntax.keyword, { bold: true }),
-    'keyword.conditional.ternary': createStyle(syntax.keyword, { bold: true }),
-    'keyword.repeat': createStyle(syntax.keyword, { bold: true }),
-    'keyword.import': createStyle(syntax.keyword, { bold: true }),
-    'keyword.export': createStyle(syntax.keyword, { bold: true }),
-    'keyword.type': createStyle(syntax.keyword, { bold: true }),
-    'keyword.storage': createStyle(syntax.keyword, { bold: true }),
-    'keyword.operator': createStyle(syntax.keyword, { bold: true }),
-    'keyword.debug': createStyle(syntax.keyword, { bold: true }),
-    'keyword.exception': createStyle(syntax.keyword, { bold: true }),
-    'keyword.modifier': createStyle(syntax.keyword, { bold: true }),
-    'keyword.directive': createStyle(syntax.keyword, { bold: true }),
-    'keyword.directive.define': createStyle(syntax.keyword, { bold: true }),
+    'keyword.control': toZedStyle(syntaxStyles.keyword),
+    'keyword.function': toZedStyle(syntaxStyles.keyword),
+    'keyword.return': toZedStyle(syntaxStyles.keyword),
+    'keyword.conditional': toZedStyle(syntaxStyles.keyword),
+    'keyword.conditional.ternary': toZedStyle(syntaxStyles.keyword),
+    'keyword.repeat': toZedStyle(syntaxStyles.keyword),
+    'keyword.import': toZedStyle(syntaxStyles.keyword),
+    'keyword.export': toZedStyle(syntaxStyles.keyword),
+    'keyword.type': toZedStyle(syntaxStyles.keyword),
+    'keyword.storage': toZedStyle(syntaxStyles.keyword),
+    'keyword.operator': toZedStyle(syntaxStyles.operator),
+    'keyword.debug': toZedStyle(syntaxStyles.keyword),
+    'keyword.exception': toZedStyle(syntaxStyles.keyword),
+    'keyword.modifier': toZedStyle(syntaxStyles.keyword),
+    'keyword.directive': toZedStyle(syntaxStyles.keyword),
+    'keyword.directive.define': toZedStyle(syntaxStyles.keyword),
 
     // Asynchronous & Coroutine flow contract (Bold Italic)
-    'keyword.coroutine': createStyle(syntax.keyword, {
-      bold: true,
-      italic: true,
-    }),
+    'keyword.coroutine': toZedStyle(syntaxStyles.keywordAsync),
   };
 }
 
@@ -80,29 +74,29 @@ function getKeywordSyntax(syntax) {
  * Types, interfaces, classes, and generic type parameters.
  * Role: Type hierarchy and abstract contracts (Color × Font Style duality).
  */
-function getTypeSyntax(syntax) {
+function getTypeSyntax(syntaxStyles) {
   return {
     // Official captures
-    type: createStyle(syntax.type),
-    'type.builtin': createStyle(syntax.type, { bold: true, italic: true }),
-    constructor: createStyle(syntax.type, { bold: true }),
-    enum: createStyle(syntax.type, { bold: true }),
+    type: toZedStyle(syntaxStyles.type),
+    'type.builtin': toZedStyle(syntaxStyles.typeBuiltin),
+    constructor: toZedStyle(syntaxStyles.typeConcrete),
+    enum: toZedStyle(syntaxStyles.typeConcrete),
 
     // Concrete type definitions (Bold)
-    'type.class': createStyle(syntax.type, { bold: true }),
-    'type.class.definition': createStyle(syntax.type, { bold: true }),
-    'type.struct': createStyle(syntax.type, { bold: true }),
-    'type.enum': createStyle(syntax.type, { bold: true }),
-    'type.super': createStyle(syntax.type, { bold: true }),
-    'type.definition': createStyle(syntax.type, { bold: true }),
-    'type.tag': createStyle(syntax.type),
+    'type.class': toZedStyle(syntaxStyles.typeConcrete),
+    'type.class.definition': toZedStyle(syntaxStyles.typeConcrete),
+    'type.struct': toZedStyle(syntaxStyles.typeConcrete),
+    'type.enum': toZedStyle(syntaxStyles.typeConcrete),
+    'type.super': toZedStyle(syntaxStyles.typeBuiltin),
+    'type.definition': toZedStyle(syntaxStyles.typeConcrete),
+    'type.tag': toZedStyle(syntaxStyles.type),
 
     // Abstract type contracts & generic parameters (Italic)
-    'type.interface': createStyle(syntax.type, { italic: true }),
-    'type.parameter': createStyle(syntax.type, { italic: true }),
-    namespace: createStyle(syntax.type, { italic: true }),
-    module: createStyle(syntax.type, { italic: true }),
-    lifetime: createStyle(syntax.type, { italic: true }),
+    'type.interface': toZedStyle(syntaxStyles.typeAbstract),
+    'type.parameter': toZedStyle(syntaxStyles.typeAbstract),
+    namespace: toZedStyle(syntaxStyles.typeAbstract),
+    module: toZedStyle(syntaxStyles.typeAbstract),
+    lifetime: toZedStyle(syntaxStyles.typeAbstract),
   };
 }
 
@@ -110,31 +104,28 @@ function getTypeSyntax(syntax) {
  * Functions, methods, and executable invocations.
  * Role: Dynamic execution and declarations.
  */
-function getFunctionSyntax(syntax) {
+function getFunctionSyntax(syntaxStyles) {
   return {
     // Official captures
-    function: createStyle(syntax.function),
+    function: toZedStyle(syntaxStyles.function),
 
     // Invocations & Methods (Regular)
-    'function.method': createStyle(syntax.function),
-    'function.call': createStyle(syntax.function),
-    'function.method.call': createStyle(syntax.function),
-    'function.special': createStyle(syntax.function),
-    parent: createStyle(syntax.function),
+    'function.method': toZedStyle(syntaxStyles.function),
+    'function.call': toZedStyle(syntaxStyles.function),
+    'function.method.call': toZedStyle(syntaxStyles.function),
+    'function.special': toZedStyle(syntaxStyles.function),
+    parent: toZedStyle(syntaxStyles.function),
 
     // Declarations & Macros (Bold)
-    'function.definition': createStyle(syntax.function, { bold: true }),
-    'function.special.definition': createStyle(syntax.function, { bold: true }),
-    'function.macro': createStyle(syntax.function, { bold: true }),
+    'function.definition': toZedStyle(syntaxStyles.functionDeclaration),
+    'function.special.definition': toZedStyle(syntaxStyles.functionDeclaration),
+    'function.macro': toZedStyle(syntaxStyles.functionDeclaration),
 
     // Platform built-ins (Bold Italic)
-    'function.builtin': createStyle(syntax.function, {
-      bold: true,
-      italic: true,
-    }),
+    'function.builtin': toZedStyle(syntaxStyles.functionBuiltin),
 
     // Method decorators (Italic, aligned with VS Code entity.name.function.decorator)
-    'function.decorator': createStyle(syntax.function, { italic: true }),
+    'function.decorator': toZedStyle(syntaxStyles.decorator),
   };
 }
 
@@ -142,25 +133,22 @@ function getFunctionSyntax(syntax) {
  * Variables, parameters, and struct/object properties.
  * Calibrated deuteranopia-safe separation between variables and properties.
  */
-function getVariableAndPropertySyntax(syntax) {
+function getVariableAndPropertySyntax(syntaxStyles) {
   return {
     // Official captures
-    variable: createStyle(syntax.variable),
-    'variable.parameter': createStyle(syntax.parameter, { italic: true }),
-    'variable.special': createStyle(syntax.keyword, { italic: true }), // this, self, super (aligned with VS Code variable.language)
-    property: createStyle(syntax.property),
-    primary: createStyle(syntax.variable),
+    variable: toZedStyle(syntaxStyles.variable),
+    'variable.parameter': toZedStyle(syntaxStyles.parameter),
+    'variable.special': toZedStyle(syntaxStyles.contextKeyword), // this, self, super (aligned with VS Code variable.language)
+    property: toZedStyle(syntaxStyles.property),
+    primary: toZedStyle(syntaxStyles.variable),
 
     // Sub-captures & Fallback aliases
-    parameter: createStyle(syntax.parameter, { italic: true }),
-    'variable.member': createStyle(syntax.property),
-    field: createStyle(syntax.property),
+    parameter: toZedStyle(syntaxStyles.parameter),
+    'variable.member': toZedStyle(syntaxStyles.property),
+    field: toZedStyle(syntaxStyles.property),
 
     // Platform built-in globals (Bold Italic)
-    'variable.builtin': createStyle(syntax.variable, {
-      bold: true,
-      italic: true,
-    }),
+    'variable.builtin': toZedStyle(syntaxStyles.variableBuiltin),
   };
 }
 
@@ -168,47 +156,46 @@ function getVariableAndPropertySyntax(syntax) {
  * Attributes, annotations, and decorators.
  * Role: Metadata and structural annotations (Italic).
  */
-function getAttributeSyntax(syntax) {
+function getAttributeSyntax(syntaxStyles) {
   return {
     // Official capture
-    attribute: createStyle(syntax.attribute, { italic: true }),
+    attribute: toZedStyle(syntaxStyles.attribute),
   };
 }
 
 /**
  * Literals, strings, regular expressions, and numeric constants.
  */
-function getLiteralAndStringSyntax(syntax, fg) {
+function getLiteralAndStringSyntax(syntaxStyles, fg) {
   return {
     // Official captures
-    string: createStyle(syntax.string),
-    'string.escape': createStyle(syntax.regex),
-    'string.regex': createStyle(syntax.regex),
-    'string.special': createStyle(syntax.string),
-    'string.special.symbol': createStyle(syntax.constant),
-    number: createStyle(syntax.number),
-    boolean: createStyle(syntax.constant, { bold: true }),
-    constant: createStyle(syntax.constant, { bold: true }),
-    'constant.builtin': createStyle(syntax.constant, {
-      bold: true,
-      italic: true,
-    }),
-    variant: createStyle(syntax.constant, { bold: true }),
-    'text.literal': createStyle(syntax.string),
-    link_text: createStyle(fg.accent),
-    link_uri: createStyle(fg.accent, { italic: true }),
+    string: toZedStyle(syntaxStyles.string),
+    'string.escape': toZedStyle(syntaxStyles.regex),
+    'string.regex': toZedStyle(syntaxStyles.regex),
+    'string.special': toZedStyle(syntaxStyles.string),
+    'string.special.symbol': createStyle(syntaxStyles.constant.color),
+    number: toZedStyle(syntaxStyles.number),
+    boolean: toZedStyle(syntaxStyles.constant),
+    constant: toZedStyle(syntaxStyles.constant),
+    'constant.builtin': toZedStyle(syntaxStyles.constantBuiltin),
+    variant: toZedStyle(syntaxStyles.constant),
+    'text.literal': toZedStyle(syntaxStyles.markupCode),
+    link_text: createStyle(syntaxStyles.markupLink.color),
+    link_uri: createStyle(syntaxStyles.markupLink.color, { italic: true }),
     embedded: createStyle(fg.default),
 
     // Sub-captures & Numeric formats
-    'number.float': createStyle(syntax.number),
-    float: createStyle(syntax.number),
-    'constant.macro': createStyle(syntax.constant, { bold: true }),
-    'string.regexp': createStyle(syntax.regex),
-    'string.special.path': createStyle(syntax.string),
-    'string.special.url': createStyle(fg.accent, { italic: true }),
-    character: createStyle(syntax.string),
-    'character.special': createStyle(syntax.regex),
-    symbol: createStyle(syntax.constant),
+    'number.float': toZedStyle(syntaxStyles.number),
+    float: toZedStyle(syntaxStyles.number),
+    'constant.macro': toZedStyle(syntaxStyles.constant),
+    'string.regexp': toZedStyle(syntaxStyles.regex),
+    'string.special.path': toZedStyle(syntaxStyles.string),
+    'string.special.url': createStyle(syntaxStyles.markupLink.color, {
+      italic: true,
+    }),
+    character: toZedStyle(syntaxStyles.string),
+    'character.special': toZedStyle(syntaxStyles.regex),
+    symbol: createStyle(syntaxStyles.constant.color),
     text: createStyle(fg.default),
   };
 }
@@ -217,17 +204,14 @@ function getLiteralAndStringSyntax(syntax, fg) {
  * Code comments and authoritative documentation.
  * Role: Contextual explanations and formal documentation specifications.
  */
-function getCommentSyntax(syntax, fg) {
+function getCommentSyntax(syntaxStyles, fg) {
   return {
     // Official captures
-    comment: createStyle(syntax.comment, { italic: true }),
-    'comment.doc': createStyle(syntax.comment, { bold: true, italic: true }),
+    comment: toZedStyle(syntaxStyles.comment),
+    'comment.doc': toZedStyle(syntaxStyles.commentDoc),
 
     // Aliases
-    'comment.documentation': createStyle(syntax.comment, {
-      bold: true,
-      italic: true,
-    }),
+    'comment.documentation': toZedStyle(syntaxStyles.commentDoc),
     hint: createStyle(fg.subtle),
   };
 }
@@ -236,51 +220,58 @@ function getCommentSyntax(syntax, fg) {
  * Operators, punctuation, and structural brackets.
  * Role: Neutral framing that doesn't distract from semantic code tokens.
  */
-function getPunctuationAndOperatorSyntax(syntax) {
+function getPunctuationAndOperatorSyntax(syntaxStyles) {
   return {
     // Official captures
-    operator: createStyle(syntax.operator),
-    punctuation: createStyle(syntax.punctuation),
-    'punctuation.bracket': createStyle(syntax.punctuation),
-    'punctuation.delimiter': createStyle(syntax.punctuation),
-    'punctuation.list_marker': createStyle(syntax.punctuation),
-    'punctuation.special': createStyle(syntax.punctuation),
+    operator: toZedStyle(syntaxStyles.operator),
+    punctuation: toZedStyle(syntaxStyles.punctuation),
+    'punctuation.bracket': toZedStyle(syntaxStyles.punctuation),
+    'punctuation.delimiter': toZedStyle(syntaxStyles.punctuation),
+    'punctuation.list_marker': toZedStyle(syntaxStyles.punctuation),
+    'punctuation.special': toZedStyle(syntaxStyles.punctuation),
   };
 }
 
 /**
- * Markup, titles, emphasis, and HTML/XML tags.
+ * Markup, titles, emphasis, and HTML/XML tags (aligned with VS Code).
  */
-function getMarkupAndTagSyntax(syntax, fg) {
+function getMarkupAndTagSyntax(syntaxStyles) {
   return {
     // Official captures
-    tag: createStyle(syntax.tag),
-    'tag.doctype': createStyle(syntax.keyword, { bold: true }),
-    title: createStyle(syntax.keyword, { bold: true }),
-    emphasis: createStyle(fg.default, { italic: true }),
-    'emphasis.strong': createStyle(fg.default, { bold: true }),
+    tag: toZedStyle(syntaxStyles.tag),
+    'tag.doctype': toZedStyle(syntaxStyles.tag),
+    title: toZedStyle(syntaxStyles.markupHeading),
+    emphasis: toZedStyle(syntaxStyles.markupItalic),
+    'emphasis.strong': toZedStyle(syntaxStyles.markupBold),
 
     // Sub-captures
-    strong: createStyle(fg.default, { bold: true }),
+    strong: toZedStyle(syntaxStyles.markupBold),
   };
 }
 
 /**
  * Diagnostic indicators, diff markers, and predictive ghost text.
  */
-function getDiagnosticSyntax(syntax, intent, fg) {
+function getDiagnosticSyntax(syntaxStyles, fgColor) {
   return {
     // Official captures
-    predictive: createStyle(fg.subtle, { italic: true }),
+    predictive: createStyle(fgColor.subtle, { italic: true }),
 
     // Error and invalid tokens (Bold)
-    error: createStyle(syntax.error, { bold: true }),
-    invalid: createStyle(syntax.error, { bold: true }),
+    error: toZedStyle(syntaxStyles.error),
+    invalid: toZedStyle(syntaxStyles.error),
 
     // Diff highlights
-    'diff.plus': createStyle(intent.success),
-    'diff.minus': createStyle(intent.danger),
+    'diff.plus': createStyle(fgColor.success),
+    'diff.minus': createStyle(fgColor.danger),
   };
+}
+
+function toZedStyle(style) {
+  return createStyle(style.color, {
+    bold: Boolean(style.bold),
+    italic: Boolean(style.italic),
+  });
 }
 
 /**

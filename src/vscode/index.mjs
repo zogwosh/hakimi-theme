@@ -42,9 +42,9 @@ export const manifest = {
  * Compiles a VS Code theme JSON object for the given flavor ('light' | 'dark').
  * Uses pure Semantic Tokens and Workbench/Syntax mappings conforming to VS Code specifications.
  */
-export function compileTheme(flavor) {
+export function compileTheme(flavor, providedTokens = null) {
   const isLight = flavor === 'light';
-  const tokens = getThemeTokens(flavor);
+  const tokens = providedTokens ?? getThemeTokens(flavor);
   const colors = getWorkbenchColors(tokens);
   const { tokenColors, semanticTokenColors } = getSyntaxHighlighting(tokens);
 

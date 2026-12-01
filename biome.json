@@ -15,6 +15,16 @@
       "!!obsidian"
     ]
   },
+  "plugins": [
+    {
+      "path": "./lint/enforce-semantic-tokens.grit",
+      "includes": [
+        "**/src/vscode/**/*.mjs",
+        "**/src/zed/**/*.mjs",
+        "**/src/obsidian/**/*.mjs"
+      ]
+    }
+  ],
   "formatter": {
     "enabled": true,
     "indentStyle": "space",
@@ -26,6 +36,33 @@
       "preset": "recommended"
     }
   },
+  "overrides": [
+    {
+      "includes": [
+        "src/vscode/**/*.mjs",
+        "src/zed/**/*.mjs",
+        "src/obsidian/**/*.mjs"
+      ],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": {
+                  "../colors.mjs": "Theme adapters must not manipulate colors directly; define derived semantic tokens in src/tokens/ instead.",
+                  "../tokens/primitives.mjs": "Theme adapters must consume semantic tokens from src/tokens/index.mjs, not raw primitives.",
+                  "../tokens/derivation.mjs": "Theme adapters must consume semantic tokens from src/tokens/index.mjs, not call derivation helpers directly.",
+                  "../palette.json": "Legacy palette.json was removed; consume semantic tokens from src/tokens/index.mjs.",
+                  "../syntaxPalette.mjs": "Legacy syntaxPalette.mjs was removed; consume semantic tokens from src/tokens/index.mjs."
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
   "javascript": {
     "formatter": {
       "quoteStyle": "single"

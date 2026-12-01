@@ -1,9 +1,11 @@
 import assert from 'node:assert';
 import fs from 'node:fs';
-import { apcaLc, deutan, dEok } from '../src/colors.mjs';
+import { apcaLc, dEok, deutan } from '../src/colors.mjs';
 import { getThemeTokens } from '../src/tokens/index.mjs';
 
-console.log('Verifying Refactored VS Code, Zed Editor & Obsidian Themes...');
+console.log(
+  'Verifying Unified VS Code, Zed Editor, Obsidian & Dist Semantic Tokens...',
+);
 
 const catppuccinTerms = [
   'crust',
@@ -68,6 +70,29 @@ const requiredZedCaptures = [
 
 const zedThemeFamilyFile = 'zed/themes/hakimi-deuteranopia.json';
 const zedThemeFamily = JSON.parse(fs.readFileSync(zedThemeFamilyFile, 'utf8'));
+const distPalette = JSON.parse(fs.readFileSync('dist/palette.json', 'utf8'));
+const distArtifactContents = [
+  ['dist/palette.json', fs.readFileSync('dist/palette.json', 'utf8')],
+  ['dist/index.js', fs.readFileSync('dist/index.js', 'utf8')],
+  [
+    'dist/hakimi-deuteranopia.css',
+    fs.readFileSync('dist/hakimi-deuteranopia.css', 'utf8'),
+  ],
+  [
+    'dist/hakimi-deuteranopia.scss',
+    fs.readFileSync('dist/hakimi-deuteranopia.scss', 'utf8'),
+  ],
+  [
+    'dist/hakimi-deuteranopia.less',
+    fs.readFileSync('dist/hakimi-deuteranopia.less', 'utf8'),
+  ],
+];
+
+function findTextMateRule(tokenColors, scope) {
+  return tokenColors.find(
+    (rule) => Array.isArray(rule.scope) && rule.scope.includes(scope),
+  );
+}
 
 for (const flavor of ['dark', 'light']) {
   console.log(`\n========================================`);
@@ -97,8 +122,8 @@ for (const flavor of ['dark', 'light']) {
   );
   assert.strictEqual(
     vsColors['editor.background'],
-    tokens.bg.editor,
-    `VS Code: Editor background must match tokens.bg.editor!`,
+    tokens.bgColor.default,
+    `VS Code: Editor background must match tokens.bgColor.default!`,
   );
   console.log('   ✓ VS Code 4-Zone background rules strictly satisfied.');
 
@@ -124,13 +149,13 @@ for (const flavor of ['dark', 'light']) {
   );
   assert.strictEqual(
     zedStyle['editor.background'],
-    tokens.bg.editor,
-    `Zed: Editor background must match tokens.bg.editor!`,
+    tokens.bgColor.default,
+    `Zed: Editor background must match tokens.bgColor.default!`,
   );
   assert.strictEqual(
     zedStyle['panel.background'],
-    tokens.bg.sidebar,
-    `Zed: Project panel background must match tokens.bg.sidebar!`,
+    tokens.bgColor.muted,
+    `Zed: Project panel background must match tokens.bgColor.muted!`,
   );
   console.log('   ✓ Zed 4-Zone background rules strictly satisfied.');
 
@@ -163,23 +188,23 @@ for (const flavor of ['dark', 'light']) {
   );
   assert.strictEqual(
     extractVar('--status-bar-background'),
-    tokens.bg.chrome,
-    `Obsidian: StatusBar background must match tokens.bg.chrome in ${flavor}!`,
+    tokens.bgColor.inset,
+    `Obsidian: StatusBar background must match tokens.bgColor.inset in ${flavor}!`,
   );
   assert.strictEqual(
     extractVar('--tab-background-active'),
-    tokens.bg.editor,
-    `Obsidian: Active Tab must seamlessly match tokens.bg.editor in ${flavor}!`,
+    tokens.bgColor.default,
+    `Obsidian: Active Tab must seamlessly match tokens.bgColor.default in ${flavor}!`,
   );
   assert.strictEqual(
     extractVar('--background-primary'),
-    tokens.bg.editor,
-    `Obsidian: Primary background must match tokens.bg.editor in ${flavor}!`,
+    tokens.bgColor.default,
+    `Obsidian: Primary background must match tokens.bgColor.default in ${flavor}!`,
   );
   assert.strictEqual(
     extractVar('--background-secondary'),
-    tokens.bg.sidebar,
-    `Obsidian: Secondary background must match tokens.bg.sidebar in ${flavor}!`,
+    tokens.bgColor.muted,
+    `Obsidian: Secondary background must match tokens.bgColor.muted in ${flavor}!`,
   );
   assert.strictEqual(
     extractVar('--tab-outline-color'),
@@ -188,13 +213,13 @@ for (const flavor of ['dark', 'light']) {
   );
   assert.strictEqual(
     extractVar('--text-selection'),
-    tokens.bg.selection,
-    `Obsidian: Text selection background must match tokens.bg.selection in ${flavor}!`,
+    tokens.editor.selectionBg,
+    `Obsidian: Text selection background must match tokens.editor.selectionBg in ${flavor}!`,
   );
   assert.strictEqual(
     extractVar('--inline-title-color'),
-    tokens.fg.default,
-    `Obsidian: Inline title color must match tokens.fg.default in ${flavor}!`,
+    tokens.fgColor.default,
+    `Obsidian: Inline title color must match tokens.fgColor.default in ${flavor}!`,
   );
   assert.strictEqual(
     extractVar('--callout-default'),
@@ -204,9 +229,202 @@ for (const flavor of ['dark', 'light']) {
   console.log('   ✓ Obsidian 4-Zone background rules strictly satisfied.');
 
   // ---------------------------------------------------------------------------
-  // 4. Zero Catppuccin Leaks Verification
+  // 4. Cross-Platform Token Parity (VS Code Canonical Reference)
   // ---------------------------------------------------------------------------
-  console.log('4. Zero Catppuccin Leaks Verification:');
+  console.log(
+    '4. Cross-Platform Token Parity Verification (VS Code Reference):',
+  );
+  const zedSyntax = zedStyle.syntax;
+  const distFlavor = distPalette.flavors[flavor];
+
+  // 4a. Cursor & Selection parity across VS Code, Zed, Obsidian, dist
+  assert.strictEqual(
+    zedStyle.players[0].cursor,
+    vsColors['editorCursor.foreground'],
+    `Parity (${flavor}): Zed local cursor (players[0]) must match VS Code editorCursor.foreground!`,
+  );
+  assert.strictEqual(
+    extractVar('--caret-color'),
+    vsColors['editorCursor.foreground'],
+    `Parity (${flavor}): Obsidian --caret-color must match VS Code editorCursor.foreground!`,
+  );
+  assert.strictEqual(
+    zedStyle.players[0].selection,
+    vsColors['editor.selectionBackground'],
+    `Parity (${flavor}): Zed local selection (players[0]) must match VS Code editor.selectionBackground!`,
+  );
+  assert.strictEqual(
+    extractVar('--text-selection'),
+    vsColors['editor.selectionBackground'],
+    `Parity (${flavor}): Obsidian --text-selection must match VS Code editor.selectionBackground!`,
+  );
+
+  // 4b. Line numbers, search highlights, indent guides, scrollbars
+  assert.strictEqual(
+    zedStyle['editor.line_number'],
+    vsColors['editorLineNumber.foreground'],
+    `Parity (${flavor}): Zed editor.line_number must match VS Code!`,
+  );
+  assert.strictEqual(
+    zedStyle['editor.active_line_number'],
+    vsColors['editorLineNumber.activeForeground'],
+    `Parity (${flavor}): Zed editor.active_line_number must match VS Code!`,
+  );
+  assert.strictEqual(
+    zedStyle['search.active_match_background'],
+    vsColors['editor.findMatchBackground'],
+    `Parity (${flavor}): Zed search.active_match_background must match VS Code!`,
+  );
+  assert.strictEqual(
+    zedStyle['search.match_background'],
+    vsColors['editor.findMatchHighlightBackground'],
+    `Parity (${flavor}): Zed search.match_background must match VS Code!`,
+  );
+  assert.strictEqual(
+    zedStyle['editor.indent_guide'],
+    vsColors['editorIndentGuide.background1'],
+    `Parity (${flavor}): Zed editor.indent_guide must match VS Code!`,
+  );
+  assert.strictEqual(
+    zedStyle['editor.indent_guide_active'],
+    vsColors['editorIndentGuide.activeBackground1'],
+    `Parity (${flavor}): Zed editor.indent_guide_active must match VS Code!`,
+  );
+  assert.strictEqual(
+    zedStyle['scrollbar.thumb.background'],
+    vsColors['scrollbarSlider.background'],
+    `Parity (${flavor}): Zed scrollbar.thumb.background must match VS Code!`,
+  );
+  assert.strictEqual(
+    zedStyle['scrollbar.thumb.hover_background'],
+    vsColors['scrollbarSlider.hoverBackground'],
+    `Parity (${flavor}): Zed scrollbar.thumb.hover_background must match VS Code!`,
+  );
+  assert.strictEqual(
+    zedStyle['scrollbar.thumb.active_background'],
+    vsColors['scrollbarSlider.activeBackground'],
+    `Parity (${flavor}): Zed scrollbar.thumb.active_background must match VS Code!`,
+  );
+  assert.strictEqual(
+    extractVar('--scrollbar-thumb-bg'),
+    vsColors['scrollbarSlider.background'],
+    `Parity (${flavor}): Obsidian --scrollbar-thumb-bg must match VS Code!`,
+  );
+  assert.strictEqual(
+    extractVar('--scrollbar-active-thumb-bg'),
+    vsColors['scrollbarSlider.activeBackground'],
+    `Parity (${flavor}): Obsidian --scrollbar-active-thumb-bg must match VS Code!`,
+  );
+
+  // 4c. Terminal ANSI 16-color parity between VS Code and Zed
+  const ansiPairs = [
+    ['terminal.ansiBlack', 'terminal.ansi.black'],
+    ['terminal.ansiRed', 'terminal.ansi.red'],
+    ['terminal.ansiGreen', 'terminal.ansi.green'],
+    ['terminal.ansiYellow', 'terminal.ansi.yellow'],
+    ['terminal.ansiBlue', 'terminal.ansi.blue'],
+    ['terminal.ansiMagenta', 'terminal.ansi.magenta'],
+    ['terminal.ansiCyan', 'terminal.ansi.cyan'],
+    ['terminal.ansiWhite', 'terminal.ansi.white'],
+    ['terminal.ansiBrightBlack', 'terminal.ansi.bright_black'],
+    ['terminal.ansiBrightRed', 'terminal.ansi.bright_red'],
+    ['terminal.ansiBrightGreen', 'terminal.ansi.bright_green'],
+    ['terminal.ansiBrightYellow', 'terminal.ansi.bright_yellow'],
+    ['terminal.ansiBrightBlue', 'terminal.ansi.bright_blue'],
+    ['terminal.ansiBrightMagenta', 'terminal.ansi.bright_magenta'],
+    ['terminal.ansiBrightCyan', 'terminal.ansi.bright_cyan'],
+    ['terminal.ansiBrightWhite', 'terminal.ansi.bright_white'],
+  ];
+  for (const [vsKey, zedKey] of ansiPairs) {
+    assert.strictEqual(
+      zedStyle[zedKey],
+      vsColors[vsKey],
+      `Parity (${flavor}): Zed ${zedKey} must match VS Code ${vsKey}!`,
+    );
+  }
+
+  // 4d. Syntax color & font-style parity between VS Code and Zed
+  const syntaxParityChecks = [
+    ['keyword', 'keyword'],
+    ['keyword.operator', 'keyword.operator'],
+    ['entity.name.function', 'function'],
+    ['entity.name.type', 'type'],
+    ['string', 'string'],
+    ['constant.numeric', 'number'],
+    ['constant.language', 'constant'],
+    ['variable.other.property', 'property'],
+    ['variable.parameter', 'variable.parameter'],
+    ['comment', 'comment'],
+    ['comment.documentation', 'comment.doc'],
+    ['entity.name.tag', 'tag'],
+    ['markup.bold', 'emphasis.strong'],
+    ['markup.italic', 'emphasis'],
+  ];
+  for (const [tmScope, zedCapture] of syntaxParityChecks) {
+    const tmRule = findTextMateRule(vsCodeTheme.tokenColors, tmScope);
+    assert(tmRule, `VS Code missing TextMate scope ${tmScope}`);
+    const zedEntry = zedSyntax[zedCapture];
+    assert(zedEntry, `Zed missing syntax capture ${zedCapture}`);
+    assert.strictEqual(
+      zedEntry.color,
+      tmRule.settings.foreground,
+      `Parity (${flavor}): Zed syntax.${zedCapture} color must match VS Code ${tmScope}!`,
+    );
+    const vsBold = (tmRule.settings.fontStyle || '').includes('bold');
+    const vsItalic = (tmRule.settings.fontStyle || '').includes('italic');
+    assert.strictEqual(
+      zedEntry.font_weight === 700,
+      vsBold,
+      `Parity (${flavor}): Zed syntax.${zedCapture} bold weight must match VS Code ${tmScope}!`,
+    );
+    assert.strictEqual(
+      zedEntry.font_style === 'italic',
+      vsItalic,
+      `Parity (${flavor}): Zed syntax.${zedCapture} italic style must match VS Code ${tmScope}!`,
+    );
+  }
+
+  // 4e. Obsidian --code-* and dist/palette.json parity with VS Code
+  assert.strictEqual(
+    extractVar('--code-background'),
+    vsColors['panel.background'],
+  );
+  assert.strictEqual(extractVar('--code-keyword'), tokens.syntax.fg.keyword);
+  assert.strictEqual(extractVar('--code-function'), tokens.syntax.fg.function);
+  assert.strictEqual(extractVar('--code-string'), tokens.syntax.fg.string);
+  assert.strictEqual(extractVar('--code-property'), tokens.syntax.fg.property);
+  assert.strictEqual(
+    distFlavor.colors.bg_color_default.hex,
+    vsColors['editor.background'],
+  );
+  assert.strictEqual(
+    distFlavor.colors.bg_color_inset.hex,
+    vsColors['titleBar.activeBackground'],
+  );
+  assert.strictEqual(
+    distFlavor.colors.bg_color_muted.hex,
+    vsColors['sideBar.background'],
+  );
+  assert.strictEqual(
+    distFlavor.colors.bg_color_elevated.hex,
+    vsColors['panel.background'],
+  );
+  assert.strictEqual(
+    distFlavor.colors.editor_cursor.hex,
+    vsColors['editorCursor.foreground'],
+  );
+  assert.strictEqual(
+    distFlavor.colors.editor_selection_bg.hex,
+    vsColors['editor.selectionBackground'],
+  );
+  console.log(
+    '   ✓ Cross-platform parity strictly verified across VS Code, Zed, Obsidian, and dist.',
+  );
+
+  // ---------------------------------------------------------------------------
+  // 5. Zero Catppuccin Leaks Verification (All Targets Including dist/*)
+  // ---------------------------------------------------------------------------
+  console.log('5. Zero Catppuccin Leaks Verification:');
   const vsCodeStr = JSON.stringify(vsCodeTheme);
   const zedStr = JSON.stringify(zedTheme);
 
@@ -223,16 +441,21 @@ for (const flavor of ['dark', 'light']) {
       !obsidianCss.includes(term),
       `Found legacy Catppuccin token "${term}" in obsidian/theme.css!`,
     );
+    for (const [distFile, distContent] of distArtifactContents) {
+      assert(
+        !distContent.includes(term),
+        `Found legacy Catppuccin token "${term}" in ${distFile}!`,
+      );
+    }
   }
   console.log(
-    '   ✓ Zero Catppuccin keys or scopes detected across VS Code, Zed, and Obsidian.',
+    '   ✓ Zero Catppuccin keys or scopes detected across VS Code, Zed, Obsidian, and dist/*.',
   );
 
   // ---------------------------------------------------------------------------
-  // 5. Zed Official Tree-sitter Captures Coverage
+  // 6. Zed Official Tree-sitter Captures Coverage
   // ---------------------------------------------------------------------------
-  console.log('5. Zed Official Tree-sitter Captures Coverage Verification:');
-  const zedSyntax = zedStyle.syntax;
+  console.log('6. Zed Official Tree-sitter Captures Coverage Verification:');
   for (const capture of requiredZedCaptures) {
     assert(
       zedSyntax[capture] !== undefined,
@@ -249,18 +472,18 @@ for (const flavor of ['dark', 'light']) {
   );
 
   // ---------------------------------------------------------------------------
-  // 6. APCA Contrast Verification
+  // 7. APCA Contrast Verification
   // ---------------------------------------------------------------------------
-  console.log('6. APCA Accessibility Verification (vs Editor Canvas):');
-  const bg = tokens.bg.editor;
-  const fg = tokens.fg.default;
+  console.log('7. APCA Accessibility Verification (vs Editor Canvas):');
+  const bg = tokens.bgColor.default;
+  const fg = tokens.fgColor.default;
   const fgScore = Math.abs(apcaLc(fg, bg));
   console.log(
     `   - Foreground text contrast: Lc ${fgScore.toFixed(1)} (threshold >= 60)`,
   );
   assert(fgScore >= 60, `Foreground text contrast too low: ${fgScore}`);
 
-  for (const [name, color] of Object.entries(tokens.syntax)) {
+  for (const [name, color] of Object.entries(tokens.syntax.fg)) {
     if (name === 'comment') continue;
     const score = Math.abs(apcaLc(color, bg));
     console.log(`   - Syntax ${name} (${color}): Lc ${score.toFixed(1)}`);
@@ -269,9 +492,9 @@ for (const flavor of ['dark', 'light']) {
   console.log('   ✓ All key foregrounds pass APCA readability criteria.');
 
   // ---------------------------------------------------------------------------
-  // 7. Deuteranopia Color Difference Verification
+  // 8. Deuteranopia Color Difference Verification
   // ---------------------------------------------------------------------------
-  console.log('7. Deuteranopia Simulated Discriminability:');
+  console.log('8. Deuteranopia Simulated Discriminability:');
   const syntaxPairs = [
     ['keyword', 'function'],
     ['function', 'type'],
@@ -284,8 +507,8 @@ for (const flavor of ['dark', 'light']) {
   ];
 
   for (const [a, b] of syntaxPairs) {
-    const colA = tokens.syntax[a];
-    const colB = tokens.syntax[b];
+    const colA = tokens.syntax.fg[a];
+    const colB = tokens.syntax.fg[b];
     const simA = deutan(colA, bg);
     const simB = deutan(colB, bg);
     const diff = dEok(simA, simB);
@@ -300,11 +523,11 @@ for (const flavor of ['dark', 'light']) {
   console.log('   ✓ Deuteranopia distinctiveness verified.');
 
   // ---------------------------------------------------------------------------
-  // 8. Terminal ANSI 16-Color Palette Verification
+  // 9. Terminal ANSI 16-Color Palette Verification
   // ---------------------------------------------------------------------------
-  console.log('8. Terminal ANSI 16-Color Palette Verification:');
+  console.log('9. Terminal ANSI 16-Color Palette Verification:');
   const term = tokens.terminal;
-  const termBg = term.background;
+  const termBg = term.bg;
 
   const normalColors = [
     ['Black', term.ansiBlack],
@@ -362,5 +585,7 @@ for (const flavor of ['dark', 'light']) {
 }
 
 console.log('\n========================================');
-console.log('All VS Code, Zed & Obsidian verifications passed successfully!');
+console.log(
+  'All VS Code, Zed, Obsidian & Dist verifications passed successfully!',
+);
 console.log('========================================');
