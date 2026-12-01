@@ -69,7 +69,10 @@ src/
     derivation.mjs          OKLCH 四层工作区背景与 12 阶中性色梯派生
     semanticTokens.mjs      功能语义（bgColor/fgColor/borderColor/control/shadow）+ 领域语义（editor/scrollbar/diff/syntax/terminal）
     index.mjs               Token 入口、公开 Token 树与扁平化导出工具
-  vscode/                   VS Code 主题适配器（跨端基准）
+  vscode/                   VS Code 主题适配器（跨端基准；2026 声明式 392 槽位 Schema）
+    workbenchSchema.mjs     官方 2026-light/dark 继承链全量并集（360）+ Hakimi 无障碍扩展（32）
+    workbenchColors.mjs     Schema 驱动的纯声明式 Workbench 编译器
+    syntaxHighlighting.mjs  LSP Semantic Tokens + TextMate 双重编码规则
   zed/                      Zed Editor 主题适配器（Tree-sitter Captures）
   obsidian/                 Obsidian 主题适配器（官方 CSS Variables）
   colors.mjs                色彩空间转换、APCA 对比度与 Brettel 绿色盲模拟
@@ -78,7 +81,7 @@ lint/
 scripts/
   build.mjs                 统一构建器（dist/*, VS Code, Zed, Obsidian）
   test.mjs                  构建产物结构与元数据校验
-  verify-tokens.mjs         跨端一致性、零泄漏、APCA、ΔE_OK 与终端 16 色断言
+  verify-tokens.mjs         跨端一致性、零泄漏、VS Code 2026 Schema APCA 审计、ΔE_OK 与终端 16 色断言
   package-vscode.mjs        VSIX 打包脚本
   install-zed.mjs           Zed 本地安装脚本
   install-obsidian.mjs      Obsidian 本地安装脚本

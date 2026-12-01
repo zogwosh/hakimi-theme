@@ -49,6 +49,7 @@ export function compileTheme(flavor, providedTokens = null) {
   const { tokenColors, semanticTokenColors } = getSyntaxHighlighting(tokens);
 
   return {
+    $schema: 'vscode://schemas/color-theme',
     name: `Hakimi Deuteranopia ${isLight ? 'Light' : 'Dark'}`,
     type: isLight ? 'light' : 'dark',
     colors,

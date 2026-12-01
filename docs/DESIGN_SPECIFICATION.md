@@ -83,12 +83,12 @@
 
 VS Code Modern UI 的连通标签页通过活动标签与标签栏底槽之间的明度差渲染内凹肩部曲线（`.tab-connected-edge`）。为避免视觉断层，主题强制遵循以下四条约束（并同步落实到 Zed 与 Obsidian）：
 
-| 视觉陷阱 | 错误做法 | 规范解法 |
+| 视觉陷阱 | 错误做法 | 规范解法（对齐官方 2026-light / 2026-dark） |
 | :--- | :--- | :--- |
 | **泥浆带陷阱** | `connectedTabsBackground` 误用边框色 | 与 `tabsBackground` 统一使用 `bgColor.inset` |
 | **零对比融化** | 标签栏底槽与编辑器同为 `bgColor.default` | 标签栏使用 `bgColor.inset`，仅活动标签使用 `bgColor.default` |
-| **横向刀割线** | 为 `tab.activeBorder` 设置可见颜色 | 显式设为 `borderColor.transparent` |
-| **双重包围盒** | 为 `tab.border` 设置实线描边 | 显式设为 `borderColor.transparent`（Obsidian 设 `--tab-outline-color: transparent`） |
+| **横向刀割线** | 活动标签底边框使用分界线颜色 | `tab.activeBorder` 与 `tab.unfocusedActiveBorder` 显式对齐 `bgColor.default`，精准盖住活动标签下方的 `editorGroupHeader.tabsBorder` 实现无缝连通 |
+| **肩部与分割线协调** | 边框过强形成双重包围盒或完全失去边界 | `tab.border` 与 `editorGroupHeader.tabsBorder` 使用柔和分界线 `borderColor.default`（承接 Modern UI 连通标签细肩部描边）；Obsidian 仍保持 `--tab-outline-color: transparent` |
 
 ---
 
@@ -136,7 +136,7 @@ VS Code Modern UI 的连通标签页通过活动标签与标签栏底槽之间�
 以 **VS Code** 为跨端基准，确保用户在三端切换时获得一致的视觉心智：
 
 ### 6.1 VS Code（基准端）
-- **Workbench UI**：[`src/vscode/workbenchColors.mjs`](../src/vscode/workbenchColors.mjs) 完整映射到 VS Code 官方 Theme Color 键，无临时透明度计算。
+- **声明式 2026 Workbench Schema**：[`src/vscode/workbenchSchema.mjs`](../src/vscode/workbenchSchema.mjs) 以 `microsoft/vscode` 官方 `2026-light.json` + `2026-dark.json` 完整继承链（`2026-* → *_modern → *_plus → *_vs`）全量并集（**360 个官方槽位**）加 **32 个 Hakimi 绿色盲 ANSI / 四层空间 / 诊断扩展槽位**（合计 **392 槽位**，含 **78 项高危状态色接管**）作为权威声明式映射表，严格遵循官方 2026 UI 角色定位（中性 `icon.foreground`、实心强调 `quickInputList.focus*`、Modern UI 活动栏与连通标签页桥接边框）。[`src/vscode/workbenchColors.mjs`](../src/vscode/workbenchColors.mjs) 直接编译该 Schema，并输出 `"$schema": "vscode://schemas/color-theme"`。
 - **双层语法高亮**：[`src/vscode/syntaxHighlighting.mjs`](../src/vscode/syntaxHighlighting.mjs) 消费 `tokens.syntax.styles`，覆盖全部 **23 种 LSP 官方标准 Token Types**、**官方 Token Modifiers**（`declaration`, `definition`, `readonly`, `abstract`, `async`, `documentation`, `defaultLibrary`, `deprecated`）以及 **10 大 TextMate 根作用域**。
 
 ### 6.2 Zed Editor
@@ -187,4 +187,5 @@ npm run check
 3. **跨端一致性断言（Cross-Platform Parity）**：以 VS Code 为基准，逐项断言 Zed、Obsidian 与 `dist/palette.json` 的背景、光标、选区、行号、搜索高亮、缩进线、滚动条、ANSI 16 色与核心语法色/字形完全一致。
 4. **全量零 Catppuccin 泄漏扫描**：覆盖 VS Code、Zed、Obsidian 及全部 `dist/*` 产物。
 5. **Zed 43 项官方 Captures 覆盖断言**。
-6. **APCA、绿色盲 $\Delta E_{\text{OK}}$ 与终端 ANSI 16 色差数学验算**。
+6. **VS Code 2026 Schema 全量完整性与 122 组 APCA 对比度审计**：校验 392 个槽位零漂移、`onBg` 配对全部通过 APCA 门槛、控件/滚动条交互态透明度严格单调递增及四层背景互异。
+7. **语法 APCA、绿色盲 $\Delta E_{\text{OK}}$ 与终端 ANSI 16 色差数学验算**。

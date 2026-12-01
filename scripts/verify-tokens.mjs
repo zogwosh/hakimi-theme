@@ -1,7 +1,11 @@
 import assert from 'node:assert';
 import fs from 'node:fs';
-import { apcaLc, dEok, deutan } from '../src/colors.mjs';
+import { apcaLc, dEok, deutan, flatten, hexToRgb } from '../src/colors.mjs';
 import { getThemeTokens } from '../src/tokens/index.mjs';
+import {
+  resolveTokenPath,
+  VSCODE_WORKBENCH_SCHEMA,
+} from '../src/vscode/workbenchSchema.mjs';
 
 console.log(
   'Verifying Unified VS Code, Zed Editor, Obsidian & Dist Semantic Tokens...',
@@ -582,6 +586,78 @@ for (const flavor of ['dark', 'light']) {
     `Terminal ${flavor}: Yellow vs BrightYellow deutan distinction too low (${yellowDeutanDiff.toFixed(3)})!`,
   );
   console.log('   ✓ Terminal ANSI 16-color palette verified.');
+
+  // ---------------------------------------------------------------------------
+  // 10. VS Code 2026 Declarative Schema Integrity, APCA & Monotonicity Audit
+  // ---------------------------------------------------------------------------
+  console.log('10. VS Code 2026 Declarative Schema & APCA Audit:');
+  assert.strictEqual(
+    vsCodeTheme.$schema,
+    'vscode://schemas/color-theme',
+    `VS Code ${flavor} theme must declare official $schema URI!`,
+  );
+
+  const schemaKeys = Object.keys(VSCODE_WORKBENCH_SCHEMA).sort();
+  const actualKeys = Object.keys(vsColors).sort();
+  assert.deepStrictEqual(
+    actualKeys,
+    schemaKeys,
+    `VS Code ${flavor} colors keys drifted from VSCODE_WORKBENCH_SCHEMA!`,
+  );
+
+  let apcaPairsChecked = 0;
+  for (const [colorKey, slot] of Object.entries(VSCODE_WORKBENCH_SCHEMA)) {
+    const expectedVal = resolveTokenPath(tokens, slot.token);
+    assert.strictEqual(
+      vsColors[colorKey],
+      expectedVal,
+      `VS Code ${flavor}: "${colorKey}" (${vsColors[colorKey]}) differs from schema token ${slot.token} (${expectedVal})!`,
+    );
+    if (slot.onBg) {
+      const bgVal = resolveTokenPath(tokens, slot.onBg);
+      const flatFg = flatten(expectedVal, bgVal);
+      const lc = Math.abs(apcaLc(flatFg, bgVal));
+      assert(
+        lc >= slot.minLc,
+        `VS Code ${flavor} APCA failure: "${colorKey}" (${slot.token}=${expectedVal} on ${slot.onBg}=${bgVal}) has Lc ${lc.toFixed(1)} < ${slot.minLc}!`,
+      );
+      apcaPairsChecked++;
+    }
+  }
+
+  // Interaction state opacity monotonicity (hover < selected < active; scrollbar rest < hover < active)
+  const hoverAlpha = hexToRgb(tokens.control.bgHover).a;
+  const selectedAlpha = hexToRgb(tokens.control.bgSelected).a;
+  const activeAlpha = hexToRgb(tokens.control.bgActive).a;
+  assert(
+    hoverAlpha < selectedAlpha && selectedAlpha < activeAlpha,
+    `Control overlay monotonicity violated in ${flavor}: hover=${hoverAlpha}, selected=${selectedAlpha}, active=${activeAlpha}`,
+  );
+
+  const sbRest = hexToRgb(tokens.scrollbar.thumbBg).a;
+  const sbHover = hexToRgb(tokens.scrollbar.thumbHoverBg).a;
+  const sbActive = hexToRgb(tokens.scrollbar.thumbActiveBg).a;
+  assert(
+    sbRest < sbHover && sbHover < sbActive,
+    `Scrollbar thumb monotonicity violated in ${flavor}: rest=${sbRest}, hover=${sbHover}, active=${sbActive}`,
+  );
+
+  // 4-zone spatial background distinctness
+  const zones = new Set([
+    tokens.bgColor.inset,
+    tokens.bgColor.muted,
+    tokens.bgColor.elevated,
+    tokens.bgColor.default,
+  ]);
+  assert.strictEqual(
+    zones.size,
+    4,
+    `4-Zone spatial surfaces collapsed in ${flavor}! Expected 4 distinct zones.`,
+  );
+
+  console.log(
+    `   ✓ Verified all ${schemaKeys.length} VS Code 2026 schema slots, ${apcaPairsChecked} APCA (fg, bg) pairs, state monotonicity & 4-zone distinctness.`,
+  );
 }
 
 console.log('\n========================================');
