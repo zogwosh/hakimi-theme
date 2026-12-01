@@ -1,6 +1,13 @@
 import assert from 'node:assert';
 import fs from 'node:fs';
-import { apcaLc, dEok, deutan, flatten, hexToRgb } from '../src/colors.mjs';
+import {
+  apcaLc,
+  dEok,
+  deutan,
+  flatten,
+  hexToRgb,
+  rgbToOklch,
+} from '../src/colors.mjs';
 import { getThemeTokens } from '../src/tokens/index.mjs';
 import {
   resolveTokenPath,
@@ -655,8 +662,56 @@ for (const flavor of ['dark', 'light']) {
     `4-Zone spatial surfaces collapsed in ${flavor}! Expected 4 distinct zones.`,
   );
 
+  // Mode-asymmetric inputBg geometry (prevent sunken dark inputs in light mode)
+  const getOklchL = (hex) => {
+    const { r, g, b } = hexToRgb(hex);
+    return rgbToOklch(r, g, b).l;
+  };
+  const inputL = getOklchL(tokens.control.inputBg);
+  const elevatedL = getOklchL(tokens.bgColor.elevated);
+  if (flavor === 'light') {
+    assert(
+      inputL >= elevatedL,
+      `Light mode inputBg (${tokens.control.inputBg}, L=${inputL.toFixed(3)}) must not be darker than elevated overlays (${tokens.bgColor.elevated}, L=${elevatedL.toFixed(3)})!`,
+    );
+  } else {
+    assert(
+      inputL <= elevatedL,
+      `Dark mode inputBg (${tokens.control.inputBg}, L=${inputL.toFixed(3)}) must not exceed elevated overlays (${tokens.bgColor.elevated}, L=${elevatedL.toFixed(3)})!`,
+    );
+  }
+
+  // Hakimi low-fatigue focus-ring & calm selection guardrails
+  for (const outlineKey of [
+    'list.focusOutline',
+    'list.focusAndSelectionOutline',
+    'menu.selectionBorder',
+    'editorSuggestWidget.focusOutline',
+  ]) {
+    assert.strictEqual(
+      vsColors[outlineKey],
+      tokens.borderColor.transparent,
+      `VS Code ${flavor}: "${outlineKey}" must be transparent to avoid blue focus-box clutter!`,
+    );
+  }
+  assert.strictEqual(
+    vsColors['quickInputList.focusBackground'],
+    tokens.control.bgActive,
+    `VS Code ${flavor}: quickInputList.focusBackground must use calm control.bgActive (not saturated emphasis fill)!`,
+  );
+  assert.strictEqual(
+    vsColors['quickInputList.focusHighlightForeground'],
+    tokens.fgColor.accent,
+    `VS Code ${flavor}: quickInputList.focusHighlightForeground must preserve fgColor.accent match highlighting!`,
+  );
+  assert.strictEqual(
+    vsColors['keybindingLabel.background'],
+    tokens.control.bgActive,
+    `VS Code ${flavor}: keybindingLabel.background must isolate warm surfaces from default cool-gray fallback!`,
+  );
+
   console.log(
-    `   ✓ Verified all ${schemaKeys.length} VS Code 2026 schema slots, ${apcaPairsChecked} APCA (fg, bg) pairs, state monotonicity & 4-zone distinctness.`,
+    `   ✓ Verified all ${schemaKeys.length} VS Code 2026 schema slots, ${apcaPairsChecked} APCA (fg, bg) pairs, inputBg geometry, low-fatigue focus rules & 4-zone distinctness.`,
   );
 }
 

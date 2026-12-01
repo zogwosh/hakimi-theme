@@ -33,7 +33,13 @@ export function createSemanticTokens({
   const bgColor = createBgColorTokens(backgrounds, neutrals, chromatics);
   const fgColor = createFgColorTokens(neutrals, chromatics, isDark);
   const borderColor = createBorderColorTokens(neutrals, chromatics);
-  const control = createControlTokens(neutrals, chromatics, isDark);
+  const control = createControlTokens(
+    backgrounds,
+    neutrals,
+    chromatics,
+    borderColor,
+    isDark,
+  );
   const shadow = createShadowTokens(isDark);
   const editor = createEditorTokens({
     fgColor,
@@ -133,13 +139,26 @@ function createBorderColorTokens(neutrals, chromatics) {
   };
 }
 
-function createControlTokens(neutrals, chromatics, isDark) {
+function createControlTokens(
+  backgrounds,
+  neutrals,
+  chromatics,
+  borderColor,
+  isDark,
+) {
   const overlayBase = isDark ? '#ffffff' : '#000000';
   return {
     bgHover: opacity(overlayBase, isDark ? 0.05 : 0.04),
     bgActive: opacity(overlayBase, isDark ? 0.09 : 0.08),
     bgSelected: opacity(overlayBase, isDark ? 0.07 : 0.06),
     bgDisabled: opacity(neutrals.textSubtle, 0.2),
+    // Mode-asymmetric input surface: recessed below elevated overlays in dark,
+    // crisply brighter than elevated overlays in light (preventing sunken dark boxes).
+    inputBg: isDark
+      ? backgrounds.editor
+      : adjustOklchLightness(backgrounds.panel, 0.016),
+    // Low-fatigue text input focus border (replaces harsh saturated blue rings).
+    focusBorder: borderColor.emphasis,
     accentBgHover: opacity(chromatics.blue, 0.85),
     accentFgHover: adjustOklchLightness(chromatics.blue, isDark ? 0.06 : -0.08),
     infoFgHover: adjustOklchLightness(chromatics.cyan, isDark ? 0.06 : -0.08),

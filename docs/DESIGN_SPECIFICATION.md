@@ -32,7 +32,7 @@
    │   ├─ bgColor.*     4 层空间底色（inset / muted / default / elevated）+ 语义底色（*Muted / *Emphasis）
    │   ├─ fgColor.*     排版层级（default / emphasis / muted / subtle / onEmphasis）+ 语义角色前景（accent / info / success / attention / danger / severe）
    │   ├─ borderColor.* 边框层级（default / muted / emphasis / accentEmphasis / accentMuted / transparent）
-   │   ├─ control.*     交互态（bgHover / bgActive / bgSelected / bgDisabled / accentBgHover / accentFgHover / infoFgHover / dropTargetBg）
+   │   ├─ control.*     交互态与控件表面（bgHover / bgActive / bgSelected / bgDisabled / inputBg / focusBorder / accentBgHover / accentFgHover / infoFgHover / dropTargetBg）
    │   └─ shadow.*      浮层阴影（default）
    ├─ 领域语义（Editor & Code Domain Tokens）
    │   ├─ editor.*      光标、选区、行高亮、行号、缩进线、括号/读写/搜索高亮
@@ -136,7 +136,11 @@ VS Code Modern UI 的连通标签页通过活动标签与标签栏底槽之间�
 以 **VS Code** 为跨端基准，确保用户在三端切换时获得一致的视觉心智：
 
 ### 6.1 VS Code（基准端）
-- **声明式 2026 Workbench Schema**：[`src/vscode/workbenchSchema.mjs`](../src/vscode/workbenchSchema.mjs) 以 `microsoft/vscode` 官方 `2026-light.json` + `2026-dark.json` 完整继承链（`2026-* → *_modern → *_plus → *_vs`）全量并集（**360 个官方槽位**）加 **32 个 Hakimi 绿色盲 ANSI / 四层空间 / 诊断扩展槽位**（合计 **392 槽位**，含 **78 项高危状态色接管**）作为权威声明式映射表，严格遵循官方 2026 UI 角色定位（中性 `icon.foreground`、实心强调 `quickInputList.focus*`、Modern UI 活动栏与连通标签页桥接边框）。[`src/vscode/workbenchColors.mjs`](../src/vscode/workbenchColors.mjs) 直接编译该 Schema，并输出 `"$schema": "vscode://schemas/color-theme"`。
+- **声明式 2026 Workbench Schema**：[`src/vscode/workbenchSchema.mjs`](../src/vscode/workbenchSchema.mjs) 以 `microsoft/vscode` 官方 `2026-light.json` + `2026-dark.json` 完整继承链（`2026-* → *_modern → *_plus → *_vs`）全量并集（**360 个官方槽位**）加 **35 个 Hakimi 扩展槽位**（Extension A 绿色盲 ANSI 16 色 + Extension B 四层空间与诊断 + Extension C 暖色面冷灰回退隔离 `keybindingLabel.*`，合计 **395 槽位**、**78 项高危状态色接管**）作为权威声明式映射表。架构上严格遵循三项 Hakimi 低疲劳映射红线：
+  1. **强调色稀缺原则**：`bgColor.accentEmphasis` 仅用于主按钮与徽章；列表、菜单、补全与命令面板（`quickInputList.*`）统一收敛为柔和 `control.bgActive` 并保留 `fgColor.accent` 匹配词高亮；
+  2. **无蓝框噪声原则**：列表/菜单/补全/底栏外圈焦点框（`list.focusOutline`、`list.focusAndSelectionOutline`、`menu.selectionBorder`、`editorSuggestWidget.focusOutline` 等）显式置为 `borderColor.transparent`，文本输入框焦点框采用温润 `control.focusBorder`，单边细指示线保留 `borderColor.accentEmphasis`；
+  3. **明暗不对称控件表面**：`input.background` / `checkbox.background` / `agentsChatInput.background` 绑定至 `control.inputBg`（暗色略凹于浮层，浅色净亮于浮层），消除浅色输入框发暗凹陷。
+  [`src/vscode/workbenchColors.mjs`](../src/vscode/workbenchColors.mjs) 直接编译该 Schema，并输出 `"$schema": "vscode://schemas/color-theme"`。
 - **双层语法高亮**：[`src/vscode/syntaxHighlighting.mjs`](../src/vscode/syntaxHighlighting.mjs) 消费 `tokens.syntax.styles`，覆盖全部 **23 种 LSP 官方标准 Token Types**、**官方 Token Modifiers**（`declaration`, `definition`, `readonly`, `abstract`, `async`, `documentation`, `defaultLibrary`, `deprecated`）以及 **10 大 TextMate 根作用域**。
 
 ### 6.2 Zed Editor
@@ -187,5 +191,5 @@ npm run check
 3. **跨端一致性断言（Cross-Platform Parity）**：以 VS Code 为基准，逐项断言 Zed、Obsidian 与 `dist/palette.json` 的背景、光标、选区、行号、搜索高亮、缩进线、滚动条、ANSI 16 色与核心语法色/字形完全一致。
 4. **全量零 Catppuccin 泄漏扫描**：覆盖 VS Code、Zed、Obsidian 及全部 `dist/*` 产物。
 5. **Zed 43 项官方 Captures 覆盖断言**。
-6. **VS Code 2026 Schema 全量完整性与 122 组 APCA 对比度审计**：校验 392 个槽位零漂移、`onBg` 配对全部通过 APCA 门槛、控件/滚动条交互态透明度严格单调递增及四层背景互异。
+6. **VS Code 2026 Schema 全量完整性、APCA 与低疲劳架构红线审计**：校验 395 个槽位零漂移、122 组 APCA 对比度、控件/滚动条交互态透明度单调性、明暗不对称 `control.inputBg` OKLCH 亮度约束、无蓝框焦点红线及冷灰回退隔离。
 7. **语法 APCA、绿色盲 $\Delta E_{\text{OK}}$ 与终端 ANSI 16 色差数学验算**。

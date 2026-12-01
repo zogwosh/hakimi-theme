@@ -4,17 +4,19 @@
  * Derived directly from the full inheritance union of microsoft/vscode
  * official `2026-light.json` and `2026-dark.json`
  * (`2026-* -> *_modern -> *_plus -> *_vs`, 360 official slots),
- * plus 32 Hakimi deuteranopia-safe ANSI & 4-zone accessibility extensions
- * (392 total slots, including 78 explicitly taken-over status/a11y slots).
+ * plus 35 Hakimi extensions (ANSI 16-color, 4-zone/diagnostics, and
+ * warm-surface fallback isolation = 395 total slots, 78 status/a11y slots).
  *
  * Every slot binds strictly to a GitHub Primer Primitives semantic token path
- * from `src/tokens/` (zero hardcoded colors) and follows official 2026 UI role
- * assignments:
- * - Neutral `fgColor.muted` workbench icons (`icon.foreground`)
- * - Solid emphasis QuickInput focus (`bgColor.accentEmphasis` + `fgColor.onEmphasis`)
- * - Explicit `modernActivityBar*` slots per official `*_modern` inheritance
- * - Official connected tab borders (`tab.border` & `editorGroupHeader.tabsBorder`
- *   using `borderColor.default`, bridged seamlessly by `tab.activeBorder: bgColor.default`)
+ * from `src/tokens/` (zero hardcoded colors), balancing official 2026
+ * structural coverage with Hakimi's low-fatigue warm/deuteranopia principles:
+ * - Official 2026 neutral icons (`icon.foreground: fgColor.muted`) and
+ *   connected tab border bridging (`tab.border` + `tab.activeBorder`)
+ * - Mode-asymmetric `control.inputBg` (recessed in dark, crisp in light)
+ * - Scarcity of emphasis fills (buttons/badges only; lists & QuickInput use
+ *   unified soft `control.bgActive` with preserved `fgColor.accent` highlights)
+ * - Zero blue focus-ring clutter on lists/menus/suggest (`borderColor.transparent`)
+ *   and calm `control.focusBorder` on text inputs
  */
 
 /**
@@ -64,8 +66,9 @@ export const VSCODE_WORKBENCH_SCHEMA_SECTIONS = [
         onBg: 'bgColor.default',
       },
       focusBorder: {
-        token: 'borderColor.accentEmphasis',
-        purpose: 'Keyboard focus outline border for controls',
+        token: 'control.focusBorder',
+        purpose:
+          'Keyboard focus border for text inputs (calm Hakimi emphasis border)',
       },
       'icon.foreground': {
         token: 'fgColor.muted',
@@ -210,27 +213,28 @@ export const VSCODE_WORKBENCH_SCHEMA_SECTIONS = [
         minLc: 60,
       },
       'menu.selectionBorder': {
-        token: 'borderColor.accentEmphasis',
-        purpose: 'Selected menu item border',
+        token: 'borderColor.transparent',
+        purpose:
+          'Selected menu item border (transparent to avoid blue focus boxes)',
       },
       'commandCenter.background': {
         token: 'bgColor.translucent',
         purpose: 'Title bar Command Center input background',
       },
       'commandCenter.activeBackground': {
-        token: 'bgColor.default',
+        token: 'control.inputBg',
         purpose: 'Command Center hover/active background',
       },
       'commandCenter.foreground': {
         token: 'fgColor.default',
         purpose: 'Command Center default foreground',
-        onBg: 'bgColor.default',
+        onBg: 'control.inputBg',
         minLc: 60,
       },
       'commandCenter.activeForeground': {
         token: 'fgColor.default',
         purpose: 'Command Center active foreground',
-        onBg: 'bgColor.default',
+        onBg: 'control.inputBg',
         minLc: 60,
       },
       'commandCenter.border': {
@@ -290,8 +294,9 @@ export const VSCODE_WORKBENCH_SCHEMA_SECTIONS = [
         purpose: 'Active activity bar item indicator stroke',
       },
       'activityBar.activeFocusBorder': {
-        token: 'borderColor.accentEmphasis',
-        purpose: 'Focused activity bar item border',
+        token: 'borderColor.transparent',
+        purpose:
+          'Focused activity bar item border (transparent to avoid box clutter)',
       },
       'activityBarTop.activeBorder': {
         token: 'borderColor.accentEmphasis',
@@ -489,8 +494,9 @@ export const VSCODE_WORKBENCH_SCHEMA_SECTIONS = [
         purpose: 'Status bar top divider border',
       },
       'statusBar.focusBorder': {
-        token: 'borderColor.accentEmphasis',
-        purpose: 'Status bar keyboard focus border',
+        token: 'borderColor.transparent',
+        purpose:
+          'Status bar keyboard focus border (transparent to avoid blue box)',
       },
       'statusBar.noFolderBackground': {
         token: 'bgColor.inset',
@@ -533,28 +539,29 @@ export const VSCODE_WORKBENCH_SCHEMA_SECTIONS = [
         purpose: 'Compact status bar compound item hover background',
       },
       'statusBarItem.focusBorder': {
-        token: 'borderColor.accentEmphasis',
-        purpose: 'Status bar item keyboard focus border',
+        token: 'borderColor.transparent',
+        purpose:
+          'Status bar item keyboard focus border (transparent to avoid blue box)',
       },
       'statusBarItem.prominentBackground': {
-        token: 'bgColor.accentEmphasis',
-        purpose: 'Prominent status bar item fill (official 2026 emphasis role)',
+        token: 'control.bgActive',
+        purpose: 'Prominent status bar item calm interactive background',
       },
       'statusBarItem.prominentForeground': {
-        token: 'fgColor.onEmphasis',
+        token: 'fgColor.default',
         purpose: 'Prominent status bar item foreground',
-        onBg: 'bgColor.accentEmphasis',
-        minLc: 55,
+        onBg: 'bgColor.inset',
+        minLc: 60,
       },
       'statusBarItem.prominentHoverBackground': {
-        token: 'control.accentBgHover',
-        purpose: 'Prominent status bar item hover fill',
+        token: 'control.bgHover',
+        purpose: 'Prominent status bar item hover background',
       },
       'statusBarItem.prominentHoverForeground': {
-        token: 'fgColor.onEmphasis',
+        token: 'fgColor.default',
         purpose: 'Prominent status bar item hover foreground',
-        onBg: 'bgColor.accentEmphasis',
-        minLc: 55,
+        onBg: 'bgColor.inset',
+        minLc: 60,
       },
       'statusBarItem.remoteBackground': {
         token: 'bgColor.accentEmphasis',
@@ -1076,12 +1083,14 @@ export const VSCODE_WORKBENCH_SCHEMA_SECTIONS = [
         minLc: 60,
       },
       'list.focusOutline': {
-        token: 'borderColor.accentEmphasis',
-        purpose: 'Keyboard-focused list/tree row outline',
+        token: 'borderColor.transparent',
+        purpose:
+          'Keyboard-focused list/tree row outline (transparent to avoid blue box)',
       },
       'list.focusAndSelectionOutline': {
-        token: 'borderColor.accentEmphasis',
-        purpose: 'Focused and selected list/tree row outline',
+        token: 'borderColor.transparent',
+        purpose:
+          'Focused and selected list/tree row outline (transparent to avoid blue box)',
       },
       'list.highlightForeground': {
         token: 'fgColor.accent',
@@ -1164,8 +1173,9 @@ export const VSCODE_WORKBENCH_SCHEMA_SECTIONS = [
         minLc: 60,
       },
       'editorSuggestWidget.focusOutline': {
-        token: 'borderColor.accentEmphasis',
-        purpose: 'Selected completion item focus outline',
+        token: 'borderColor.transparent',
+        purpose:
+          'Selected completion item focus outline (transparent to avoid blue box)',
       },
       'editorHoverWidget.background': {
         token: 'bgColor.elevated',
@@ -1190,29 +1200,27 @@ export const VSCODE_WORKBENCH_SCHEMA_SECTIONS = [
         purpose: 'Command Palette title bar background',
       },
       'quickInputList.focusBackground': {
-        token: 'bgColor.accentEmphasis',
+        token: 'control.bgActive',
         purpose:
-          'Command Palette focused item background (official 2026 emphasis fill)',
+          'Command Palette focused item background (unified calm list selection)',
       },
       'quickInputList.focusForeground': {
-        token: 'fgColor.onEmphasis',
-        purpose:
-          'Command Palette focused item foreground (on solid emphasis fill)',
-        onBg: 'bgColor.accentEmphasis',
-        minLc: 55,
+        token: 'fgColor.default',
+        purpose: 'Command Palette focused item foreground',
+        onBg: 'bgColor.elevated',
+        minLc: 60,
       },
       'quickInputList.focusIconForeground': {
-        token: 'fgColor.onEmphasis',
+        token: 'fgColor.default',
         purpose: 'Command Palette focused item icon foreground',
-        onBg: 'bgColor.accentEmphasis',
-        minLc: 55,
+        onBg: 'bgColor.elevated',
+        minLc: 60,
       },
       'quickInputList.focusHighlightForeground': {
-        token: 'fgColor.onEmphasis',
+        token: 'fgColor.accent',
         purpose:
-          'Command Palette focused item matched text highlight (on emphasis fill)',
-        onBg: 'bgColor.accentEmphasis',
-        minLc: 55,
+          'Command Palette focused item matched keyword highlight (accent on calm fill)',
+        onBg: 'bgColor.elevated',
       },
       'pickerGroup.border': {
         token: 'borderColor.default',
@@ -1342,13 +1350,13 @@ export const VSCODE_WORKBENCH_SCHEMA_SECTIONS = [
         purpose: 'Marketplace prominent install button hover fill',
       },
       'checkbox.background': {
-        token: 'bgColor.default',
-        purpose: 'Checkbox background',
+        token: 'control.inputBg',
+        purpose: 'Checkbox background (mode-asymmetric input surface)',
       },
       'checkbox.foreground': {
         token: 'fgColor.accent',
         purpose: 'Checkbox checkmark foreground',
-        onBg: 'bgColor.default',
+        onBg: 'control.inputBg',
       },
       'checkbox.border': {
         token: 'borderColor.emphasis',
@@ -1373,13 +1381,14 @@ export const VSCODE_WORKBENCH_SCHEMA_SECTIONS = [
         purpose: 'Dropdown popup list background',
       },
       'input.background': {
-        token: 'bgColor.default',
-        purpose: 'Text input background',
+        token: 'control.inputBg',
+        purpose:
+          'Text input background (mode-asymmetric: recessed in dark, crisp in light)',
       },
       'input.foreground': {
         token: 'fgColor.default',
         purpose: 'Text input foreground',
-        onBg: 'bgColor.default',
+        onBg: 'control.inputBg',
         minLc: 60,
       },
       'input.border': {
@@ -1389,7 +1398,7 @@ export const VSCODE_WORKBENCH_SCHEMA_SECTIONS = [
       'input.placeholderForeground': {
         token: 'fgColor.subtle',
         purpose: 'Text input placeholder foreground',
-        onBg: 'bgColor.default',
+        onBg: 'control.inputBg',
         minLc: 20,
       },
       'inputOption.activeBackground': {
@@ -1403,7 +1412,7 @@ export const VSCODE_WORKBENCH_SCHEMA_SECTIONS = [
       'inputOption.activeForeground': {
         token: 'fgColor.default',
         purpose: 'Active input toggle foreground',
-        onBg: 'bgColor.default',
+        onBg: 'control.inputBg',
         minLc: 60,
       },
       'inputValidation.infoBackground': {
@@ -1741,13 +1750,13 @@ export const VSCODE_WORKBENCH_SCHEMA_SECTIONS = [
         purpose: 'Agents session panel border',
       },
       'agentsChatInput.background': {
-        token: 'bgColor.default',
-        purpose: 'Agents chat input background',
+        token: 'control.inputBg',
+        purpose: 'Agents chat input background (mode-asymmetric input surface)',
       },
       'agentsChatInput.foreground': {
         token: 'fgColor.default',
         purpose: 'Agents chat input foreground',
-        onBg: 'bgColor.default',
+        onBg: 'control.inputBg',
         minLc: 60,
       },
       'agentsChatInput.border': {
@@ -1755,13 +1764,13 @@ export const VSCODE_WORKBENCH_SCHEMA_SECTIONS = [
         purpose: 'Agents chat input border',
       },
       'agentsChatInput.focusBorder': {
-        token: 'borderColor.accentEmphasis',
-        purpose: 'Agents chat input focused border',
+        token: 'control.focusBorder',
+        purpose: 'Agents chat input focused border (calm Hakimi focus border)',
       },
       'agentsChatInput.placeholderForeground': {
         token: 'fgColor.subtle',
         purpose: 'Agents chat input placeholder foreground',
-        onBg: 'bgColor.default',
+        onBg: 'control.inputBg',
         minLc: 20,
       },
       'agentsNewSessionButton.background': {
@@ -2028,10 +2037,31 @@ export const VSCODE_WORKBENCH_SCHEMA_SECTIONS = [
       },
     },
   },
+  {
+    id: 'hakimi-warm-fallback-isolation',
+    title:
+      'Extension C. Warm-Surface Fallback Isolation (Anti Cool-Gray Bleed)',
+    source: 'hakimi-extension',
+    entries: {
+      'keybindingLabel.background': {
+        token: 'control.bgActive',
+        purpose:
+          'Keyboard shortcut badge pill fill (isolates from default cool-gray fallback)',
+      },
+      'keybindingLabel.border': {
+        token: 'borderColor.default',
+        purpose: 'Keyboard shortcut badge outer border',
+      },
+      'keybindingLabel.bottomBorder': {
+        token: 'borderColor.emphasis',
+        purpose: 'Keyboard shortcut badge bottom keycap lip',
+      },
+    },
+  },
 ];
 
 /**
- * Flattened, frozen lookup table of all 392 workbench color slots.
+ * Flattened, frozen lookup table of all 395 workbench color slots.
  * Guarantees uniqueness across sections at module load time.
  */
 export const VSCODE_WORKBENCH_SCHEMA = Object.freeze(
