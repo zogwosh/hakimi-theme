@@ -57,6 +57,7 @@
     "release:vscode:minor": "node scripts/release-vscode.mjs minor",
     "release:vscode:major": "node scripts/release-vscode.mjs major",
     "sync:vscode-registry": "node scripts/sync-vscode-registry.mjs",
+    "sync:zed-registry": "node scripts/sync-zed-registry.mjs",
     "install:zed": "node scripts/install-zed.mjs",
     "install:obsidian": "node scripts/install-obsidian.mjs",
     "package:npm": "npm run check && npm pack --ignore-scripts --pack-destination artifacts",

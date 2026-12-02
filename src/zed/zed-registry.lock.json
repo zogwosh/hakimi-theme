@@ -1,0 +1,2026 @@
+{
+  "$comment": "Auto-generated from zed-industries/zed Rust theme source via `npm run sync:zed-registry`. Do not edit manually.",
+  "upstream": {
+    "repo": "zed-industries/zed",
+    "commitSha": "383727c80abb64256aa8f933446b1f1c2018b75d",
+    "commitDate": "2026-12-02T02:28:32Z",
+    "filesScanned": 6,
+    "totalColors": 189,
+    "rootColors": 154,
+    "derivedColors": 32,
+    "deprecatedColors": 3,
+    "redGreenDefaults": 33
+  },
+  "colors": {
+    "background": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "background",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#111110ff",
+        "light": "#fdfdfcff"
+      }
+    },
+    "border": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "border",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#3b3a37ff",
+        "light": "#dad9d6ff"
+      }
+    },
+    "border.disabled": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "border_disabled",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#222221ff",
+        "light": "#f1f0efff"
+      }
+    },
+    "border.focused": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "border_focused",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#004074ff",
+        "light": "#c2e5ffff"
+      }
+    },
+    "border.selected": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "border_selected",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#004074ff",
+        "light": "#c2e5ffff"
+      }
+    },
+    "border.transparent": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "border_transparent",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#00000000",
+        "light": "#00000000"
+      }
+    },
+    "border.variant": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "border_variant",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#31312eff",
+        "light": "#e2e1deff"
+      }
+    },
+    "conflict": {
+      "kind": "root",
+      "category": "status",
+      "rustField": "conflict",
+      "source": "crates/theme/src/styles/status.rs",
+      "defaultHexes": {
+        "dark": "#e5484dff",
+        "light": "#e5484dff"
+      },
+      "hasRedGreenDefault": true
+    },
+    "conflict.background": {
+      "kind": "derived",
+      "category": "status",
+      "rustField": "conflict_background",
+      "source": "crates/theme/src/styles/status.rs",
+      "parents": ["conflict"],
+      "fallbackRule": "opacity(0.25)",
+      "fallbackStage": "apply_status_color_defaults",
+      "defaultHexes": {
+        "dark": "#e5484dff",
+        "light": "#e5484dff"
+      },
+      "hasRedGreenDefault": true
+    },
+    "conflict.border": {
+      "kind": "root",
+      "category": "status",
+      "rustField": "conflict_border",
+      "source": "crates/theme/src/styles/status.rs",
+      "defaultHexes": {
+        "dark": "#e5484dff",
+        "light": "#e5484dff"
+      },
+      "hasRedGreenDefault": true
+    },
+    "created": {
+      "kind": "root",
+      "category": "status",
+      "rustField": "created",
+      "source": "crates/theme/src/styles/status.rs",
+      "defaultHexes": {
+        "dark": "#46a758ff",
+        "light": "#46a758ff"
+      },
+      "hasRedGreenDefault": true
+    },
+    "created.background": {
+      "kind": "derived",
+      "category": "status",
+      "rustField": "created_background",
+      "source": "crates/theme/src/styles/status.rs",
+      "parents": ["created"],
+      "fallbackRule": "opacity(0.25)",
+      "fallbackStage": "apply_status_color_defaults",
+      "defaultHexes": {
+        "dark": "#46a75840",
+        "light": "#46a758ff"
+      },
+      "hasRedGreenDefault": true
+    },
+    "created.border": {
+      "kind": "root",
+      "category": "status",
+      "rustField": "created_border",
+      "source": "crates/theme/src/styles/status.rs",
+      "defaultHexes": {
+        "dark": "#46a758ff",
+        "light": "#46a758ff"
+      },
+      "hasRedGreenDefault": true
+    },
+    "debugger.accent": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "debugger_accent",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#dc3e42ff",
+        "light": "#dc3e42ff"
+      },
+      "hasRedGreenDefault": true
+    },
+    "deleted": {
+      "kind": "root",
+      "category": "status",
+      "rustField": "deleted",
+      "source": "crates/theme/src/styles/status.rs",
+      "defaultHexes": {
+        "dark": "#e5484dff",
+        "light": "#e5484dff"
+      },
+      "hasRedGreenDefault": true
+    },
+    "deleted.background": {
+      "kind": "derived",
+      "category": "status",
+      "rustField": "deleted_background",
+      "source": "crates/theme/src/styles/status.rs",
+      "parents": ["deleted"],
+      "fallbackRule": "opacity(0.25)",
+      "fallbackStage": "apply_status_color_defaults",
+      "defaultHexes": {
+        "dark": "#e5484d40",
+        "light": "#e5484dff"
+      },
+      "hasRedGreenDefault": true
+    },
+    "deleted.border": {
+      "kind": "root",
+      "category": "status",
+      "rustField": "deleted_border",
+      "source": "crates/theme/src/styles/status.rs",
+      "defaultHexes": {
+        "dark": "#e5484dff",
+        "light": "#e5484dff"
+      },
+      "hasRedGreenDefault": true
+    },
+    "deprecated_scrollbar_thumb_background": {
+      "kind": "deprecated",
+      "category": "theme",
+      "rustField": "deprecated_scrollbar_thumb_background",
+      "source": "crates/theme/src/default_colors.rs",
+      "deprecated": true
+    },
+    "drop_target.background": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "drop_target_background",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#1166fb18",
+        "light": "#008cff0b"
+      }
+    },
+    "drop_target.border": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "drop_target_border",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#eeeeecff",
+        "light": "#21201cff"
+      }
+    },
+    "editor.active_line_number": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "editor_active_line_number",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#fffcf4b0",
+        "light": "#63635eff"
+      }
+    },
+    "editor.active_line.background": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "editor_active_line_background",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#f6f6f513",
+        "light": "#20100010"
+      }
+    },
+    "editor.active_wrap_guide": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "editor_active_wrap_guide",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#fefef31b",
+        "light": "#1915014a"
+      }
+    },
+    "editor.background": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "editor_background",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#111110ff",
+        "light": "#fdfdfcff"
+      }
+    },
+    "editor.code_lens.foreground": {
+      "kind": "derived",
+      "category": "theme",
+      "rustField": "editor_code_lens_foreground",
+      "source": "crates/theme/src/default_colors.rs",
+      "parents": ["text.muted"],
+      "fallbackRule": "runtime_unwrap_or",
+      "fallbackStage": "runtime",
+      "defaultHexes": {
+        "dark": null,
+        "light": null
+      }
+    },
+    "editor.debugger_active_line.background": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "editor_debugger_active_line_background",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#ffaa001e",
+        "light": "#ffaa001e"
+      }
+    },
+    "editor.diff_hunk.added.background": {
+      "kind": "derived",
+      "category": "theme",
+      "rustField": "editor_diff_hunk_added_background",
+      "source": "crates/theme/src/default_colors.rs",
+      "parents": ["version_control.added"],
+      "fallbackRule": "opacity(0.16_light / 0.12_dark)",
+      "fallbackStage": "theme_colors_refinement",
+      "defaultHexes": {
+        "dark": "#2e9e481f",
+        "light": "#2e9e4829"
+      },
+      "hasRedGreenDefault": true
+    },
+    "editor.diff_hunk.added.hollow_background": {
+      "kind": "derived",
+      "category": "theme",
+      "rustField": "editor_diff_hunk_added_hollow_background",
+      "source": "crates/theme/src/default_colors.rs",
+      "parents": ["version_control.added"],
+      "fallbackRule": "opacity(0.08_light / 0.06_dark)",
+      "fallbackStage": "theme_colors_refinement",
+      "defaultHexes": {
+        "dark": "#2e9e480f",
+        "light": "#2e9e4814"
+      }
+    },
+    "editor.diff_hunk.added.hollow_border": {
+      "kind": "derived",
+      "category": "theme",
+      "rustField": "editor_diff_hunk_added_hollow_border",
+      "source": "crates/theme/src/default_colors.rs",
+      "parents": ["version_control.added"],
+      "fallbackRule": "opacity(0.48_light / 0.36_dark)",
+      "fallbackStage": "theme_colors_refinement",
+      "defaultHexes": {
+        "dark": "#2e9e485c",
+        "light": "#2e9e487a"
+      },
+      "hasRedGreenDefault": true
+    },
+    "editor.diff_hunk.deleted.background": {
+      "kind": "derived",
+      "category": "theme",
+      "rustField": "editor_diff_hunk_deleted_background",
+      "source": "crates/theme/src/default_colors.rs",
+      "parents": ["version_control.deleted"],
+      "fallbackRule": "opacity(0.16_light / 0.12_dark)",
+      "fallbackStage": "theme_colors_refinement",
+      "defaultHexes": {
+        "dark": "#78081a1f",
+        "light": "#78081a29"
+      },
+      "hasRedGreenDefault": true
+    },
+    "editor.diff_hunk.deleted.hollow_background": {
+      "kind": "derived",
+      "category": "theme",
+      "rustField": "editor_diff_hunk_deleted_hollow_background",
+      "source": "crates/theme/src/default_colors.rs",
+      "parents": ["version_control.deleted"],
+      "fallbackRule": "opacity(0.08_light / 0.06_dark)",
+      "fallbackStage": "theme_colors_refinement",
+      "defaultHexes": {
+        "dark": "#78081a0f",
+        "light": "#78081a14"
+      }
+    },
+    "editor.diff_hunk.deleted.hollow_border": {
+      "kind": "derived",
+      "category": "theme",
+      "rustField": "editor_diff_hunk_deleted_hollow_border",
+      "source": "crates/theme/src/default_colors.rs",
+      "parents": ["version_control.deleted"],
+      "fallbackRule": "opacity(0.48_light / 0.36_dark)",
+      "fallbackStage": "theme_colors_refinement",
+      "defaultHexes": {
+        "dark": "#78081a5c",
+        "light": "#78081a7a"
+      },
+      "hasRedGreenDefault": true
+    },
+    "editor.document_highlight.bracket_background": {
+      "kind": "derived",
+      "category": "theme",
+      "rustField": "editor_document_highlight_bracket_background",
+      "source": "crates/theme/src/default_colors.rs",
+      "parents": ["editor.document_highlight.read_background"],
+      "fallbackRule": "direct",
+      "fallbackStage": "theme_colors_refinement",
+      "defaultHexes": {
+        "dark": "#44ffaa4b",
+        "light": "#019c393b"
+      },
+      "hasRedGreenDefault": true
+    },
+    "editor.document_highlight.read_background": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "editor_document_highlight_read_background",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#fefef31b",
+        "light": "#20100010"
+      }
+    },
+    "editor.document_highlight.write_background": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "editor_document_highlight_write_background",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#fefef31b",
+        "light": "#1f150019"
+      }
+    },
+    "editor.foreground": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "editor_foreground",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#eeeeecff",
+        "light": "#21201cff"
+      }
+    },
+    "editor.gutter.background": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "editor_gutter_background",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#111110ff",
+        "light": "#fdfdfcff"
+      }
+    },
+    "editor.highlighted_line.background": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "editor_highlighted_line_background",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#fdb70028",
+        "light": "#20100010"
+      }
+    },
+    "editor.hover_line_number": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "editor_hover_line_number",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#fffffded",
+        "light": "#21201cff"
+      }
+    },
+    "editor.indent_guide": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "editor_indent_guide",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#fefef31b",
+        "light": "#1f180021"
+      }
+    },
+    "editor.indent_guide_active": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "editor_indent_guide_active",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#fffaed2d",
+        "light": "#19130029"
+      }
+    },
+    "editor.invisible": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "editor_invisible",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#fefef31b",
+        "light": "#82827cff"
+      }
+    },
+    "editor.line_number": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "editor_line_number",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#fffdee73",
+        "light": "#82827cff"
+      }
+    },
+    "editor.subheader.background": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "editor_subheader_background",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#222221ff",
+        "light": "#f9f9f8ff"
+      }
+    },
+    "editor.wrap_guide": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "editor_wrap_guide",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#fefef31b",
+        "light": "#19140035"
+      }
+    },
+    "element.active": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "element_active",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#fbfbeb23",
+        "light": "#1f180021"
+      }
+    },
+    "element.background": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "element_background",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#222221ff",
+        "light": "#f1f0efff"
+      }
+    },
+    "element.disabled": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "element_disabled",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#f6f6f513",
+        "light": "#20100010"
+      }
+    },
+    "element.hover": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "element_hover",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#fefef31b",
+        "light": "#1f150019"
+      }
+    },
+    "element.selected": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "element_selected",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#fbfbeb23",
+        "light": "#1f180021"
+      }
+    },
+    "element.selection_background": {
+      "kind": "derived",
+      "category": "theme",
+      "rustField": "element_selection_background",
+      "source": "crates/theme/src/default_colors.rs",
+      "parents": ["players[0].selection"],
+      "fallbackRule": "alpha_if_opaque(0.25)",
+      "fallbackStage": "apply_theme_color_defaults",
+      "defaultHexes": {
+        "dark": "#0d284740",
+        "light": "#e6f4fe40"
+      }
+    },
+    "elevated_surface.background": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "elevated_surface_background",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#191918ff",
+        "light": "#f9f9f8ff"
+      }
+    },
+    "error": {
+      "kind": "root",
+      "category": "status",
+      "rustField": "error",
+      "source": "crates/theme/src/styles/status.rs",
+      "defaultHexes": {
+        "dark": "#e5484dff",
+        "light": "#e5484dff"
+      },
+      "hasRedGreenDefault": true
+    },
+    "error.background": {
+      "kind": "derived",
+      "category": "status",
+      "rustField": "error_background",
+      "source": "crates/theme/src/styles/status.rs",
+      "parents": ["error"],
+      "fallbackRule": "opacity(0.25)",
+      "fallbackStage": "apply_status_color_defaults",
+      "defaultHexes": {
+        "dark": "#e5484dff",
+        "light": "#e5484dff"
+      },
+      "hasRedGreenDefault": true
+    },
+    "error.border": {
+      "kind": "root",
+      "category": "status",
+      "rustField": "error_border",
+      "source": "crates/theme/src/styles/status.rs",
+      "defaultHexes": {
+        "dark": "#e5484dff",
+        "light": "#e5484dff"
+      },
+      "hasRedGreenDefault": true
+    },
+    "ghost_element.active": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "ghost_element_active",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#fbfbeb23",
+        "light": "#1f150019"
+      }
+    },
+    "ghost_element.background": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "ghost_element_background",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#00000000",
+        "light": "#00000000"
+      }
+    },
+    "ghost_element.disabled": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "ghost_element_disabled",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#f6f6f513",
+        "light": "#20100010"
+      }
+    },
+    "ghost_element.hover": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "ghost_element_hover",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#fefef31b",
+        "light": "#20100010"
+      }
+    },
+    "ghost_element.selected": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "ghost_element_selected",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#fbfbeb23",
+        "light": "#1f180021"
+      }
+    },
+    "hidden": {
+      "kind": "root",
+      "category": "status",
+      "rustField": "hidden",
+      "source": "crates/theme/src/styles/status.rs",
+      "defaultHexes": {
+        "dark": "#6f6d66ff",
+        "light": "#8d8d86ff"
+      }
+    },
+    "hidden.background": {
+      "kind": "derived",
+      "category": "status",
+      "rustField": "hidden_background",
+      "source": "crates/theme/src/styles/status.rs",
+      "parents": ["hidden"],
+      "fallbackRule": "opacity(0.25)",
+      "fallbackStage": "apply_status_color_defaults",
+      "defaultHexes": {
+        "dark": "#6f6d66ff",
+        "light": "#8d8d86ff"
+      }
+    },
+    "hidden.border": {
+      "kind": "root",
+      "category": "status",
+      "rustField": "hidden_border",
+      "source": "crates/theme/src/styles/status.rs",
+      "defaultHexes": {
+        "dark": "#6f6d66ff",
+        "light": "#8d8d86ff"
+      }
+    },
+    "hint": {
+      "kind": "root",
+      "category": "status",
+      "rustField": "hint",
+      "source": "crates/theme/src/styles/status.rs",
+      "defaultHexes": {
+        "dark": "#0090ffff",
+        "light": "#0090ffff"
+      }
+    },
+    "hint.background": {
+      "kind": "root",
+      "category": "status",
+      "rustField": "hint_background",
+      "source": "crates/theme/src/styles/status.rs",
+      "defaultHexes": {
+        "dark": "#0090ffff",
+        "light": "#0090ffff"
+      }
+    },
+    "hint.border": {
+      "kind": "root",
+      "category": "status",
+      "rustField": "hint_border",
+      "source": "crates/theme/src/styles/status.rs",
+      "defaultHexes": {
+        "dark": "#0090ffff",
+        "light": "#0090ffff"
+      }
+    },
+    "icon": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "icon",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#b5b3adff",
+        "light": "#63635eff"
+      }
+    },
+    "icon.accent": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "icon_accent",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#70b8ffff",
+        "light": "#0d74ceff"
+      }
+    },
+    "icon.disabled": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "icon_disabled",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#6f6d66ff",
+        "light": "#8d8d86ff"
+      }
+    },
+    "icon.muted": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "icon_muted",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#7c7b74ff",
+        "light": "#82827cff"
+      }
+    },
+    "icon.placeholder": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "icon_placeholder",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#7c7b74ff",
+        "light": "#82827cff"
+      }
+    },
+    "ignored": {
+      "kind": "root",
+      "category": "status",
+      "rustField": "ignored",
+      "source": "crates/theme/src/styles/status.rs",
+      "defaultHexes": {
+        "dark": "#6f6d66ff",
+        "light": "#8d8d86ff"
+      }
+    },
+    "ignored.background": {
+      "kind": "root",
+      "category": "status",
+      "rustField": "ignored_background",
+      "source": "crates/theme/src/styles/status.rs",
+      "defaultHexes": {
+        "dark": "#6f6d66ff",
+        "light": "#8d8d86ff"
+      }
+    },
+    "ignored.border": {
+      "kind": "root",
+      "category": "status",
+      "rustField": "ignored_border",
+      "source": "crates/theme/src/styles/status.rs",
+      "defaultHexes": {
+        "dark": "#6f6d66ff",
+        "light": "#8d8d86ff"
+      }
+    },
+    "info": {
+      "kind": "root",
+      "category": "status",
+      "rustField": "info",
+      "source": "crates/theme/src/styles/status.rs",
+      "defaultHexes": {
+        "dark": "#0090ffff",
+        "light": "#0090ffff"
+      }
+    },
+    "info.background": {
+      "kind": "root",
+      "category": "status",
+      "rustField": "info_background",
+      "source": "crates/theme/src/styles/status.rs",
+      "defaultHexes": {
+        "dark": "#0090ffff",
+        "light": "#0090ffff"
+      }
+    },
+    "info.border": {
+      "kind": "root",
+      "category": "status",
+      "rustField": "info_border",
+      "source": "crates/theme/src/styles/status.rs",
+      "defaultHexes": {
+        "dark": "#0090ffff",
+        "light": "#0090ffff"
+      }
+    },
+    "link_text.hover": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "link_text_hover",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#ff801fff",
+        "light": "#ef5f00ff"
+      }
+    },
+    "minimap.thumb.active_background": {
+      "kind": "derived",
+      "category": "theme",
+      "rustField": "minimap_thumb_active_background",
+      "source": "crates/theme/src/default_colors.rs",
+      "parents": ["scrollbar.thumb.active_background"],
+      "fallbackRule": "ensure_non_opaque(max_0.7)",
+      "fallbackStage": "theme_colors_refinement",
+      "defaultHexes": {
+        "dark": "#fbfbebb3",
+        "light": "#1f1800b3"
+      }
+    },
+    "minimap.thumb.background": {
+      "kind": "derived",
+      "category": "theme",
+      "rustField": "minimap_thumb_background",
+      "source": "crates/theme/src/default_colors.rs",
+      "parents": ["scrollbar.thumb.background"],
+      "fallbackRule": "ensure_non_opaque(max_0.7)",
+      "fallbackStage": "theme_colors_refinement",
+      "defaultHexes": {
+        "dark": "#f6f6f5b3",
+        "light": "#201000b3"
+      }
+    },
+    "minimap.thumb.border": {
+      "kind": "derived",
+      "category": "theme",
+      "rustField": "minimap_thumb_border",
+      "source": "crates/theme/src/default_colors.rs",
+      "parents": ["scrollbar.thumb.border"],
+      "fallbackRule": "direct",
+      "fallbackStage": "theme_colors_refinement",
+      "defaultHexes": {
+        "dark": "#00000000",
+        "light": "#00000000"
+      }
+    },
+    "minimap.thumb.hover_background": {
+      "kind": "derived",
+      "category": "theme",
+      "rustField": "minimap_thumb_hover_background",
+      "source": "crates/theme/src/default_colors.rs",
+      "parents": ["scrollbar.thumb.hover_background"],
+      "fallbackRule": "ensure_non_opaque(max_0.7)",
+      "fallbackStage": "theme_colors_refinement",
+      "defaultHexes": {
+        "dark": "#fefef3b3",
+        "light": "#1f1500b3"
+      }
+    },
+    "modified": {
+      "kind": "root",
+      "category": "status",
+      "rustField": "modified",
+      "source": "crates/theme/src/styles/status.rs",
+      "defaultHexes": {
+        "dark": "#ffe629ff",
+        "light": "#ffe629ff"
+      }
+    },
+    "modified.background": {
+      "kind": "derived",
+      "category": "status",
+      "rustField": "modified_background",
+      "source": "crates/theme/src/styles/status.rs",
+      "parents": ["modified"],
+      "fallbackRule": "opacity(0.25)",
+      "fallbackStage": "apply_status_color_defaults",
+      "defaultHexes": {
+        "dark": "#ffe62940",
+        "light": "#ffe629ff"
+      }
+    },
+    "modified.border": {
+      "kind": "root",
+      "category": "status",
+      "rustField": "modified_border",
+      "source": "crates/theme/src/styles/status.rs",
+      "defaultHexes": {
+        "dark": "#ffe629ff",
+        "light": "#ffe629ff"
+      }
+    },
+    "pane_group.border": {
+      "kind": "derived",
+      "category": "theme",
+      "rustField": "pane_group_border",
+      "source": "crates/theme/src/default_colors.rs",
+      "parents": ["border"],
+      "fallbackRule": "direct",
+      "fallbackStage": "theme_colors_refinement",
+      "defaultHexes": {
+        "dark": "#3b3a37ff",
+        "light": "#dad9d6ff"
+      }
+    },
+    "pane.focused_border": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "pane_focused_border",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#004074ff",
+        "light": "#c2e5ffff"
+      }
+    },
+    "panel.background": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "panel_background",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#191918ff",
+        "light": "#f9f9f8ff"
+      }
+    },
+    "panel.focused_border": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "panel_focused_border",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#2870bdff",
+        "light": "#0588f0ff"
+      }
+    },
+    "panel.indent_guide": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "panel_indent_guide",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#fefef31b",
+        "light": "#1f180021"
+      }
+    },
+    "panel.indent_guide_active": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "panel_indent_guide_active",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#fffaed2d",
+        "light": "#19130029"
+      }
+    },
+    "panel.indent_guide_hover": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "panel_indent_guide_hover",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#fffaed2d",
+        "light": "#19130029"
+      }
+    },
+    "panel.overlay_background": {
+      "kind": "derived",
+      "category": "theme",
+      "rustField": "panel_overlay_background",
+      "source": "crates/theme/src/default_colors.rs",
+      "parents": ["panel.background"],
+      "fallbackRule": "ensure_opaque",
+      "fallbackStage": "theme_colors_refinement",
+      "defaultHexes": {
+        "dark": "#191918ff",
+        "light": "#f9f9f8ff"
+      }
+    },
+    "panel.overlay_hover": {
+      "kind": "derived",
+      "category": "theme",
+      "rustField": "panel_overlay_hover",
+      "source": "crates/theme/src/default_colors.rs",
+      "parents": ["panel.background", "element.hover"],
+      "fallbackRule": "ensure_opaque(blend)",
+      "fallbackStage": "theme_colors_refinement",
+      "defaultHexes": {
+        "dark": "#2a2a28ff",
+        "light": "#e9e8e6ff"
+      }
+    },
+    "predictive": {
+      "kind": "root",
+      "category": "status",
+      "rustField": "predictive",
+      "source": "crates/theme/src/styles/status.rs",
+      "defaultHexes": {
+        "dark": "#fffae965",
+        "light": "#0f0f0079"
+      }
+    },
+    "predictive.background": {
+      "kind": "root",
+      "category": "status",
+      "rustField": "predictive_background",
+      "source": "crates/theme/src/styles/status.rs",
+      "defaultHexes": {
+        "dark": "#fffae965",
+        "light": "#0f0f0079"
+      }
+    },
+    "predictive.border": {
+      "kind": "root",
+      "category": "status",
+      "rustField": "predictive_border",
+      "source": "crates/theme/src/styles/status.rs",
+      "defaultHexes": {
+        "dark": "#fffae965",
+        "light": "#0f0f0079"
+      }
+    },
+    "renamed": {
+      "kind": "root",
+      "category": "status",
+      "rustField": "renamed",
+      "source": "crates/theme/src/styles/status.rs",
+      "defaultHexes": {
+        "dark": "#0090ffff",
+        "light": "#0090ffff"
+      }
+    },
+    "renamed.background": {
+      "kind": "root",
+      "category": "status",
+      "rustField": "renamed_background",
+      "source": "crates/theme/src/styles/status.rs",
+      "defaultHexes": {
+        "dark": "#0090ffff",
+        "light": "#0090ffff"
+      }
+    },
+    "renamed.border": {
+      "kind": "root",
+      "category": "status",
+      "rustField": "renamed_border",
+      "source": "crates/theme/src/styles/status.rs",
+      "defaultHexes": {
+        "dark": "#0090ffff",
+        "light": "#0090ffff"
+      }
+    },
+    "scrollbar.thumb.active_background": {
+      "kind": "derived",
+      "category": "theme",
+      "rustField": "scrollbar_thumb_active_background",
+      "source": "crates/theme/src/default_colors.rs",
+      "parents": ["scrollbar.thumb.background"],
+      "fallbackRule": "direct",
+      "fallbackStage": "theme_colors_refinement",
+      "defaultHexes": {
+        "dark": "#fbfbeb23",
+        "light": "#1f180021"
+      }
+    },
+    "scrollbar.thumb.background": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "scrollbar_thumb_background",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#f6f6f513",
+        "light": "#20100010"
+      }
+    },
+    "scrollbar.thumb.border": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "scrollbar_thumb_border",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#00000000",
+        "light": "#00000000"
+      }
+    },
+    "scrollbar.thumb.hover_background": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "scrollbar_thumb_hover_background",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#fefef31b",
+        "light": "#1f150019"
+      }
+    },
+    "scrollbar.track.background": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "scrollbar_track_background",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#00000000",
+        "light": "#00000000"
+      }
+    },
+    "scrollbar.track.border": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "scrollbar_track_border",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#31312eff",
+        "light": "#e2e1deff"
+      }
+    },
+    "search.active_match_background": {
+      "kind": "derived",
+      "category": "theme",
+      "rustField": "search_active_match_background",
+      "source": "crates/theme/src/default_colors.rs",
+      "parents": ["search.match_background"],
+      "fallbackRule": "direct",
+      "fallbackStage": "theme_colors_refinement",
+      "defaultHexes": {
+        "dark": "#222221ff",
+        "light": "#cfcecaff"
+      }
+    },
+    "search.match_background": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "search_match_background",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#31312eff",
+        "light": "#e2e1deff"
+      }
+    },
+    "status_bar.background": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "status_bar_background",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#191918ff",
+        "light": "#f9f9f8ff"
+      }
+    },
+    "success": {
+      "kind": "root",
+      "category": "status",
+      "rustField": "success",
+      "source": "crates/theme/src/styles/status.rs",
+      "defaultHexes": {
+        "dark": "#46a758ff",
+        "light": "#46a758ff"
+      },
+      "hasRedGreenDefault": true
+    },
+    "success.background": {
+      "kind": "root",
+      "category": "status",
+      "rustField": "success_background",
+      "source": "crates/theme/src/styles/status.rs",
+      "defaultHexes": {
+        "dark": "#46a758ff",
+        "light": "#46a758ff"
+      },
+      "hasRedGreenDefault": true
+    },
+    "success.border": {
+      "kind": "root",
+      "category": "status",
+      "rustField": "success_border",
+      "source": "crates/theme/src/styles/status.rs",
+      "defaultHexes": {
+        "dark": "#46a758ff",
+        "light": "#46a758ff"
+      },
+      "hasRedGreenDefault": true
+    },
+    "surface.background": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "surface_background",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#191918ff",
+        "light": "#f9f9f8ff"
+      }
+    },
+    "tab_bar.background": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "tab_bar_background",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#191918ff",
+        "light": "#f9f9f8ff"
+      }
+    },
+    "tab.active_background": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "tab_active_background",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#111110ff",
+        "light": "#fdfdfcff"
+      }
+    },
+    "tab.inactive_background": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "tab_inactive_background",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#191918ff",
+        "light": "#f9f9f8ff"
+      }
+    },
+    "terminal.ansi.background": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "terminal_ansi_background",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#111110ff",
+        "light": "#fdfdfcff"
+      }
+    },
+    "terminal.ansi.black": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "terminal_ansi_black",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#000000f2",
+        "light": "#000000f2"
+      }
+    },
+    "terminal.ansi.blue": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "terminal_ansi_blue",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#70b8ffff",
+        "light": "#0d74ceff"
+      }
+    },
+    "terminal.ansi.bright_black": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "terminal_ansi_bright_black",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#000000e6",
+        "light": "#000000e6"
+      }
+    },
+    "terminal.ansi.bright_blue": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "terminal_ansi_bright_blue",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#3b9effff",
+        "light": "#0588f0ff"
+      }
+    },
+    "terminal.ansi.bright_cyan": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "terminal_ansi_bright_cyan",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#23afd0ff",
+        "light": "#0797b9ff"
+      }
+    },
+    "terminal.ansi.bright_green": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "terminal_ansi_bright_green",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#33b074ff",
+        "light": "#2b9a66ff"
+      },
+      "hasRedGreenDefault": true
+    },
+    "terminal.ansi.bright_magenta": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "terminal_ansi_bright_magenta",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#7d66d9ff",
+        "light": "#654dc4ff"
+      }
+    },
+    "terminal.ansi.bright_red": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "terminal_ansi_bright_red",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#ec5d5eff",
+        "light": "#dc3e42ff"
+      },
+      "hasRedGreenDefault": true
+    },
+    "terminal.ansi.bright_white": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "terminal_ansi_bright_white",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#b5b3adff",
+        "light": "#63635eff"
+      }
+    },
+    "terminal.ansi.bright_yellow": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "terminal_ansi_bright_yellow",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#ffff57ff",
+        "light": "#ffdc00ff"
+      }
+    },
+    "terminal.ansi.cyan": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "terminal_ansi_cyan",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#4ccce6ff",
+        "light": "#107d98ff"
+      }
+    },
+    "terminal.ansi.dim_black": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "terminal_ansi_dim_black",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#000000cc",
+        "light": "#000000e6"
+      }
+    },
+    "terminal.ansi.dim_blue": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "terminal_ansi_dim_blue",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#0090ffff",
+        "light": "#0588f0ff"
+      }
+    },
+    "terminal.ansi.dim_cyan": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "terminal_ansi_dim_cyan",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#00a2c7ff",
+        "light": "#0797b9ff"
+      }
+    },
+    "terminal.ansi.dim_green": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "terminal_ansi_dim_green",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#30a46cff",
+        "light": "#2b9a66ff"
+      },
+      "hasRedGreenDefault": true
+    },
+    "terminal.ansi.dim_magenta": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "terminal_ansi_dim_magenta",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#6e56cfff",
+        "light": "#654dc4ff"
+      }
+    },
+    "terminal.ansi.dim_red": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "terminal_ansi_dim_red",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#e5484dff",
+        "light": "#dc3e42ff"
+      },
+      "hasRedGreenDefault": true
+    },
+    "terminal.ansi.dim_white": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "terminal_ansi_dim_white",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#7c7b74ff",
+        "light": "#63635eff"
+      }
+    },
+    "terminal.ansi.dim_yellow": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "terminal_ansi_dim_yellow",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#ffe629ff",
+        "light": "#ffdc00ff"
+      }
+    },
+    "terminal.ansi.green": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "terminal_ansi_green",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#3dd68cff",
+        "light": "#218358ff"
+      },
+      "hasRedGreenDefault": true
+    },
+    "terminal.ansi.magenta": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "terminal_ansi_magenta",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#baa7ffff",
+        "light": "#6550b9ff"
+      }
+    },
+    "terminal.ansi.red": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "terminal_ansi_red",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#ff9592ff",
+        "light": "#ce2c31ff"
+      },
+      "hasRedGreenDefault": true
+    },
+    "terminal.ansi.white": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "terminal_ansi_white",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#eeeeecff",
+        "light": "#21201cff"
+      }
+    },
+    "terminal.ansi.yellow": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "terminal_ansi_yellow",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#f5e147ff",
+        "light": "#9e6c00ff"
+      }
+    },
+    "terminal.background": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "terminal_background",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#111110ff",
+        "light": "#fdfdfcff"
+      }
+    },
+    "terminal.bright_foreground": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "terminal_bright_foreground",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#ffffffe6",
+        "light": "#000000e6"
+      }
+    },
+    "terminal.dim_foreground": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "terminal_dim_foreground",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#ffffffcc",
+        "light": "#000000cc"
+      }
+    },
+    "terminal.foreground": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "terminal_foreground",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#fffffff2",
+        "light": "#000000f2"
+      }
+    },
+    "text": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "text",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#eeeeecff",
+        "light": "#21201cff"
+      }
+    },
+    "text.accent": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "text_accent",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#70b8ffff",
+        "light": "#0d74ceff"
+      }
+    },
+    "text.disabled": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "text_disabled",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#6f6d66ff",
+        "light": "#8d8d86ff"
+      }
+    },
+    "text.muted": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "text_muted",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#b5b3adff",
+        "light": "#82827cff"
+      }
+    },
+    "text.placeholder": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "text_placeholder",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#7c7b74ff",
+        "light": "#82827cff"
+      }
+    },
+    "title_bar.background": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "title_bar_background",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#191918ff",
+        "light": "#f9f9f8ff"
+      }
+    },
+    "title_bar.inactive_background": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "title_bar_inactive_background",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#222221ff",
+        "light": "#f1f0efff"
+      }
+    },
+    "toolbar.background": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "toolbar_background",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#111110ff",
+        "light": "#fdfdfcff"
+      }
+    },
+    "unreachable": {
+      "kind": "root",
+      "category": "status",
+      "rustField": "unreachable",
+      "source": "crates/theme/src/styles/status.rs",
+      "defaultHexes": {
+        "dark": "#7c7b74ff",
+        "light": "#82827cff"
+      }
+    },
+    "unreachable.background": {
+      "kind": "root",
+      "category": "status",
+      "rustField": "unreachable_background",
+      "source": "crates/theme/src/styles/status.rs",
+      "defaultHexes": {
+        "dark": "#7c7b74ff",
+        "light": "#82827cff"
+      }
+    },
+    "unreachable.border": {
+      "kind": "root",
+      "category": "status",
+      "rustField": "unreachable_border",
+      "source": "crates/theme/src/styles/status.rs",
+      "defaultHexes": {
+        "dark": "#7c7b74ff",
+        "light": "#82827cff"
+      }
+    },
+    "version_control_conflict_ours_background": {
+      "kind": "deprecated",
+      "category": "theme",
+      "rustField": "version_control_conflict_ours_background",
+      "source": "crates/theme/src/default_colors.rs",
+      "deprecated": true
+    },
+    "version_control_conflict_theirs_background": {
+      "kind": "deprecated",
+      "category": "theme",
+      "rustField": "version_control_conflict_theirs_background",
+      "source": "crates/theme/src/default_colors.rs",
+      "deprecated": true
+    },
+    "version_control.added": {
+      "kind": "derived",
+      "category": "theme",
+      "rustField": "version_control_added",
+      "source": "crates/theme/src/default_colors.rs",
+      "parents": ["created"],
+      "fallbackRule": "direct",
+      "fallbackStage": "theme_colors_refinement",
+      "defaultHexes": {
+        "dark": "#2e9e48",
+        "light": "#2e9e48"
+      },
+      "hasRedGreenDefault": true
+    },
+    "version_control.conflict": {
+      "kind": "derived",
+      "category": "theme",
+      "rustField": "version_control_conflict",
+      "source": "crates/theme/src/default_colors.rs",
+      "parents": ["ignored"],
+      "fallbackRule": "direct",
+      "fallbackStage": "theme_colors_refinement",
+      "defaultHexes": {
+        "dark": "#ffe0c2ff",
+        "light": "#582d1dff"
+      }
+    },
+    "version_control.conflict_marker.ours": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "version_control_conflict_marker_ours",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#33b07480",
+        "light": "#2b9a6680"
+      },
+      "hasRedGreenDefault": true
+    },
+    "version_control.conflict_marker.theirs": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "version_control_conflict_marker_theirs",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#3b9eff80",
+        "light": "#0588f080"
+      }
+    },
+    "version_control.deleted": {
+      "kind": "derived",
+      "category": "theme",
+      "rustField": "version_control_deleted",
+      "source": "crates/theme/src/default_colors.rs",
+      "parents": ["deleted"],
+      "fallbackRule": "direct",
+      "fallbackStage": "theme_colors_refinement",
+      "defaultHexes": {
+        "dark": "#78081a",
+        "light": "#78081a"
+      },
+      "hasRedGreenDefault": true
+    },
+    "version_control.ignored": {
+      "kind": "derived",
+      "category": "theme",
+      "rustField": "version_control_ignored",
+      "source": "crates/theme/src/default_colors.rs",
+      "parents": ["ignored"],
+      "fallbackRule": "direct",
+      "fallbackStage": "theme_colors_refinement",
+      "defaultHexes": {
+        "dark": "#eeeeeeff",
+        "light": "#202020ff"
+      }
+    },
+    "version_control.modified": {
+      "kind": "derived",
+      "category": "theme",
+      "rustField": "version_control_modified",
+      "source": "crates/theme/src/default_colors.rs",
+      "parents": ["modified"],
+      "fallbackRule": "direct",
+      "fallbackStage": "theme_colors_refinement",
+      "defaultHexes": {
+        "dark": "#d3af1d",
+        "light": "#d3af1d"
+      }
+    },
+    "version_control.renamed": {
+      "kind": "derived",
+      "category": "theme",
+      "rustField": "version_control_renamed",
+      "source": "crates/theme/src/default_colors.rs",
+      "parents": ["modified"],
+      "fallbackRule": "direct",
+      "fallbackStage": "theme_colors_refinement",
+      "defaultHexes": {
+        "dark": "#d3af1d",
+        "light": "#d3af1d"
+      }
+    },
+    "version_control.word_added": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "version_control_word_added",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#2e9e4859",
+        "light": "#2e9e4859"
+      },
+      "hasRedGreenDefault": true
+    },
+    "version_control.word_deleted": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "version_control_word_deleted",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#78081acc",
+        "light": "#78081acc"
+      },
+      "hasRedGreenDefault": true
+    },
+    "vim.helix_jump_label.foreground": {
+      "kind": "derived",
+      "category": "theme",
+      "rustField": "vim_helix_jump_label_foreground",
+      "source": "crates/theme/src/default_colors.rs",
+      "parents": ["error"],
+      "fallbackRule": "direct",
+      "fallbackStage": "theme_colors_refinement",
+      "defaultHexes": {
+        "dark": "#e5484dff",
+        "light": "#e5484dff"
+      },
+      "hasRedGreenDefault": true
+    },
+    "vim.helix_normal.background": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "vim_helix_normal_background",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#00000000",
+        "light": "#00000000"
+      }
+    },
+    "vim.helix_normal.foreground": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "vim_helix_normal_foreground",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#00000000",
+        "light": "#00000000"
+      }
+    },
+    "vim.helix_select.background": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "vim_helix_select_background",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#00000000",
+        "light": "#00000000"
+      }
+    },
+    "vim.helix_select.foreground": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "vim_helix_select_foreground",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#00000000",
+        "light": "#00000000"
+      }
+    },
+    "vim.insert.background": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "vim_insert_background",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#00000000",
+        "light": "#00000000"
+      }
+    },
+    "vim.insert.foreground": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "vim_insert_foreground",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#00000000",
+        "light": "#00000000"
+      }
+    },
+    "vim.normal.background": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "vim_normal_background",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#00000000",
+        "light": "#00000000"
+      }
+    },
+    "vim.normal.foreground": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "vim_normal_foreground",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#00000000",
+        "light": "#00000000"
+      }
+    },
+    "vim.replace.background": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "vim_replace_background",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#00000000",
+        "light": "#00000000"
+      }
+    },
+    "vim.replace.foreground": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "vim_replace_foreground",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#00000000",
+        "light": "#00000000"
+      }
+    },
+    "vim.visual_block.background": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "vim_visual_block_background",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#00000000",
+        "light": "#00000000"
+      }
+    },
+    "vim.visual_block.foreground": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "vim_visual_block_foreground",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#00000000",
+        "light": "#00000000"
+      }
+    },
+    "vim.visual_line.background": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "vim_visual_line_background",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#00000000",
+        "light": "#00000000"
+      }
+    },
+    "vim.visual_line.foreground": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "vim_visual_line_foreground",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#00000000",
+        "light": "#00000000"
+      }
+    },
+    "vim.visual.background": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "vim_visual_background",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#00000000",
+        "light": "#00000000"
+      }
+    },
+    "vim.visual.foreground": {
+      "kind": "root",
+      "category": "theme",
+      "rustField": "vim_visual_foreground",
+      "source": "crates/theme/src/default_colors.rs",
+      "defaultHexes": {
+        "dark": "#00000000",
+        "light": "#00000000"
+      }
+    },
+    "vim.yank.background": {
+      "kind": "derived",
+      "category": "theme",
+      "rustField": "vim_yank_background",
+      "source": "crates/theme/src/default_colors.rs",
+      "parents": ["editor.document_highlight.read_background"],
+      "fallbackRule": "direct",
+      "fallbackStage": "theme_colors_refinement",
+      "defaultHexes": {
+        "dark": "#fefef31b",
+        "light": "#20100010"
+      }
+    },
+    "warning": {
+      "kind": "root",
+      "category": "status",
+      "rustField": "warning",
+      "source": "crates/theme/src/styles/status.rs",
+      "defaultHexes": {
+        "dark": "#ffe629ff",
+        "light": "#ffe629ff"
+      }
+    },
+    "warning.background": {
+      "kind": "root",
+      "category": "status",
+      "rustField": "warning_background",
+      "source": "crates/theme/src/styles/status.rs",
+      "defaultHexes": {
+        "dark": "#ffe629ff",
+        "light": "#ffe629ff"
+      }
+    },
+    "warning.border": {
+      "kind": "root",
+      "category": "status",
+      "rustField": "warning_border",
+      "source": "crates/theme/src/styles/status.rs",
+      "defaultHexes": {
+        "dark": "#ffe629ff",
+        "light": "#ffe629ff"
+      }
+    }
+  }
+}

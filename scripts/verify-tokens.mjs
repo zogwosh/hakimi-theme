@@ -15,9 +15,18 @@ import {
   VSCODE_RED_GREEN_AUDIT_ALLOWLIST,
   VSCODE_WORKBENCH_SCHEMA,
 } from '../src/vscode/workbenchSchema.mjs';
+import {
+  resolveTokenPath as resolveZedTokenPath,
+  ZED_OMITTED_DERIVED_KEYS,
+  ZED_RED_GREEN_AUDIT_ALLOWLIST,
+  ZED_WORKBENCH_SCHEMA,
+} from '../src/zed/workbenchSchema.mjs';
 
 const vscodeRegistryLock = JSON.parse(
   fs.readFileSync('src/vscode/vscode-registry.lock.json', 'utf8'),
+);
+const zedRegistryLock = JSON.parse(
+  fs.readFileSync('src/zed/zed-registry.lock.json', 'utf8'),
 );
 
 console.log(
@@ -846,6 +855,159 @@ for (const flavor of ['dark', 'light']) {
 
   console.log(
     `   ✓ Verified 0 phantom/deprecated keys, root-ness purity, 0 red/green blind spots across ${Object.keys(reg).length} upstream keys, ${simulatedCascades} DAG cascades & ${cascadedApcaPairs.length} cascaded APCA pairs.`,
+  );
+
+  // ---------------------------------------------------------------------------
+  // 12. Upstream Zed Registry Lockfile Contract & Root-Only Schema Audit
+  // ---------------------------------------------------------------------------
+  console.log(
+    `12. Upstream Zed Registry Lockfile Contract (${zedRegistryLock.upstream.commitSha.slice(0, 7)}):`,
+  );
+  const zedReg = zedRegistryLock.colors;
+  const zedSchemaKeys = Object.keys(ZED_WORKBENCH_SCHEMA);
+  const zedStructuralKeys = new Set([
+    'background.appearance',
+    'accents',
+    'players',
+    'syntax',
+  ]);
+  const compiledZedColorKeys = Object.keys(zedStyle).filter(
+    (k) => !zedStructuralKeys.has(k),
+  );
+
+  // 12a. 1:1 Schema Parity & Token Resolution
+  assert.strictEqual(
+    compiledZedColorKeys.length,
+    zedSchemaKeys.length,
+    `Zed ${flavor} theme key count (${compiledZedColorKeys.length}) must match ZED_WORKBENCH_SCHEMA (${zedSchemaKeys.length})!`,
+  );
+  let zedRootCount = 0;
+  let zedOverrideCount = 0;
+  for (const [colorKey, slot] of Object.entries(ZED_WORKBENCH_SCHEMA)) {
+    const expected = resolveZedTokenPath(tokens, slot.token);
+    assert.strictEqual(
+      zedStyle[colorKey],
+      expected,
+      `Zed ${flavor} "${colorKey}" drifted from schema token "${slot.token}"!`,
+    );
+    const entry = zedReg[colorKey];
+    assert(
+      entry,
+      `Phantom Zed key "${colorKey}" is not registered in zed-industries/zed lockfile!`,
+    );
+    assert(
+      !entry.deprecated,
+      `Zed schema key "${colorKey}" is deprecated in zed-industries/zed!`,
+    );
+    if (slot.role === 'root') {
+      zedRootCount++;
+      assert.strictEqual(
+        entry.kind,
+        'root',
+        `Zed schema key "${colorKey}" is marked role='root' but upstream kind is "${entry.kind}" (parents: ${JSON.stringify(entry.parents ?? [])})!`,
+      );
+    } else if (slot.role === 'override') {
+      zedOverrideCount++;
+      assert.strictEqual(
+        entry.kind,
+        'derived',
+        `Zed schema key "${colorKey}" is marked role='override' but upstream kind is "${entry.kind}"!`,
+      );
+    } else {
+      assert.fail(`Invalid Zed schema role "${slot.role}" on "${colorKey}"`);
+    }
+  }
+
+  // 12b. Omitted Derived & Phantom Guard + Fallback Cascade Simulation
+  const simulateZedCascade = (key, visited = new Set()) => {
+    if (key === 'players[0].selection') {
+      return {
+        color: zedStyle.players[0].selection,
+        source: 'players[0].selection',
+      };
+    }
+    if (zedStyle[key] !== undefined) {
+      return { color: zedStyle[key], source: key };
+    }
+    if (visited.has(key)) return null;
+    visited.add(key);
+    const entry = zedReg[key];
+    if (!entry || !Array.isArray(entry.parents)) return null;
+    for (const parent of entry.parents) {
+      const resolved = simulateZedCascade(parent, visited);
+      if (resolved) return resolved;
+    }
+    return null;
+  };
+
+  let zedSimulatedCascades = 0;
+  for (const omittedKey of ZED_OMITTED_DERIVED_KEYS) {
+    assert.strictEqual(
+      zedStyle[omittedKey],
+      undefined,
+      `Zed ${flavor}: omitted derived/phantom key "${omittedKey}" must not be present in compiled theme!`,
+    );
+    if (omittedKey === 'vim.mode.text') {
+      assert.strictEqual(
+        zedReg[omittedKey],
+        undefined,
+        `Expected phantom Zed key "${omittedKey}" to remain absent from upstream lockfile.`,
+      );
+      continue;
+    }
+    const resolved = simulateZedCascade(omittedKey);
+    assert(
+      resolved?.color,
+      `Zed ${flavor}: omitted derived key "${omittedKey}" failed to cascade to any Hakimi root token!`,
+    );
+    zedSimulatedCascades++;
+  }
+
+  // 12c. Zero Red/Green Hardcoded Root Blind Spots
+  for (const [regKey, entry] of Object.entries(zedReg)) {
+    if (entry.deprecated || !entry.hasRedGreenDefault) continue;
+    if (entry.kind !== 'root') continue;
+    const covered =
+      Boolean(ZED_WORKBENCH_SCHEMA[regKey]) ||
+      Boolean(ZED_RED_GREEN_AUDIT_ALLOWLIST[regKey]);
+    assert(
+      covered,
+      `Deuteranopia blind spot in Zed lockfile: "${regKey}" (${entry.source}) has hardcoded red/green defaults ${JSON.stringify(entry.defaultHexes)} and is neither covered by ZED_WORKBENCH_SCHEMA nor allowlisted!`,
+    );
+  }
+
+  // 12d. Zed UI, Vim Modal Badge & Cascaded APCA Contrast Checks
+  const zedApcaPairs = [
+    ['text', 'editor.background', 60],
+    ['text', 'panel.background', 60],
+    ['text', 'elevated_surface.background', 60],
+    ['text', 'status_bar.background', 60],
+    ['text.muted', 'panel.background', 45],
+    ['text.accent', 'panel.background', 45],
+    ['editor.code_lens.foreground', 'editor.background', 45],
+    ['vim.normal.foreground', 'vim.normal.background', 55],
+    ['vim.insert.foreground', 'vim.insert.background', 55],
+    ['vim.replace.foreground', 'vim.replace.background', 55],
+    ['vim.visual.foreground', 'vim.visual.background', 55],
+    ['vim.helix_normal.foreground', 'vim.helix_normal.background', 55],
+    ['vim.helix_select.foreground', 'vim.helix_select.background', 55],
+  ];
+  for (const [fgKey, bgKey, minLc] of zedApcaPairs) {
+    const fgRes = simulateZedCascade(fgKey);
+    const bgRes = simulateZedCascade(bgKey);
+    assert(
+      fgRes?.color && bgRes?.color,
+      `Zed ${flavor}: failed to resolve APCA pair (${fgKey}, ${bgKey})`,
+    );
+    const lc = Math.abs(apcaLc(flatten(fgRes.color, bgRes.color), bgRes.color));
+    assert(
+      lc >= minLc,
+      `Zed ${flavor} APCA failure: "${fgKey}" (${fgRes.color} via ${fgRes.source}) on "${bgKey}" (${bgRes.color} via ${bgRes.source}) has Lc ${lc.toFixed(1)} < ${minLc}!`,
+    );
+  }
+
+  console.log(
+    `   ✓ Verified Root-Only Zed Schema (${zedSchemaKeys.length} keys = ${zedRootCount} roots + ${zedOverrideCount} overrides), 0 phantom/deprecated keys, 0 red/green blind spots across ${Object.keys(zedReg).length} upstream keys, ${zedSimulatedCascades} fallback cascades & ${zedApcaPairs.length} APCA pairs.`,
   );
 }
 
