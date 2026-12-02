@@ -144,10 +144,11 @@ VS Code Modern UI 的连通标签页通过活动标签与标签栏底槽之间�
 - **双层语法高亮**：[`src/vscode/syntaxHighlighting.mjs`](../src/vscode/syntaxHighlighting.mjs) 消费 `tokens.syntax.styles`，覆盖全部 **23 种 LSP 官方标准 Token Types**、**官方 Token Modifiers**（`declaration`, `definition`, `readonly`, `abstract`, `async`, `documentation`, `defaultLibrary`, `deprecated`）以及 **10 大 TextMate 根作用域**。
 
 ### 6.2 Zed Editor
-- **Workbench UI**：[`src/zed/workbenchColors.mjs`](../src/zed/workbenchColors.mjs) 严格对齐 VS Code 的核心交互槽位：
-  - `players[0]`（本地用户光标与选区）由 `tokens.meta.collaboration` 驱动，严格绑定 `tokens.editor.cursor` 与 `tokens.editor.selectionBg`；
-  - Git 冲突归位到 `fgColor.severe` / `bgColor.severeMuted`，不再借用语法数字色；
-  - `editor.line_number` / `editor.active_line_number`、`search.*`、`editor.indent_guide*`、`scrollbar.thumb.*`、`editor.document_highlight.*` 全部复用统一 `tokens.editor` / `tokens.scrollbar`。
+- **源码级 Root-Only 回退树 Schema 与上游契约锁文件**：[`src/zed/workbenchSchema.mjs`](../src/zed/workbenchSchema.mjs) 直接基于 `zed-industries/zed` Rust 源码中 `ThemeColors` / `StatusColors` 的真实默认值与回退链（锁定在 [`src/zed/zed-registry.lock.json`](../src/zed/zed-registry.lock.json)，通过 `npm run sync:zed-registry` 同步，覆盖全部 189 条官方字段：154 `root` + 32 `derived` + 3 `deprecated`）构建为 **165 个槽位**（**154 个硬编码根节点 `root`** + **11 个最小显式断链覆盖 `override`**）：
+  - **零默认红/绿泄漏与幽灵键清零**：补齐无回退链的 `version_control.word_added` / `version_control.word_deleted`、`drop_target.border`、`editor.hover_line_number` 与 `editor.highlighted_line.background`，彻底移除不存在的幽灵键 `vim.mode.text`；
+  - **纯派生子键反向守护**：`minimap.thumb.*`、`pane_group.border`、`panel.overlay_*`、`element.selection_background`、`editor.code_lens.foreground`、`editor.diff_hunk.*`、`version_control.{added,deleted,modified,ignored}`、`vim.yank.background`、`vim.helix_jump_label.foreground` 等 21 项派生子键刻意留空并受 `ZED_OMITTED_DERIVED_KEYS` 守护，交由 Zed 原生级联；
+  - **跨端一致性与无蓝框对齐**：`players[0]` 严格绑定 `tokens.editor.cursor` / `selectionBg`；`border.focused` / `border.selected` 使用温润 `control.focusBorder`；`version_control.conflict` / `renamed` 显式断链对齐 VS Code；Vim/Helix Visual 徽章改用纯 UI 语义 Token `bgColor.severeEmphasis`（暗色 APCA $\text{Lc} \ge 59$）。
+  [`src/zed/workbenchColors.mjs`](../src/zed/workbenchColors.mjs) 直接编译该 Schema。
 - **Tree-sitter 语法**：[`src/zed/syntax.mjs`](../src/zed/syntax.mjs) 100% 覆盖 Zed 官方规范全部 **43 项标准 Captures** 及常用子捕获回退项，并消费同一套 `tokens.syntax.styles`（含 `keyword.operator` 常规、`tag` 粗体、`emphasis` / `emphasis.strong` 与 VS Code Markdown 同步）。
 - **扩展发布产物**：[`zed/extension.toml`](../zed/extension.toml) 与 [`zed/themes/hakimi-deuteranopia.json`](../zed/themes/hakimi-deuteranopia.json)（Schema `v0.2.0.json`）保持标准 Zed 扩展目录结构。
 
@@ -193,4 +194,5 @@ npm run check
 5. **Zed 43 项官方 Captures 覆盖断言**。
 6. **VS Code Root-Only Schema 完整性、回退反向守护、APCA 与低疲劳红线审计**：校验 213 个槽位（182 根 + 31 覆盖）零漂移、30 项派生/幽灵键保持缺席、63 组根节点 APCA 对比度、交互态透明度单调性及 `control.inputBg` 明暗 OKLCH 亮度约束。
 7. **上游 VS Code 注册表锁文件 4 重离线契约与回退图仿真**：基于 [`src/vscode/vscode-registry.lock.json`](../src/vscode/vscode-registry.lock.json)（通过 `npm run sync:vscode-registry` 按需同步上游 `microsoft/vscode`）离线断言：零幽灵/废弃键、根节点纯度、全量 780 条注册色零绿色盲红/绿盲区、27 项省略派生子键 DAG 级联解析与 10 组派生 `(fg, bg)` APCA 达标。
-8. **语法 APCA、绿色盲 $\Delta E_{\text{OK}}$ 与终端 ANSI 16 色差数学验算**。
+8. **上游 Zed 注册表锁文件与 Root-Only Schema 离线契约审计**：基于 [`src/zed/zed-registry.lock.json`](../src/zed/zed-registry.lock.json)（通过 `npm run sync:zed-registry` 按需同步上游 `zed-industries/zed`）离线断言：165 个槽位（154 `root` + 11 `override`）与产物 1:1 一致、零幽灵/废弃键（守住 `vim.mode.text` 不回流）、全量 189 项官方字段零绿色盲红/绿盲区、21 项省略派生子键回退级联解析与 13 组 Zed UI / Vim / CodeLens APCA 对比度达标。
+9. **语法 APCA、绿色盲 $\Delta E_{\text{OK}}$ 与终端 ANSI 16 色差数学验算**。
