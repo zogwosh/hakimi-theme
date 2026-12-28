@@ -298,6 +298,14 @@ export const VSCODE_WORKBENCH_SCHEMA_SECTIONS = [
         token: 'borderColor.accentEmphasis',
         purpose: 'Top-position activity bar single-edge accent underline',
       },
+      'activityBarTop.foreground': {
+        role: 'root',
+        token: 'fgColor.default',
+        purpose:
+          'Top-position activity bar icon foreground root (cascades to activityBarTop.inactiveForeground & dropBorder)',
+        onBg: 'bgColor.muted',
+        minLc: 60,
+      },
       'activityBarBadge.background': {
         role: 'root',
         token: 'bgColor.accentEmphasis',
@@ -518,6 +526,13 @@ export const VSCODE_WORKBENCH_SCHEMA_SECTIONS = [
         onBg: 'bgColor.attentionEmphasis',
         minLc: 60,
       },
+      'statusBarItem.offlineBackground': {
+        role: 'root',
+        token: 'bgColor.dangerEmphasis',
+        purpose:
+          'Status bar offline item fill root (replaces default dark red)',
+        status: true,
+      },
     },
   },
   {
@@ -730,6 +745,41 @@ export const VSCODE_WORKBENCH_SCHEMA_SECTIONS = [
         token: 'control.bgHover',
         purpose: 'Sticky scroll hover background root',
       },
+      'editorBracketHighlight.unexpectedBracket.foreground': {
+        role: 'root',
+        token: 'fgColor.danger',
+        purpose:
+          'Unexpected bracket foreground root (replaces default pure red)',
+        status: true,
+        onBg: 'bgColor.default',
+      },
+      'editorInlayHint.foreground': {
+        role: 'root',
+        token: 'fgColor.muted',
+        purpose:
+          'Inlay hint foreground root (cascades to parameterForeground, typeForeground & git.blame.editorDecorationForeground)',
+        onBg: 'bgColor.default',
+      },
+      'editorLightBulb.foreground': {
+        role: 'root',
+        token: 'fgColor.attention',
+        purpose:
+          'Quick fix lightbulb icon root (cascades to editorLightBulbAi.foreground)',
+        status: true,
+        onBg: 'bgColor.default',
+      },
+      'editorOverviewRuler.selectionHighlightForeground': {
+        role: 'root',
+        token: 'editor.wordHighlightStrongBg',
+        purpose:
+          'Overview ruler selection highlight root (cascades to wordHighlightTextForeground)',
+      },
+      'minimap.errorHighlight': {
+        role: 'root',
+        token: 'fgColor.danger',
+        purpose: 'Minimap error marker root (replaces default pure red)',
+        status: true,
+      },
     },
   },
   {
@@ -740,6 +790,12 @@ export const VSCODE_WORKBENCH_SCHEMA_SECTIONS = [
         role: 'root',
         token: 'borderColor.default',
         purpose: 'Split editor group divider root',
+      },
+      'editorGroup.dropBackground': {
+        role: 'root',
+        token: 'control.dropTargetBg',
+        purpose:
+          'Drag-and-drop overlay root (cascades to sideBar.dropBackground, panelSection.dropBackground & terminal.dropBackground)',
       },
       'editorGroupHeader.tabsBackground': {
         role: 'root',
@@ -789,6 +845,13 @@ export const VSCODE_WORKBENCH_SCHEMA_SECTIONS = [
         token: 'borderColor.default',
         purpose:
           'Tab edge/shoulder border root (cascades to tab.divider & browser.border)',
+      },
+      'tab.activeModifiedBorder': {
+        role: 'root',
+        token: 'fgColor.attention',
+        purpose:
+          'Modified active tab indicator border root (cascades to inactive/unfocused modified borders)',
+        status: true,
       },
     },
   },
@@ -882,6 +945,87 @@ export const VSCODE_WORKBENCH_SCHEMA_SECTIONS = [
         role: 'root',
         token: 'fgColor.subtle',
         purpose: 'Git ignored file foreground root',
+        onBg: 'bgColor.muted',
+        minLc: 20,
+      },
+      'merge.currentHeaderBackground': {
+        role: 'root',
+        token: 'diff.conflictOursBg',
+        purpose:
+          'Inline merge current header root (cascades to merge.currentContentBackground & mergeEditor.conflict.input1)',
+        status: true,
+      },
+      'merge.incomingHeaderBackground': {
+        role: 'root',
+        token: 'diff.conflictTheirsBg',
+        purpose:
+          'Inline merge incoming header root (cascades to merge.incomingContentBackground & mergeEditor.conflict.input2)',
+        status: true,
+      },
+      'mergeEditor.change.background': {
+        role: 'root',
+        token: 'diff.additionLineBg',
+        purpose:
+          '3-way merge editor change line fill root (replaces default green)',
+        status: true,
+      },
+      'mergeEditor.change.word.background': {
+        role: 'root',
+        token: 'diff.additionTextBg',
+        purpose:
+          '3-way merge editor word change highlight root (replaces default green)',
+        status: true,
+      },
+      'mergeEditor.changeBase.word.background': {
+        role: 'root',
+        token: 'diff.deletionTextBg',
+        purpose:
+          '3-way merge editor base word highlight root (replaces default red)',
+        status: true,
+      },
+      'scmGraph.foreground2': {
+        role: 'root',
+        token: 'syntax.fg.keyword',
+        purpose: 'SCM graph branch lane 2 root (replaces default crimson)',
+        status: true,
+        onBg: 'bgColor.muted',
+      },
+      'scmGraph.historyItemHoverAdditionsForeground': {
+        role: 'root',
+        token: 'fgColor.success',
+        purpose:
+          'SCM history hover additions foreground root (replaces default green)',
+        status: true,
+        onBg: 'bgColor.elevated',
+      },
+      'scmGraph.historyItemHoverDeletionsForeground': {
+        role: 'root',
+        token: 'fgColor.danger',
+        purpose:
+          'SCM history hover deletions foreground root (replaces default red)',
+        status: true,
+        onBg: 'bgColor.elevated',
+      },
+      'testing.iconPassed': {
+        role: 'root',
+        token: 'fgColor.success',
+        purpose:
+          'Test Explorer passed icon root (replaces default green; cascades to testing.runAction & retired)',
+        status: true,
+        onBg: 'bgColor.muted',
+      },
+      'testing.iconSkipped': {
+        role: 'root',
+        token: 'fgColor.muted',
+        purpose:
+          'Test Explorer skipped icon root (cascades to testing.iconSkipped.retired)',
+        onBg: 'bgColor.muted',
+      },
+      'testing.iconUnset': {
+        role: 'root',
+        token: 'fgColor.subtle',
+        purpose:
+          'Test Explorer unset icon root (cascades to testing.iconUnset.retired)',
         onBg: 'bgColor.muted',
         minLc: 20,
       },
@@ -1051,6 +1195,12 @@ export const VSCODE_WORKBENCH_SCHEMA_SECTIONS = [
         purpose: 'Peek view subtitle description root',
         onBg: 'bgColor.inset',
       },
+      'tree.indentGuidesStroke': {
+        role: 'root',
+        token: 'editor.indentGuideBorder',
+        purpose:
+          'Tree indent guide root (cascades to tree.inactiveIndentGuidesStroke & tab.lastPinnedBorder)',
+      },
     },
   },
   {
@@ -1114,6 +1264,12 @@ export const VSCODE_WORKBENCH_SCHEMA_SECTIONS = [
         purpose: 'Active input toggle foreground root',
         onBg: 'control.inputBg',
         minLc: 60,
+      },
+      'inputOption.hoverBackground': {
+        role: 'root',
+        token: 'control.bgHover',
+        purpose:
+          'Input toggle hover background root (cascades to radio.inactiveHoverBackground)',
       },
       'inputValidation.infoBackground': {
         role: 'root',

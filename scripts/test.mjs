@@ -1,6 +1,12 @@
 import fs from 'node:fs';
 import { flavorEntries, flavors, theme, version } from '../dist/index.js';
-import { flattenColorTokens, getThemeTokens } from '../src/tokens/index.mjs';
+import {
+  FLAVOR_NAMES,
+  flattenColorTokens,
+  getFlavorDefinition,
+  getThemeTokens,
+} from '../src/tokens/index.mjs';
+import { ZED_THEME_FAMILIES } from '../src/zed/index.mjs';
 
 console.log('Validating generated deuteranopia semantic theme tokens...');
 
@@ -68,9 +74,13 @@ const styleFiles = [
   'dist/hakimi-deuteranopia.css',
   'dist/hakimi-deuteranopia.scss',
   'dist/hakimi-deuteranopia.less',
-  'vscode/themes/hakimi-deuteranopia-light.json',
-  'vscode/themes/hakimi-deuteranopia-dark.json',
-  'zed/themes/hakimi-deuteranopia.json',
+  ...FLAVOR_NAMES.map(
+    (flavor) =>
+      `vscode/themes/hakimi-${getFlavorDefinition(flavor).fileStem}.json`,
+  ),
+  ...Object.values(ZED_THEME_FAMILIES).map(
+    (family) => `zed/themes/${family.file}`,
+  ),
   'obsidian/theme.css',
   'obsidian/manifest.json',
 ];

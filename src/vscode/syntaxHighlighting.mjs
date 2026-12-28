@@ -107,9 +107,11 @@ export function getSemanticTokenColors(tokens) {
     'method.declaration': toSemanticStyle(syntaxStyles.functionDeclaration),
 
     // Readonly: Immutability semantics
-    '*.readonly': { bold: true },
-    'variable.readonly': toSemanticStyle(syntaxStyles.constant),
-    'property.readonly': toSemanticStyle(syntaxStyles.constant),
+    ...(syntaxStyles.readonlyModifier
+      ? { '*.readonly': syntaxStyles.readonlyModifier }
+      : {}),
+    'variable.readonly': toSemanticStyle(syntaxStyles.variableReadonly),
+    'property.readonly': toSemanticStyle(syntaxStyles.propertyReadonly),
 
     // Abstract & Async: Non-concrete execution contracts
     '*.abstract': { italic: true },

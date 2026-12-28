@@ -22,6 +22,7 @@ import { adjustOklchLightness } from './derivation.mjs';
  */
 export function createSemanticTokens({
   mode,
+  variant = 'deuteranopia',
   backgrounds,
   neutrals,
   chromatics,
@@ -50,7 +51,11 @@ export function createSemanticTokens({
   });
   const scrollbar = createScrollbarTokens(fgColor);
   const diff = createDiffTokens(fgColor);
-  const syntax = createSyntaxTokens(chromatics, neutrals);
+  const buildSyntax = SYNTAX_BUILDERS[variant];
+  if (!buildSyntax) {
+    throw new Error(`Unknown syntax variant "${variant}".`);
+  }
+  const syntax = buildSyntax(chromatics, neutrals);
   const terminal = createTerminalTokens(
     backgrounds,
     neutrals,
@@ -262,8 +267,11 @@ function createSyntaxTokens(chromatics, neutrals) {
     decorator: { color: fg.function, italic: true },
     variable: { color: fg.variable },
     variableBuiltin: { color: fg.variable, bold: true, italic: true },
+    variableReadonly: { color: fg.constant, bold: true },
     property: { color: fg.property },
     propertyDeclaration: { color: fg.property, bold: true },
+    propertyReadonly: { color: fg.constant, bold: true },
+    readonlyModifier: { bold: true },
     parameter: { color: fg.parameter, italic: true },
     attribute: { color: fg.attribute, italic: true },
     string: { color: fg.string },
@@ -287,6 +295,80 @@ function createSyntaxTokens(chromatics, neutrals) {
 
   return { fg, styles };
 }
+
+/**
+ * Soft Dark human-semantic 5-role syntax token mapping:
+ * Fixed values share misty green, actions use misty blue, types use soft yellow,
+ * errors/regex use misty red, and structural skeleton/everyday locals stay neutral.
+ */
+function createSoftDarkSyntaxTokens(chromatics, neutrals) {
+  const fg = {
+    keyword: neutrals.textMuted,
+    function: chromatics.blue,
+    type: chromatics.amber,
+    string: chromatics.teal,
+    number: chromatics.teal,
+    constant: chromatics.teal,
+    comment: neutrals.textSubtle,
+    variable: neutrals.textDefault,
+    property: neutrals.textDefault,
+    parameter: neutrals.textDefault,
+    operator: neutrals.textMuted,
+    punctuation: neutrals.textMuted,
+    tag: chromatics.blue,
+    attribute: neutrals.textDefault,
+    regex: chromatics.red,
+    error: chromatics.red,
+  };
+
+  const styles = {
+    keyword: { color: fg.keyword, bold: true },
+    keywordAsync: { color: fg.keyword, bold: true, italic: true },
+    label: { color: fg.keyword, italic: true },
+    contextKeyword: { color: fg.keyword, italic: true },
+    type: { color: fg.type },
+    typeConcrete: { color: fg.type },
+    typeAbstract: { color: fg.type, italic: true },
+    typeBuiltin: { color: fg.type, italic: true },
+    function: { color: fg.function },
+    functionDeclaration: { color: fg.function },
+    functionBuiltin: { color: fg.function, italic: true },
+    decorator: { color: fg.function, italic: true },
+    variable: { color: fg.variable },
+    variableBuiltin: { color: fg.variable, italic: true },
+    variableReadonly: { color: fg.variable },
+    property: { color: fg.property },
+    propertyDeclaration: { color: fg.property },
+    propertyReadonly: { color: fg.property },
+    readonlyModifier: null,
+    parameter: { color: fg.parameter, italic: true },
+    attribute: { color: fg.attribute },
+    string: { color: fg.string },
+    number: { color: fg.number },
+    constant: { color: fg.constant },
+    constantBuiltin: { color: fg.constant, italic: true },
+    regex: { color: fg.regex },
+    comment: { color: fg.comment, italic: true },
+    commentDoc: { color: fg.comment, italic: true },
+    operator: { color: fg.operator },
+    punctuation: { color: fg.punctuation },
+    tag: { color: fg.tag },
+    markupHeading: { color: fg.function, bold: true },
+    markupBold: { color: fg.variable, bold: true },
+    markupItalic: { color: fg.type, italic: true },
+    markupCode: { color: fg.string },
+    markupLink: { color: fg.function, underline: true },
+    error: { color: fg.error, bold: true },
+    deprecated: { strikethrough: true },
+  };
+
+  return { fg, styles };
+}
+
+const SYNTAX_BUILDERS = {
+  deuteranopia: createSyntaxTokens,
+  softDark: createSoftDarkSyntaxTokens,
+};
 
 function createTerminalTokens(backgrounds, neutrals, fgColor, terminalAnsi) {
   return {

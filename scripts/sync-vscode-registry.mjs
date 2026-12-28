@@ -27,6 +27,8 @@ const UPSTREAM_SOURCE_FILES = [
   'src/vs/editor/contrib/peekView/browser/peekView.ts',
   'src/vs/editor/contrib/stickyScroll/browser/stickyScrollWidget.ts',
   'src/vs/editor/contrib/wordHighlighter/browser/highlightDecorations.ts',
+  'src/vs/editor/contrib/symbolIcons/browser/symbolIcons.ts',
+  'src/vs/editor/browser/widget/multiDiffEditor/colors.ts',
   'src/vs/workbench/contrib/terminal/common/terminalColorRegistry.ts',
   'src/vs/workbench/contrib/chat/common/widget/chatColors.ts',
   'src/vs/workbench/contrib/inlineChat/common/inlineChat.ts',
@@ -34,6 +36,9 @@ const UPSTREAM_SOURCE_FILES = [
   'src/vs/workbench/contrib/debug/browser/statusbarColorProvider.ts',
   'src/vs/workbench/contrib/scm/common/scm.ts',
   'src/vs/workbench/contrib/scm/common/quickDiff.ts',
+  'src/vs/workbench/contrib/scm/browser/scmHistory.ts',
+  'src/vs/workbench/contrib/testing/browser/theme.ts',
+  'src/vs/workbench/contrib/mergeEditor/browser/view/colors.ts',
   'src/vs/workbench/contrib/markers/browser/markersView.ts',
   'src/vs/workbench/contrib/preferences/common/settingsEditorColorRegistry.ts',
   'src/vs/workbench/contrib/notebook/browser/notebookEditorWidget.ts',
@@ -204,13 +209,263 @@ function isRedGreenChromatic(hex) {
   }
 }
 
-function extractDefaultHexes(rawDefault) {
+const NAMED_VSCODE_COLORS = {
+  'Color.white': '#ffffff',
+  'Color.black': '#000000',
+  'Color.blue': '#0000ff',
+  'Color.cyan': '#00ffff',
+  'Color.lightgrey': '#d3d3d3',
+  'Color.transparent': '#00000000',
+};
+
+function clampByte(n) {
+  return Math.max(0, Math.min(255, Math.round(n)));
+}
+
+function toHexByte(n) {
+  return clampByte(n).toString(16).padStart(2, '0');
+}
+
+function applyHexAlpha(hex, factor) {
+  const clean = hex.replace(/^#/, '');
+  const expanded =
+    clean.length === 3 || clean.length === 4
+      ? clean
+          .split('')
+          .map((ch) => ch + ch)
+          .join('')
+      : clean;
+  if (expanded.length !== 6 && expanded.length !== 8) return null;
+  const rgb = expanded.slice(0, 6);
+  const prevA =
+    expanded.length === 8 ? parseInt(expanded.slice(6, 8), 16) / 255 : 1;
+  const nextA = Math.max(0, Math.min(1, prevA * factor));
+  if (nextA >= 0.999) return `#${rgb}`;
+  return `#${rgb}${toHexByte(nextA * 255)}`;
+}
+
+function parseNumberExpr(expr, numbers) {
+  const trimmed = expr.trim();
+  if (/^-?[\d.]+$/.test(trimmed)) return Number(trimmed);
+  if (/^[A-Za-z_][A-Za-z0-9_]*$/.test(trimmed) && numbers.has(trimmed)) {
+    return numbers.get(trimmed);
+  }
+  return null;
+}
+
+function splitCallArgs(text) {
+  const args = [];
+  let depth = 0;
+  let inStr = null;
+  let start = 0;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (inStr) {
+      if (ch === '\\') {
+        i++;
+        continue;
+      }
+      if (ch === inStr) inStr = null;
+      continue;
+    }
+    if (ch === "'" || ch === '"' || ch === '`') {
+      inStr = ch;
+      continue;
+    }
+    if (ch === '(' || ch === '{' || ch === '[') depth++;
+    else if (ch === ')' || ch === '}' || ch === ']') depth--;
+    else if (ch === ',' && depth === 0) {
+      args.push(text.slice(start, i).trim());
+      start = i + 1;
+    }
+  }
+  args.push(text.slice(start).trim());
+  return args;
+}
+
+function mixHex(colorA, colorB, ratio) {
+  const a = hexToRgb(colorA);
+  const b = hexToRgb(colorB);
+  const mix = (x, y) => x * (1 - ratio) + y * ratio;
+  const alpha = mix(a.a, b.a);
+  const rgb = `#${toHexByte(mix(a.r, b.r))}${toHexByte(mix(a.g, b.g))}${toHexByte(mix(a.b, b.b))}`;
+  return alpha >= 0.999 ? rgb : `${rgb}${toHexByte(alpha * 255)}`;
+}
+
+function evalColorExpr(rawExpr, mode, ctx, depth = 0) {
+  if (!rawExpr || depth > 8) return null;
+  let expr = rawExpr.trim();
+  if (!expr || expr === 'null' || expr === 'undefined') return null;
+
+  // Function wrappers: transparent(color, factor), withOpacity(color, factor), themeColor(color)
+  const call = expr.match(
+    /^(transparent|withOpacity|themeColor)\(([\s\S]*)\)$/,
+  );
+  if (call) {
+    const args = splitCallArgs(call[2]);
+    if (call[1] === 'themeColor') {
+      return evalColorExpr(args[0], mode, ctx, depth + 1);
+    }
+    const inner = evalColorExpr(args[0], mode, ctx, depth + 1);
+    const factor = parseNumberExpr(args[1] ?? '', ctx.numbers);
+    if (!inner || factor === null) return null;
+    return applyHexAlpha(inner, factor);
+  }
+
+  // ifDefinedThenElse(condColor, thenColor, elseColor): the condition color is defined
+  // by the default registry, so resolve the primary branch first.
+  const conditional = expr.match(/^ifDefinedThenElse\(([\s\S]*)\)$/);
+  if (conditional) {
+    const args = splitCallArgs(conditional[1]);
+    if (args.length !== 3) return null;
+    const condHex = evalColorExpr(args[0], mode, ctx, depth + 1);
+    return evalColorExpr(condHex ? args[1] : args[2], mode, ctx, depth + 1);
+  }
+
+  // ColorTransformType.Mix object transform
+  const mix = expr.match(
+    /^\{\s*op:\s*ColorTransformType\.Mix\s*,\s*color:\s*([\s\S]+?)\s*,\s*with:\s*([\s\S]+?)\s*,\s*ratio:\s*([\d.]+)\s*\}$/,
+  );
+  if (mix) {
+    const colorA = evalColorExpr(mix[1], mode, ctx, depth + 1);
+    const colorB = evalColorExpr(mix[2], mode, ctx, depth + 1);
+    if (!colorA || !colorB) return null;
+    return mixHex(colorA, colorB, Number(mix[3]));
+  }
+
+  // Strip trailing .transparent(factor) modifiers (factor may be a local numeric const)
+  const alphaFactors = [];
+  while (true) {
+    const m = expr.match(/^(.*)\.transparent\(\s*([^()]+?)\s*\)$/);
+    if (!m) break;
+    const factor = parseNumberExpr(m[2], ctx.numbers);
+    if (factor === null) return null;
+    alphaFactors.unshift(factor);
+    expr = m[1].trim();
+  }
+
+  let baseHex = null;
+
+  // Direct hex literal '#rgb', '#rgba', '#rrggbb', '#rrggbbaa'
+  const hexLit = expr.match(
+    /^['"](#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8}))['"]$/,
+  );
+  if (hexLit) {
+    baseHex = hexLit[1];
+  }
+
+  // Color.fromHex('#...')
+  if (!baseHex) {
+    const fromHex = expr.match(
+      /^Color\.fromHex\(\s*['"](#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8}))['"]\s*\)$/,
+    );
+    if (fromHex) baseHex = fromHex[1];
+  }
+
+  // new Color(new RGBA(r, g, b[, a]))
+  if (!baseHex) {
+    const rgba = expr.match(
+      /^new\s+Color\(\s*new\s+RGBA\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)(?:\s*,\s*([\d.]+))?\s*\)\s*\)$/,
+    );
+    if (rgba) {
+      const r = toHexByte(Number(rgba[1]));
+      const g = toHexByte(Number(rgba[2]));
+      const b = toHexByte(Number(rgba[3]));
+      const a = rgba[4] !== undefined ? Number(rgba[4]) : 1;
+      baseHex =
+        a >= 0.999 ? `#${r}${g}${b}` : `#${r}${g}${b}${toHexByte(a * 255)}`;
+    }
+  }
+
+  // Named Color.* constants
+  if (!baseHex && NAMED_VSCODE_COLORS[expr]) {
+    baseHex = NAMED_VSCODE_COLORS[expr];
+  }
+
+  // File-local helper constants (raw expressions resolved recursively)
+  if (
+    !baseHex &&
+    /^[A-Za-z_][A-Za-z0-9_]*$/.test(expr) &&
+    ctx.colors.has(expr)
+  ) {
+    baseHex = evalColorExpr(ctx.colors.get(expr), mode, ctx, depth + 1);
+  }
+
+  // Registered color variables (resolved through their own default definition)
+  if (!baseHex && /^[A-Za-z_][A-Za-z0-9_]*$/.test(expr) && ctx.resolveVar) {
+    baseHex = ctx.resolveVar(expr, mode);
+  }
+
+  if (!baseHex) return null;
+
+  for (const factor of alphaFactors) {
+    baseHex = applyHexAlpha(baseHex, factor);
+    if (!baseHex) return null;
+  }
+  return baseHex;
+}
+
+function extractLocalConsts(content) {
+  const colors = new Map();
+  const numbers = new Map();
+  const re = /(?:export\s+)?const\s+([A-Za-z_][A-Za-z0-9_]*)\s*=\s*/g;
+  for (const m of content.matchAll(re)) {
+    const name = m[1];
+    let i = m.index + m[0].length;
+    const start = i;
+    let depth = 0;
+    let inStr = null;
+    for (; i < content.length; i++) {
+      const ch = content[i];
+      if (inStr) {
+        if (ch === '\\') {
+          i++;
+          continue;
+        }
+        if (ch === inStr) inStr = null;
+        continue;
+      }
+      if (ch === "'" || ch === '"' || ch === '`') {
+        inStr = ch;
+        continue;
+      }
+      if (ch === '(' || ch === '{' || ch === '[') depth++;
+      else if (ch === ')' || ch === '}' || ch === ']') depth--;
+      else if (ch === ';' && depth === 0) break;
+    }
+    const rhs = content.slice(start, i).trim();
+    if (!rhs || rhs.startsWith('registerColor(')) continue;
+    if (/^-?[\d.]+$/.test(rhs)) {
+      numbers.set(name, Number(rhs));
+    } else {
+      colors.set(name, rhs);
+    }
+  }
+  return { colors, numbers };
+}
+
+function extractDefaultHexes(rawDefault, ctx) {
+  if (!rawDefault || rawDefault === 'null') return undefined;
+
+  // Single-value default (e.g. registerColor('statusBarItem.offlineBackground', '#6c1717', ...))
+  const singleHex = evalColorExpr(rawDefault, 'dark', ctx);
+  if (singleHex) {
+    const lightHex = evalColorExpr(rawDefault, 'light', ctx) ?? singleHex;
+    return { dark: singleHex, light: lightHex };
+  }
+
   const hexes = {};
   for (const mode of ['dark', 'light']) {
-    const m = rawDefault.match(
-      new RegExp(`["']?${mode}["']?\\s*:\\s*['"](#[0-9a-fA-F]{3,8})['"]`),
+    const keyMatch = rawDefault.match(
+      new RegExp(`(?:^|[{,\\s])["']?${mode}["']?\\s*:`),
     );
-    if (m) hexes[mode] = m[1];
+    if (!keyMatch) continue;
+    const valText = parseBalancedArg(
+      rawDefault,
+      keyMatch.index + keyMatch[0].length,
+    ).text;
+    const evaluated = evalColorExpr(valText, mode, ctx);
+    if (evaluated) hexes[mode] = evaluated;
   }
   return Object.keys(hexes).length > 0 ? hexes : undefined;
 }
@@ -329,16 +584,54 @@ function main() {
 
   const rawEntries = [];
   const varToKey = new Map();
+  const localConstsBySource = new Map();
+  const varEntryByName = new Map();
 
   for (const filePath of UPSTREAM_SOURCE_FILES) {
     process.stdout.write(`  Fetching ${filePath}... `);
     const content = fetchFileAtRef(filePath, commitSha);
+    localConstsBySource.set(filePath, extractLocalConsts(content));
     const extracted = extractColorCalls(content, filePath);
     console.log(`${extracted.length} colors`);
     for (const item of extracted) {
       rawEntries.push(item);
-      if (item.varName) varToKey.set(item.varName, item.id);
+      if (item.varName) {
+        varToKey.set(item.varName, item.id);
+        varEntryByName.set(item.varName, item);
+      }
     }
+  }
+
+  const defaultCache = new Map();
+  const resolvingDefaults = new Set();
+
+  function createEvalContext(source) {
+    const local = localConstsBySource.get(source) ?? {
+      colors: new Map(),
+      numbers: new Map(),
+    };
+    return {
+      colors: local.colors,
+      numbers: local.numbers,
+      resolveVar(name, mode) {
+        const target = varEntryByName.get(name);
+        if (!target) return null;
+        return resolveEntryDefaultHexes(target)?.[mode] ?? null;
+      },
+    };
+  }
+
+  function resolveEntryDefaultHexes(item) {
+    if (defaultCache.has(item.id)) return defaultCache.get(item.id);
+    if (resolvingDefaults.has(item.id)) return undefined;
+    resolvingDefaults.add(item.id);
+    const result = extractDefaultHexes(
+      item.rawDefault,
+      createEvalContext(item.source),
+    );
+    resolvingDefaults.delete(item.id);
+    defaultCache.set(item.id, result);
+    return result;
   }
 
   // Second pass: classify every entry using the complete cross-file varToKey map
@@ -348,7 +641,12 @@ function main() {
   );
   for (const item of sortedEntries) {
     const { kind, parents } = classifyEntry(item.rawDefault, varToKey);
-    const defaultHexes = extractDefaultHexes(item.rawDefault);
+    const defaultHexes = resolveEntryDefaultHexes(item);
+    if (kind !== 'null' && kind !== 'derived' && !defaultHexes) {
+      throw new Error(
+        `Unable to resolve default color for "${item.id}" (kind=${kind}) from ${item.source}: ${item.rawDefault}`,
+      );
+    }
     const hasRedGreenDefault = defaultHexes
       ? Object.values(defaultHexes).some(isRedGreenChromatic)
       : false;

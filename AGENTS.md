@@ -4,11 +4,12 @@ Thin navigation pointer and hard invariants for coding agents working in `hakimi
 
 ## 1. Source-of-Truth Pointers
 
+- **Project Memory (decisions & exceptions)**: `memory.md`
 - **Design Spec & Color Math**: `docs/DESIGN_SPECIFICATION.md`
-- **Semantic Tokens (SSOT, Primer Primitives style)**: `src/tokens/` (`primitives.mjs` -> `derivation.mjs` -> `semanticTokens.mjs` -> `index.mjs`)
+- **Semantic Tokens (SSOT, Primer Primitives style)**: `src/tokens/` (`primitives.mjs` -> `derivation.mjs` -> `semanticTokens.mjs` -> `index.mjs`; `tolDark.mjs` is a self-contained exception recorded in `memory.md`)
 - **VS Code Canonical Adapter (Root-Only Fallback Graph)**:
-  - `src/vscode/workbenchSchema.mjs` (declarative 213-key root/override schema)
-  - `src/vscode/vscode-registry.lock.json` (offline snapshot of 780 `microsoft/vscode` `registerColor` definitions & fallback parents)
+  - `src/vscode/workbenchSchema.mjs` (declarative 235-key root/override schema)
+  - `src/vscode/vscode-registry.lock.json` (offline snapshot of 877 `microsoft/vscode` `registerColor` definitions & fallback parents)
   - `src/vscode/workbenchColors.mjs` & `src/vscode/syntaxHighlighting.mjs`
 - **Zed Adapter (Root-Only Fallback Graph)**:
   - `src/zed/workbenchSchema.mjs` (declarative 165-key root/override schema)

@@ -2,6 +2,7 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { ZED_THEME_FAMILIES } from '../src/zed/index.mjs';
 
 const ROOT_DIR = fileURLToPath(new URL('../', import.meta.url));
 const PKG_PATH = path.join(ROOT_DIR, 'package.json');
@@ -108,7 +109,7 @@ function main() {
       console.log(
         `  3. Stage synced version files & commit "chore(release): ${tagName}"`,
       );
-    if (!noTag) console.log(`  4. Create annotated git tag "${tagName}"`);
+    if (!noTag) console.log(`  4. Create lightweight git tag "${tagName}"`);
     return;
   }
 
@@ -139,7 +140,9 @@ function main() {
       'package.json',
       'package-lock.json',
       'zed/extension.toml',
-      'zed/themes/hakimi-deuteranopia.json',
+      ...Object.values(ZED_THEME_FAMILIES).map(
+        (family) => `zed/themes/${family.file}`,
+      ),
       'obsidian/manifest.json',
       'obsidian/theme.css',
     ].filter((rel) => fs.existsSync(path.join(ROOT_DIR, rel)));
@@ -148,9 +151,9 @@ function main() {
     run('git', ['commit', '-m', `chore(release): ${tagName}`]);
   }
 
-  // 4. Create annotated tag
+  // 4. Create lightweight tag (Zed extension action resolves tag refs to commit SHAs)
   if (!noTag && !noCommit) {
-    run('git', ['tag', '-a', tagName, '-m', `Release ${tagName}`]);
+    run('git', ['tag', tagName]);
   }
 
   console.log(`\n✓ Built & committed VS Code release ${tagName}`);

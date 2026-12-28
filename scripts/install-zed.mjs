@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { ZED_THEME_FAMILIES } from '../src/zed/index.mjs';
 
 const isWindows = process.platform === 'win32';
 const zedThemesDir = isWindows
@@ -13,8 +14,13 @@ const zedThemesDir = isWindows
 
 fs.mkdirSync(zedThemesDir, { recursive: true });
 
-const src = path.resolve('zed/themes/hakimi-deuteranopia.json');
-const dest = path.join(zedThemesDir, 'hakimi-deuteranopia.json');
-
-fs.copyFileSync(src, dest);
-console.log(`✓ Successfully installed Hakimi theme to Zed:\n  ${dest}`);
+const installed = [];
+for (const family of Object.values(ZED_THEME_FAMILIES)) {
+  const src = path.resolve('zed/themes', family.file);
+  const dest = path.join(zedThemesDir, family.file);
+  fs.copyFileSync(src, dest);
+  installed.push(dest);
+}
+console.log(
+  `✓ Successfully installed Hakimi themes to Zed:\n${installed.map((file) => `  ${file}`).join('\n')}`,
+);

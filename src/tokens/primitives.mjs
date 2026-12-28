@@ -8,6 +8,7 @@
 export const ANCHOR_EDITOR_BACKGROUND = {
   dark: '#263238',
   light: '#ffead8',
+  softDark: '#2d3342',
 };
 
 export const CHROMATIC_PALETTES = {
@@ -29,6 +30,15 @@ export const CHROMATIC_PALETTES = {
     violet: '#6f1f65',
     red: '#8a1f1f',
   },
+  softDark: {
+    blue: '#80a1cc',
+    cyan: '#88a7c4',
+    teal: '#8fb28d',
+    amber: '#c7b885',
+    peach: '#c7b885',
+    violet: '#8894aa',
+    red: '#cf8991',
+  },
 };
 
 export const NEUTRAL_PALETTES = {
@@ -49,6 +59,15 @@ export const NEUTRAL_PALETTES = {
     borderStrong: '#c4af9d',
     borderSubtle: '#dec9b7',
     borderMuted: '#ebd9c9',
+  },
+  softDark: {
+    textHighContrast: '#cdd6e6',
+    textDefault: '#b8c2d4',
+    textMuted: '#8894aa',
+    textSubtle: '#7a869c',
+    borderStrong: '#475066',
+    borderSubtle: '#3b4356',
+    borderMuted: '#333a4b',
   },
 };
 
@@ -97,5 +116,23 @@ export const TERMINAL_ANSI_PALETTES = {
     brightMagenta: '#851d78',
     brightCyan: '#004c85',
     brightWhite: NEUTRAL_PALETTES.light.textHighContrast,
+  },
+  softDark: {
+    black: '#232836',
+    red: CHROMATIC_PALETTES.softDark.red,
+    green: CHROMATIC_PALETTES.softDark.teal,
+    yellow: CHROMATIC_PALETTES.softDark.amber,
+    blue: CHROMATIC_PALETTES.softDark.blue,
+    magenta: '#c28a92',
+    cyan: CHROMATIC_PALETTES.softDark.cyan,
+    white: NEUTRAL_PALETTES.softDark.textDefault,
+    brightBlack: NEUTRAL_PALETTES.softDark.textSubtle,
+    brightRed: '#dca1a8',
+    brightGreen: '#a8c6a6',
+    brightYellow: '#d6ca9d',
+    brightBlue: '#9bb6da',
+    brightMagenta: '#d4a3aa',
+    brightCyan: '#a2bdd6',
+    brightWhite: '#d8e0ee',
   },
 };

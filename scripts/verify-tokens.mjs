@@ -8,13 +8,18 @@ import {
   hexToRgb,
   rgbToOklch,
 } from '../src/colors.mjs';
-import { getThemeTokens } from '../src/tokens/index.mjs';
+import {
+  FLAVOR_NAMES,
+  getFlavorDefinition,
+  getThemeTokens,
+} from '../src/tokens/index.mjs';
 import {
   resolveTokenPath,
   VSCODE_OMITTED_DERIVED_KEYS,
   VSCODE_RED_GREEN_AUDIT_ALLOWLIST,
   VSCODE_WORKBENCH_SCHEMA,
 } from '../src/vscode/workbenchSchema.mjs';
+import { ZED_THEME_FAMILIES } from '../src/zed/index.mjs';
 import {
   resolveTokenPath as resolveZedTokenPath,
   ZED_OMITTED_DERIVED_KEYS,
@@ -28,6 +33,37 @@ const vscodeRegistryLock = JSON.parse(
 const zedRegistryLock = JSON.parse(
   fs.readFileSync('src/zed/zed-registry.lock.json', 'utf8'),
 );
+
+const VERIFIED_FLAVORS = ['dark', 'light'];
+const EXEMPT_FLAVORS = Object.freeze({
+  softDark:
+    'Intentional low-contrast theme; excluded from validation (see memory.md).',
+  tolDark:
+    'Intentional low-contrast theme; excluded from validation (see memory.md).',
+});
+
+const unclassifiedFlavors = FLAVOR_NAMES.filter(
+  (flavor) =>
+    !VERIFIED_FLAVORS.includes(flavor) &&
+    !Object.hasOwn(EXEMPT_FLAVORS, flavor),
+);
+assert.deepStrictEqual(
+  unclassifiedFlavors,
+  [],
+  `Unclassified theme flavors: ${unclassifiedFlavors.join(', ')}. Classify each as verified or exempt in scripts/verify-tokens.mjs (see memory.md).`,
+);
+for (const flavor of VERIFIED_FLAVORS) {
+  assert(
+    FLAVOR_NAMES.includes(flavor),
+    `Verified flavor "${flavor}" is not a known flavor.`,
+  );
+}
+for (const flavor of Object.keys(EXEMPT_FLAVORS)) {
+  assert(
+    FLAVOR_NAMES.includes(flavor),
+    `Exempt flavor "${flavor}" is not a known flavor.`,
+  );
+}
 
 console.log(
   'Verifying Unified VS Code, Zed Editor, Obsidian & Dist Semantic Tokens...',
@@ -94,8 +130,15 @@ const requiredZedCaptures = [
   'variant',
 ];
 
-const zedThemeFamilyFile = 'zed/themes/hakimi-deuteranopia.json';
-const zedThemeFamily = JSON.parse(fs.readFileSync(zedThemeFamilyFile, 'utf8'));
+const zedThemeFamilies = Object.fromEntries(
+  Object.entries(ZED_THEME_FAMILIES).map(([familyId, family]) => {
+    const file = `zed/themes/${family.file}`;
+    return [
+      familyId,
+      { file, data: JSON.parse(fs.readFileSync(file, 'utf8')) },
+    ];
+  }),
+);
 const distPalette = JSON.parse(fs.readFileSync('dist/palette.json', 'utf8'));
 const distArtifactContents = [
   ['dist/palette.json', fs.readFileSync('dist/palette.json', 'utf8')],
@@ -120,16 +163,25 @@ function findTextMateRule(tokenColors, scope) {
   );
 }
 
-for (const flavor of ['dark', 'light']) {
+for (const flavor of VERIFIED_FLAVORS) {
   console.log(`\n========================================`);
   console.log(`  Validating ${flavor.toUpperCase()} Theme`);
   console.log(`========================================`);
 
   const tokens = getThemeTokens(flavor);
-  const vsCodeThemeFile = `vscode/themes/hakimi-deuteranopia-${flavor}.json`;
+  const definition = getFlavorDefinition(flavor);
+  const vsCodeThemeFile = `vscode/themes/hakimi-${definition.fileStem}.json`;
   const vsCodeTheme = JSON.parse(fs.readFileSync(vsCodeThemeFile, 'utf8'));
-  const zedTheme = zedThemeFamily.themes.find((t) => t.appearance === flavor);
-  assert(zedTheme, `Zed theme for appearance ${flavor} not found!`);
+  const zedFamily = zedThemeFamilies[definition.zedFamily];
+  assert(zedFamily, `Zed theme family "${definition.zedFamily}" not loaded!`);
+  const zedFamilyFile = zedFamily.file;
+  const zedTheme = zedFamily.data.themes.find(
+    (theme) => theme.name === definition.name,
+  );
+  assert(
+    zedTheme,
+    `Zed theme "${definition.name}" not found in ${zedFamilyFile}!`,
+  );
 
   // ---------------------------------------------------------------------------
   // 1. VS Code 4-Zone Background Rules
@@ -461,7 +513,7 @@ for (const flavor of ['dark', 'light']) {
     );
     assert(
       !zedStr.includes(`"${term}"`),
-      `Found legacy Catppuccin token "${term}" in ${zedThemeFamilyFile}!`,
+      `Found legacy Catppuccin token "${term}" in ${zedFamilyFile}!`,
     );
     assert(
       !obsidianCss.includes(term),
@@ -795,13 +847,15 @@ for (const flavor of ['dark', 'light']) {
     const entry = reg[key];
     if (!entry) return null;
     if (entry.kind === 'null') return { color: null, source: `${key}(null)` };
+    let nullFallback = null;
     if (Array.isArray(entry.parents)) {
       for (const parent of entry.parents) {
         const resolved = simulateCascade(parent, visited);
-        if (resolved) return resolved;
+        if (resolved && resolved.color !== null) return resolved;
+        if (resolved && !nullFallback) nullFallback = resolved;
       }
     }
-    return null;
+    return nullFallback;
   };
 
   let simulatedCascades = 0;
@@ -820,6 +874,20 @@ for (const flavor of ['dark', 'light']) {
       `VS Code ${flavor}: omitted key "${omittedKey}" failed to cascade to any Hakimi token or null default!`,
     );
     simulatedCascades++;
+  }
+
+  // Full-graph cascade check: every non-deprecated derived key in the upstream lockfile
+  // must cascade cleanly to a Hakimi schema token or explicit null default (0 broken chains).
+  let fullGraphDerivedChecked = 0;
+  for (const [regKey, entry] of Object.entries(reg)) {
+    if (entry.deprecated || entry.kind !== 'derived') continue;
+    if (vsColors[regKey] !== undefined) continue;
+    const resolved = simulateCascade(regKey);
+    assert(
+      resolved !== null,
+      `VS Code ${flavor}: derived key "${regKey}" (${entry.source}, parents=${JSON.stringify(entry.parents ?? [])}) has a broken fallback chain to uncovered upstream roots!`,
+    );
+    fullGraphDerivedChecked++;
   }
 
   // 11d. Simulated APCA Contrast on Key Cascaded (fg, bg) Pairs
@@ -854,7 +922,7 @@ for (const flavor of ['dark', 'light']) {
   }
 
   console.log(
-    `   ✓ Verified 0 phantom/deprecated keys, root-ness purity, 0 red/green blind spots across ${Object.keys(reg).length} upstream keys, ${simulatedCascades} DAG cascades & ${cascadedApcaPairs.length} cascaded APCA pairs.`,
+    `   ✓ Verified 0 phantom/deprecated keys, root-ness purity, 0 red/green blind spots across ${Object.keys(reg).length} upstream keys, ${simulatedCascades} guarded + ${fullGraphDerivedChecked} full-graph DAG cascades & ${cascadedApcaPairs.length} cascaded APCA pairs.`,
   );
 
   // ---------------------------------------------------------------------------

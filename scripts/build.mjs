@@ -7,7 +7,9 @@ import {
   manifest as obsidianManifest,
 } from '../src/obsidian/index.mjs';
 import {
+  FLAVOR_NAMES,
   flattenColorTokens,
+  getFlavorDefinition,
   getPublicTokenTree,
   getThemeTokens,
 } from '../src/tokens/index.mjs';
@@ -18,6 +20,7 @@ import {
 import {
   compileZedThemeFamily,
   manifest as zedManifest,
+  ZED_THEME_FAMILIES,
 } from '../src/zed/index.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -26,29 +29,31 @@ const pkg = JSON.parse(
 );
 
 // Single Source of Truth: compute semantic tokens once and distribute to all targets.
+const flavorTokens = Object.fromEntries(
+  FLAVOR_NAMES.map((flavor) => [flavor, getThemeTokens(flavor)]),
+);
 const themeTokens = {
-  light: getThemeTokens('light'),
-  dark: getThemeTokens('dark'),
+  light: flavorTokens.light,
+  dark: flavorTokens.dark,
 };
-
-const flatPalettes = {
-  light: flattenColorTokens(themeTokens.light),
-  dark: flattenColorTokens(themeTokens.dark),
-};
+const flatPalettes = Object.fromEntries(
+  FLAVOR_NAMES.map((flavor) => [
+    flavor,
+    flattenColorTokens(flavorTokens[flavor]),
+  ]),
+);
 const tokenNames = Object.keys(flatPalettes.light);
-const flavors = {};
 
-// Validate and render every output before writing any files.
-for (const flavor of ['light', 'dark']) {
+// Validate every flavor before rendering any output.
+for (const flavor of FLAVOR_NAMES) {
   if (
     Object.keys(flatPalettes[flavor]).sort().join() !==
     [...tokenNames].sort().join()
   ) {
     throw new Error(
-      'Light and dark semantic tokens must define the same keys.',
+      `Flavor "${flavor}" semantic tokens must define the same keys as "light".`,
     );
   }
-  const colors = {};
   for (const [token, hex] of Object.entries(flatPalettes[flavor])) {
     if (
       !/^[a-z][a-z0-9_]*$/.test(token) ||
@@ -56,6 +61,13 @@ for (const flavor of ['light', 'dark']) {
     ) {
       throw new Error(`Invalid semantic token: ${flavor}.${token}=${hex}`);
     }
+  }
+}
+
+const flavors = {};
+for (const flavor of ['light', 'dark']) {
+  const colors = {};
+  for (const [token, hex] of Object.entries(flatPalettes[flavor])) {
     const { r, g, b, a } = hexToRgb(hex);
     colors[token] = {
       name: token.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()),
@@ -117,16 +129,33 @@ const manifest = {
   ...vscodeManifest,
 };
 outputs.set('vscode/package.json', json(manifest));
-for (const flavor of ['light', 'dark']) {
+for (const flavor of FLAVOR_NAMES) {
+  const { fileStem } = getFlavorDefinition(flavor);
   outputs.set(
-    `vscode/themes/hakimi-deuteranopia-${flavor}.json`,
-    json(compileTheme(flavor, themeTokens[flavor])),
+    `vscode/themes/hakimi-${fileStem}.json`,
+    json(compileTheme(flavor, flavorTokens[flavor])),
   );
 }
-outputs.set(
-  'zed/themes/hakimi-deuteranopia.json',
-  json(compileZedThemeFamily(themeTokens)),
-);
+for (const flavor of FLAVOR_NAMES) {
+  const { zedFamily } = getFlavorDefinition(flavor);
+  if (!Object.hasOwn(ZED_THEME_FAMILIES, zedFamily)) {
+    throw new Error(
+      `Flavor "${flavor}" references unknown Zed theme family "${zedFamily}".`,
+    );
+  }
+}
+for (const [familyId, family] of Object.entries(ZED_THEME_FAMILIES)) {
+  const familyFlavors = FLAVOR_NAMES.filter(
+    (flavor) => getFlavorDefinition(flavor).zedFamily === familyId,
+  );
+  if (familyFlavors.length === 0) {
+    throw new Error(`No flavors mapped to Zed theme family "${familyId}".`);
+  }
+  outputs.set(
+    `zed/themes/${family.file}`,
+    json(compileZedThemeFamily(familyId, familyFlavors, flavorTokens)),
+  );
+}
 outputs.set(
   'zed/extension.toml',
   `${Object.entries({ ...zedManifest, version: pkg.version })
