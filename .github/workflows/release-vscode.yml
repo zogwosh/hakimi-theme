@@ -1,4 +1,4 @@
-name: Release VS Code Extension
+name: Release Extensions
 
 on:
   workflow_dispatch:
@@ -21,6 +21,11 @@ on:
         required: false
         default: true
         type: boolean
+      publish_zed:
+        description: Open a zed-industries/extensions registry PR via huacnlee/zed-extension-action
+        required: false
+        default: true
+        type: boolean
   push:
     tags:
       - 'v*.*.*'
@@ -32,6 +37,8 @@ permissions:
 jobs:
   release-vscode:
     runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.meta.outputs.tag }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -57,7 +64,9 @@ jobs:
             TARGET="${{ inputs.bump }}"
           fi
           node scripts/release-vscode.mjs "$TARGET"
-          git push origin HEAD --follow-tags
+          VER=$(node -p "require('./package.json').version")
+          git push origin HEAD
+          git push origin "refs/tags/v${VER}"
 
       - name: Verify tag matches package.json & build VSIX (tag push)
         if: github.event_name == 'push'
@@ -93,3 +102,18 @@ jobs:
         run: |
           node node_modules/@vscode/vsce/vsce publish --oidc \
             --packagePath "${{ steps.meta.outputs.vsix }}"
+
+  release-zed:
+    name: Publish Zed Extension
+    needs: release-vscode
+    if: ${{ github.event_name == 'push' || inputs.publish_zed }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Open Zed Extensions registry PR
+        uses: huacnlee/zed-extension-action@v2
+        with:
+          extension-name: hakimi-deuteranopia-theme
+          push-to: zogwosh/extensions
+          tag: ${{ needs.release-vscode.outputs.tag }}
+        env:
+          COMMITTER_TOKEN: ${{ secrets.COMMITTER_TOKEN }}
